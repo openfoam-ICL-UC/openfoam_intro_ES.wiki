@@ -1,0 +1,1 @@
+¡Bienvenido a la wiki del workshop Introducción a OpenFOAM para Ingeniería Química!
