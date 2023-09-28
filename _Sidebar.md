@@ -4,4 +4,16 @@
 
 [OpenFOAM: Una Herramienta Esencial para la Ingeniería Química y de Procesos](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/OpenFOAM:-Una-Herramienta-Esencial-para-la-Ingenier%C3%ADa-Qu%C3%ADmica-y-de-Procesos)
 
+[El Método de Volúmenes Finitos (MVF)](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Discretizaci%C3%B3n-por-M%C3%A9todo-de-Vol%C3%BAmenes-Finitos)
+* Discretización usando MVF
+* Problema a los valores de contorno unidimensional
+
+[Implementación de MVF en OpenFOAM]
+*
+*
+*
+
+
+
+
 
