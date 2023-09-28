@@ -14,13 +14,11 @@
 
 > (f) fvScheme and solver?
 
+## 1.2.
 
+## 2.1.
 
-### Parte 1.b:
-
-### Parte 2.a:
-
-### Parte 2.b:
+## 2.2.
 
 
 
