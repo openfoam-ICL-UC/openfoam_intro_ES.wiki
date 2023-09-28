@@ -2,17 +2,14 @@
 
 ## 1.1. Introducción al Método de Volúmenes Finitos en OpenFOAM
 
-> (a) OpenFOAM: Una Herramienta Esencial para la Ingeniería Química y de Procesos
-> * [Introducción a la Dinámica de Fluidos Computacional](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/OpenFOAM:-Una-Herramienta-Esencial-para-la-Ingenier%C3%ADa-Qu%C3%ADmica-y-de-Procesos)
+> (a) [OpenFOAM: Una Herramienta Esencial para la Ingeniería Química y de Procesos](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/OpenFOAM:-Una-Herramienta-Esencial-para-la-Ingenier%C3%ADa-Qu%C3%ADmica-y-de-Procesos)
 
-> (b) El Método de Volúmenes Finitos (MVF)
-* [Discretización usando MVF](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Discretizaci%C3%B3n-usando-MVF)
-* [Problema a los valores de contorno unidimensional](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Problema-a-los-valores-de-contorno-unidimensional-%E2%80%90-Transferencia-de-Calor)
+> (b) [Introducción a la Dinámica de Fluidos Computacional]()
 
-Implementación de MVF en OpenFOAM
-* Introducción a OpenFOAM
-* 
-*
+> (c) [El Método de Volúmenes Finitos (MVF)](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Discretizaci%C3%B3n-usando-MVF)
+
+> (d) [Problema a los valores de contorno unidimensional](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Problema-a-los-valores-de-contorno-unidimensional-%E2%80%90-Transferencia-de-Calor)
+
 
 ### Parte 1.b:
 
