@@ -8,11 +8,16 @@
 * [Discretización usando MVF](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Discretizaci%C3%B3n-usando-MVF)
 * [Problema a los valores de contorno unidimensional](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Problema-a-los-valores-de-contorno-unidimensional-%E2%80%90-Transferencia-de-Calor)
 
-[Implementación de MVF en OpenFOAM]
-*
-*
+Implementación de MVF en OpenFOAM
+* Introducción a OpenFOAM
+* 
 *
 
+### Parte 1.b:
+
+### Parte 2.a:
+
+### Parte 2.b:
 
 
 
