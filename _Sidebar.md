@@ -2,6 +2,6 @@
 
 ### Parte 1.a: Introducción al Método de Volúmenes Finitos en OpenFOAM
 
-[sesion1](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/OpenFOAM:-Una-Herramienta-Esencial-para-la-Ingenier%C3%ADa-Qu%C3%ADmica-y-de-Procesos)
+[OpenFOAM: Una Herramienta Esencial para la Ingeniería Química y de Procesos](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/OpenFOAM:-Una-Herramienta-Esencial-para-la-Ingenier%C3%ADa-Qu%C3%ADmica-y-de-Procesos)
 
 
