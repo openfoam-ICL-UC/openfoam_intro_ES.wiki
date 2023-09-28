@@ -6,7 +6,7 @@
 
 [El Método de Volúmenes Finitos (MVF)](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Discretizaci%C3%B3n-por-M%C3%A9todo-de-Vol%C3%BAmenes-Finitos)
 * Discretización usando MVF
-* Problema a los valores de contorno unidimensional
+* [Problema a los valores de contorno unidimensional](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Problema-a-los-valores-de-contorno-unidimensional-%E2%80%90-Transferencia-de-Calor)
 
 [Implementación de MVF en OpenFOAM]
 *
