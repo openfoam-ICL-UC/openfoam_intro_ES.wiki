@@ -8,7 +8,7 @@
 
 > ### [(c) Problema a los valores de contorno unidimensional ‐ Transferencia de Calor](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Problema-a-los-valores-de-contorno-unidimensional-%E2%80%90-Transferencia-de-Calor)
 
-> ### (d) Introducción a OpenFOAM
+> ### [(d) Introducción a OpenFOAM](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM)
 
 > ### (e) fvScheme and solver?
 
