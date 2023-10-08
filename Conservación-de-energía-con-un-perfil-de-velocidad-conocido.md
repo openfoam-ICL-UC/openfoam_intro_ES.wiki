@@ -1,6 +1,8 @@
 [Intro al problema]
 
-<p align="center"> <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"> </p>
+<p align="center"> 
+<img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"> 
+</p>
 <p align="center"> Figure 1 </p>
 
 
@@ -13,5 +15,6 @@ $$ S = \int_V -h(T-T_\text{aire}) dV$$
 Consideramos una grilla unidimensional
 
 <p align="center">
-  <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
+<img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
+<p align="center"> Figure 2 </p>
