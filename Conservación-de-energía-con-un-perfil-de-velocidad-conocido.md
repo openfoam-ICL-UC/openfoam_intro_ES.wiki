@@ -2,9 +2,9 @@
 
 <p align="center">
   <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png">
-  <Figure 1.>
+This is my image
 </p>
-<p align="center"> Figura 1.  </p>
+
 
 [Explicacion de ecuacion diferencial de calor y reducccion a ecuacion final a usar]
 
