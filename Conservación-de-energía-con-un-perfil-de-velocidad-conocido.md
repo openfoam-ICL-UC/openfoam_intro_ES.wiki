@@ -15,3 +15,5 @@ Consideramos una grilla unidimensional (1-D) como se muestra en la Figura 2.
 <p align="center">
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
+
+[Aplicar FVM steps to equation]
