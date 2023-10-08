@@ -8,6 +8,8 @@
 
 $$\rho \hat{C}_p\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
+[Aplicar FVM steps to equation]
+
 $$ S = \int_V -h(T-T_\text{aire}) dV$$
 
 Consideramos una grilla unidimensional (1-D) como se muestra en la Figura 2.
@@ -16,4 +18,5 @@ Consideramos una grilla unidimensional (1-D) como se muestra en la Figura 2.
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-[Aplicar FVM steps to equation]
+[Flujos en cada cara del volumne]
+
