@@ -5,6 +5,11 @@
 </p>
 <p align="center"> Figure 1 </p>
 
+<figure>
+  <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
+  <figcaption>This is my caption text.</figcaption>
+</figure>
+
 
 [Explicacion de ecuacion diferencial de calor y reducccion a ecuacion final a usar]
 
