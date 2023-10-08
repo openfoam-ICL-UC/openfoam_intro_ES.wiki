@@ -2,7 +2,7 @@
 
 <p align="center">
   <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png">
-  Figure 1.
+  <Figure 1.>
 </p>
 <p align="center"> Figura 1.  </p>
 
