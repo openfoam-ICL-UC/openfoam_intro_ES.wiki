@@ -1,13 +1,10 @@
 [Intro al problema]
 
-<p align="center"> 
-<img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"> 
-</p>
-<p align="center"> Figure 1 </p>
-
 <figure>
+<p align="center"> 
   <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
   <figcaption>This is my caption text.</figcaption>
+</p>
 </figure>
 
 
