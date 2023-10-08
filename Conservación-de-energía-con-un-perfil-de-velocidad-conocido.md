@@ -6,7 +6,7 @@
 
 [Explicacion de ecuacion diferencial de calor y reducccion a ecuacion final a usar]
 
-$$\rho \hat{C}_p\frac{\partial T}{\[artial t}$$
+$$\rho \hat{C}_p\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x}$$
 
 <p align="center">
   <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
