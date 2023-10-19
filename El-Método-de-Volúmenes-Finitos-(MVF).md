@@ -20,8 +20,16 @@ $$f_{c} = - \mathfrak{D}_{AB} \nabla c_A$$
 
 donde $\mathfrak{D}_{AB}$ es la difusividad de la especie A en el medio B en una mezcla binaria, y $c_A$ es la concentración de la especie A. Recordemos que el flux de una propiedad es la cantidad de propiedad que fluye por un punto específico del espacio, por unidad de superficie por unidad de tiempo.
 
-Para la conservación de calor, $\phi = \hat{e}$ y la Ley de Fourier gobierna 
+Para la conservación de calor, $\phi = \hat{e}$ y la Ley de Fourier gobierna la transferencia de calor por conducción térmica
 
-$$ f_{e} = - k \nabla \phi $$
+$$ f_{e} = - k \nabla T $$
 
-### Ecuación de conservación de energía unidimensional en estado estacionario
+## Ecuación de conservación de energía unidimensional en estado estacionario
+
+Ilustraremos el método de volúmenes finitos con un ejemplo sencillo que contiene la mayoría de las técnicas de discretización relevantes en coordenadas cartesianas.
+
+Consideremos el caso de conducción de calor unidireccional en un fluido que circula con una velocidad conocida $v_z \mathbf{\hat{z}}$. El perfil de velocidad se puede asumir como flujo pistón, y la velocidad es suficientemente alta para poder asumir que existe régimen turbulento. Por lo tanto, se asumirá que la temperatura no varía a través de cualquier sección transversal del sistema. A medida que el fluido circula, el fluido se calienta debido a la presencia de calentadores eléctricos en las paredes del conducto. Estas paredes emiten un flux de energía $f_{e, elec}$ que se puede modelar 
+
+
+
+
