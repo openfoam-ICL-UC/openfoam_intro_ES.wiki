@@ -11,3 +11,17 @@ Antes de introducir el método, es conveniente recordar la forma integral de la 
 $$\frac{\partial}{\partial t} \int_V \rho \phi dV + \int_S \rho \phi \mathbf{v} \cdot \mathbf{n} dS = \sum_{k} f_{\phi} $$
 
 Donde el primer término a la izquierda representa la acumulación de la cantidad $\phi$ en el volumen de control y el segundo término representa el transporte neto de $\phi$ por convección. El término del lado derecho representa la suma de todos los mecanismos de transporte diferentes a la convección, más todos los términos de generación y consumo de la cantidad $\phi$. A diferencia del método de diferencias finitas o elementos finitos, el método de volúmenes finitos es un método conservativo. Esto quiere decir que al realizar un balance global de propiedad en todo el dominio computacional, la cantidad se conserva de manera exacta. Esta propiedad es muy útil en Ingeniería de Procesos e Ingeniería Química, particularmente el problemas de flujo compresible donde los perfiles de densidad, temperatura y presión están acoplados.
+
+### Conservación de calor y masa
+
+Para el caso de transferencia de calor o transferencia de masa, siempre existe un término de transporte molecular como sumando en el lado derecho de la ecuación. Para la transferencia de masa, $\phi = c$ y el flux de la especie $c$ está gobernado por la Ley de Fick para transferencia de masa,
+
+$$f_{c} = - \mathfrak{D}_{AB} \nabla c_A$$
+
+donde $\mathfrak{D}_{AB}$ es la difusividad de la especie A en el medio B en una mezcla binaria, y $c_A$ es la concentración de la especie A. Recordemos que el flux de una propiedad es la cantidad de propiedad que fluye por un punto específico del espacio, por unidad de superficie por unidad de tiempo.
+
+Para la conservación de calor, $\phi = \hat{e}$ y la Ley de Fourier gobierna 
+
+$$ f_{e} = - k \nabla \phi $$
+
+### Ecuación de conservación de energía unidimensional en estado estacionario
