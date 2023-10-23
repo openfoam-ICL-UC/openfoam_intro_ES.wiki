@@ -1,4 +1,4 @@
-Consideramos una tubería cilíndrica
+Consideramos una tubería cilíndrica de largo 
 
 <p align="center"> 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
