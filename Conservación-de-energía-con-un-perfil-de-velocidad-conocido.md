@@ -1,4 +1,4 @@
-Consideramos una tubería cilíndrica de largo $L$ y diametro interno $d_i$ en la cual fluye un liquido caliente. El fluido entra a la tuberia en $x=0$ a una temperature $T_{in}$ y se enfria por conveccion natural a medida que se tranporta por la tuberia. 
+Consideramos una tubería circular de largo $L$ y diametro interno $d_i$ en la cual se transporta un fluido caliente. La tuberia tiene un ancho de pared muy delgado, por lo cual se considera que el diametro externo e interno son aproximadamente iguales. El fluido entra a la tuberia en $x=0$ a una temperature $T_{in}$ y se enfria por conveccion natural a medida que se tranporta por la tuberia. 
 
 <p align="center"> 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
