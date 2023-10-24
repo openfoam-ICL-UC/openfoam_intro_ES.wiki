@@ -24,7 +24,12 @@ Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2
 
 En la Figura 2 hemos resaltado un volumen de interes, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier volumen interno en nuestra grilla. Tambien deginamos los centros de los volumenes vecinos con las letras $W$ and $E$ (west and east, en ingles) y definimos las fronteras o planos que dividen dos volumenes vecinos, ubicadas en puntos intermedios entre $WP$ y $PE$ identificados con las letras minusculas $w$ y $e$, respectivamente. 
 
-### Discretizacion
+### Discretización
+
+Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos. Comenzamos por integrar la equation diferencial en el volumen de control $P$:
+
+$$\int_{V_P} \rho \hat{C}_p\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
+
 
 ### Solucion in Python
 
