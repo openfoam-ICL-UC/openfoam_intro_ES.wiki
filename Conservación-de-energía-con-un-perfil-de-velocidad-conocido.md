@@ -30,7 +30,7 @@ Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos
 
 $$\int_{V_P}{\rho \hat{C}_p\frac{\partial T}{\partial t}}dV - \int_{V_P}{k \frac{\partial^2 T}{\partial x^2}}dV = \int_{V_P}{S}dV $$ 
 
-$$ + \int_{V_P} \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} dV  $$
+$$ + \int{\rho \hat{C}_p v_0 \frac{\partial T}{\partial x}}_{V_P} dV  $$
 
 
 ### Solucion in Python
