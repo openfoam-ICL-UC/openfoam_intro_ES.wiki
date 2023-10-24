@@ -14,7 +14,7 @@ $$\rho \hat{C}_p\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x
 
 $$ S = \int_V -h(T-T_\text{aire}) dV$$
 
-## Grilla
+### Grilla
 
 Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tuberia que representan los centros de $N$ volumenes. La distancia entre los puntos es $\delta x$, la cual es tambien el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tuberia es de $\delta x/2$, la cual es la mitad del ancho de un volumen.
 
