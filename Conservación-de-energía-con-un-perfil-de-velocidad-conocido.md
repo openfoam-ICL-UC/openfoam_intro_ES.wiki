@@ -8,7 +8,7 @@ Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la 
 
 ### Ecuacion diferencial y condiciones de borde
 
-$$\rho \hat{C}_{p} \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_{p} v_0 \frac{\partial T}{\partial x} + S$$
+$$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
 [Aplicar FVM steps to equation]
 
