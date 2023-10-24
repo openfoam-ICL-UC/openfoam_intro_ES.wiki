@@ -8,7 +8,7 @@ Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la 
 
 ### Ecuacion diferencial y condiciones de borde
 
-$$\rho \hat{c}_{p} \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{c}_{p} v_0 \frac{\partial T}{\partial x} + S$$
+$$\rho \hat{c}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{c}_p v_0 \frac{\partial T}{\partial x} + S$$
 
 [Aplicar FVM steps to equation]
 
@@ -28,7 +28,7 @@ En la Figura 2 hemos resaltado un volumen de interes, cuyo centro hemos designad
 
 Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos. Comenzamos por integrar la equation diferencial en el volumen de control $P$:
 
-$$ \int_{V_P} \rho \hat{c}_p \frac{\partial T}{\partial t} d V + \int_{V_P} \rho \hat{c}_p v_0 \frac{\partial T}{\partial x} d V - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = \int_{V_P} S d V $$
+$$ \int_{V_P} \rho \hat{c}_{p} \frac{\partial T}{\partial t} d V + \int_{V_P} \rho \hat{c}_{p} v_0 \frac{\partial T}{\partial x} d V - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = \int_{V_P} S d V $$
 
 
 
