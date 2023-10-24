@@ -20,7 +20,7 @@ Generamos una grilla unidimensional (1-D) como se muestra en la Figura 2, creand
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-En la Figura 2 hemos designado 
+En la Figura 2 hemos identificado un volumen de interes, cuyo centro hemos designado con la letra $P$, el cual representa cualquier volumen interno en nuestra grilla. Tmabien seginamos los centros de los volumenes vecinos con las letras $W$ and $E$ (west and east, en ingles).
 
 [Flujos en cada cara del volumne]
 
