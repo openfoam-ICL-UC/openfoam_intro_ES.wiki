@@ -28,9 +28,9 @@ En la Figura 2 hemos resaltado un volumen de interes, cuyo centro hemos designad
 
 Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos. Comenzamos por integrar la equation diferencial en el volumen de control $P$:
 
-$$\int_{V_P} \rho \hat{C}_p\frac{\partial T}{\partial t} dV $$ 
+$$\int_{V_P} \rho \hat{C}_p\frac{\partial T}{\partial t} dV + \int_{V_P} \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} dV $$ 
 
-$$ + \int_{V_P} \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} dV - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} dV = \int_{V_P} S dV $$
+$$  - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} dV = \int_{V_P} S dV $$
 
 
 ### Solucion in Python
