@@ -1,5 +1,5 @@
 En esta sección aplicaremos el método de volumenes finitos a un problema a los valores iniciales y de contorno unidimensional que describe tranferencia de calor por conducción y convección de un fluido y su enfriamieno por coveccion natural.
- 
+
 Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la cual se transporta un fluido caliente. La tubería tiene un ancho de pared muy delgado, por lo cual se considera que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperature $T_{in}$ y se enfría por convección natural a medida que se tranporta por la tubería ya que la temepratura de los alrededores $T_{aire}$ es menor a la temperatura del fluido. El perfil de velocidad del fuido dentro de la tuberia alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo piston, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$.
 
 <p align="center"> 
@@ -14,13 +14,15 @@ $$\rho \hat{C}_p\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x
 
 $$ S = \int_V -h(T-T_\text{aire}) dV$$
 
+# Grilla
+
 Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tuberia que representan los centros de $N$ volumenes. La distancia entre los puntos es $\delta x$, la cual es tambien el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tuberia es de $\delta x/2$, la cual es la mitad del ancho de un volumen.
 
 <p align="center">
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-En la Figura 2 hemos identificado un volumen de interes, cuyo centro hemos designado con la letra $P$, el cual representa cualquier volumen interno en nuestra grilla. Tmabien seginamos los centros de los volumenes vecinos con las letras $W$ and $E$ (west and east, en ingles). Tambien definimos las fronteras o planos que dividen dos volumenes vecinos, ubicadas en puntos intermedios entre $WP$ y $PE$, los cuales identificamos como $w$ y $e$, respectivamente. 
+En la Figura 2 hemos resaltado un volumen de interes, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier volumen interno en nuestra grilla. Tambien deginamos los centros de los volumenes vecinos con las letras $W$ and $E$ (west and east, en ingles) y definimos las fronteras o planos que dividen dos volumenes vecinos, ubicadas en puntos intermedios entre $WP$ y $PE$ identificados con las letras minusculas $w$ y $e$, respectivamente. 
 
-[Flujos en cada cara del volumne]
+[Discretizacion de equacion]
 
