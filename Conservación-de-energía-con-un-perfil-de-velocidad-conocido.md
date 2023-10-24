@@ -14,13 +14,13 @@ $$\rho \hat{C}_p\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x
 
 $$ S = \int_V -h(T-T_\text{aire}) dV$$
 
-Generamos una grilla unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tuberia que representan los centros de $N$ volumenes. La distancia entre los puntos es $\delta x$, la cual es tambien el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tuberia es de $\delta x/2$, la cual es la mitad del ancho de un volumen.
+Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tuberia que representan los centros de $N$ volumenes. La distancia entre los puntos es $\delta x$, la cual es tambien el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tuberia es de $\delta x/2$, la cual es la mitad del ancho de un volumen.
 
 <p align="center">
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-En la Figura 2 hemos identificado un volumen de interes, cuyo centro hemos designado con la letra $P$, el cual representa cualquier volumen interno en nuestra grilla. Tmabien seginamos los centros de los volumenes vecinos con las letras $W$ and $E$ (west and east, en ingles).
+En la Figura 2 hemos identificado un volumen de interes, cuyo centro hemos designado con la letra $P$, el cual representa cualquier volumen interno en nuestra grilla. Tmabien seginamos los centros de los volumenes vecinos con las letras $W$ and $E$ (west and east, en ingles). Tambien definimos las fronteras o planos que dividen dos volumenes vecinos, ubicadas en puntos intermedios entre $WP$ y $PE$, los cuales identificamos como $w$ y $e$, respectivamente. 
 
 [Flujos en cada cara del volumne]
 
