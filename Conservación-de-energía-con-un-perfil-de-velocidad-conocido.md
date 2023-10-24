@@ -16,11 +16,11 @@ $$ S = \int_V -h(T-T_\text{aire}) dV$$
 
 Generamos una grilla unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tuberia que representan los centros de $N$ volumenes. La distancia entre los puntos es $\delta x$, la cual es tambien el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tuberia es de $\delta x/2$, la cual es la mitad del ancho de un volumen.
 
-Para 
-
 <p align="center">
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
+
+En la Figura 2 hemos designado 
 
 [Flujos en cada cara del volumne]
 
