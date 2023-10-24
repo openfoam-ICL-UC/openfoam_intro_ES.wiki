@@ -6,7 +6,7 @@ Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
 </p>
 
-[Explicacion de ecuacion diferencial de calor y reducccion a ecuacion final a usar]
+### Ecuacion diferencial y condiciones de borde
 
 $$\rho \hat{C}_p\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
