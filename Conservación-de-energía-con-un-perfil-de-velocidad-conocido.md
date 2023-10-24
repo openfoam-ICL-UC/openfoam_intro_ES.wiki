@@ -1,3 +1,5 @@
+En esta seccion aplicaremos el metodo de volumenes finitos a un problema de contorno que describe tranferencia de calor por conduccion y convecion.
+ 
 Consideramos una tubería circular de largo $L$ y diametro interno $d_i$ en la cual se transporta un fluido caliente. La tuberia tiene un ancho de pared muy delgado, por lo cual se considera que el diametro externo e interno son aproximadamente iguales. El fluido entra a la tuberia en $x=0$ a una temperature $T_{in}$ y se enfria por conveccion natural a medida que se tranporta por la tuberia. 
 
 <p align="center"> 
