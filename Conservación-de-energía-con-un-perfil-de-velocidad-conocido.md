@@ -8,11 +8,13 @@ Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la 
 
 ### Ecuacion diferencial y condiciones de borde
 
-$$\rho \hat{c}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{c}_p v_0 \frac{\partial T}{\partial x} + S$$
+[Explicar reduccion de balance de energia micro a esta ecuacion]
+
+$$\rho C_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho C_p v_0 \frac{\partial T}{\partial x} + S$$
 
 [Aplicar FVM steps to equation]
 
-$$ S = \int_V -h(T-T_\text{aire}) dV$$
+$$ S = \int_A -h(T-T_\text{aire}) dA$$
 
 ### Grilla
 
@@ -28,9 +30,19 @@ En la Figura 2 hemos resaltado un volumen de interes, cuyo centro hemos designad
 
 Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos. Comenzamos por integrar la equation diferencial en el volumen de control $P$:
 
-$$ \int_{V_P} \rho \hat{c}_p \frac{\partial T}{\partial t} d V + \int_{V_P} \rho \hat{c}_p v_0 \frac{\partial T}{\partial x} d V - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = \int_{V_P} S d V $$
+$$ \begin{aligned}
+\int_{V_P} \rho C_p \frac{\partial T}{\partial t} d V & && &&& &&&&\qquad\text{(Acumulacion de energia en volumne P)}\\
+& + \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V && &&& &&&&\qquad\text{(Transport neto de energia por conveccion)}\\
+& && - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V &&& &&&&\qquad\text{(Transporte neto de energia por conduccion)}\\
+& && &&& = \int_{V_P} S d V &&&&\qquad\text{(Produccion neta de energia en volumen P)}
+\end{aligned}$$
 
+Aplicamos el teormera de la divergencia o teorema e Gauss para convertir las integrales volumetricas que representas el transporte de energia en integrales de superficie en nuestro volumne de control P. Esto es al segundo y tercer termino del lado izquierdo de la ecuacion:
 
+$$ \int_{V_P} \rho C_p \frac{\partial T}{\partial t} d V + \int_{\partial V_P} \left(\rho C_p v_0  T\cdot\vec{n}\right)d S - \int_{\partial V_P} \left(k \frac{\partial T}{\partial x}\cdot\vec{n}\right)d S = \int_{V_P} S d V $$
 
-### Solucion in Python
+[Continua...]
 
+### Solucion de problema 1-D in Python
+
+[Comentar que en section f se implementa en 3-D en OF el mismo problema]
