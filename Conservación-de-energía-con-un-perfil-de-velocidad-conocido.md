@@ -30,12 +30,12 @@ En la Figura 2 hemos resaltado un volumen de interes, cuyo centro hemos designad
 
 Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos. Comenzamos por integrar la equation diferencial en el volumen de control $P$:
 
-$$ \begin{aligned}
-\int_{V_P} \rho C_p \frac{\partial T}{\partial t} d V & && &&& &&&&\qquad\text{(Acumulacion de energia en volumne P)}\\
-& + \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V && &&& &&&&\qquad\text{(Transport neto de energia por conveccion)}\\
-& && - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V &&& &&&&\qquad\text{(Transporte neto de energia por conduccion)}\\
-& && &&& = \int_{V_P} S d V &&&&\qquad\text{(Produccion neta de energia en volumen P)}
-\end{aligned}$$
+$$ \begin{alignat}{5}
+&\int_{V_P} \rho C_p \frac{\partial T}{\partial t} d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
+& &&+ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V && && &&\qquad\text{(Transport neto de energia por conveccion)}\\
+& && && - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V && &&\qquad\text{(Transporte neto de energia por conduccion)}\\
+& && && && = \int_{V_P} S d V &&\qquad\text{(Produccion neta de energia en volumen P)}
+\end{alignat}$$
 
 Aplicamos el teormera de la divergencia o teorema e Gauss para convertir las integrales volumetricas que representas el transporte de energia en integrales de superficie en nuestro volumne de control P. Esto es al segundo y tercer termino del lado izquierdo de la ecuacion:
 
