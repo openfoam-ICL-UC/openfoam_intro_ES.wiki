@@ -38,23 +38,25 @@ $$ \begin{alignat}{5}
 & && && && = \int_{V_P} S d V &&\qquad\text{(Produccion neta de energia en volumen P)}
 \end{alignat}$$
 
-Especificamente para nuestro caso se trata de un proble unidimensional en la coordenada $x$, entonces podemos expresar la misma ecuacion como:
+Nuestro caso se trata de un proble unidimensional en la coordenada $x$, entonces podemos expresar la misma ecuacion en la siguiente forma:
 
 $$ \frac{\partial}{\partial t}\frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p T(t,x) d x + \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p v_0 \frac{\partial T(t,x)}{\partial x} d x - \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  k \frac{\partial^2 T(t,x)}{\partial x^2} d x = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  S(t,x) d x $$
 
-Definimos la cantidad aproximada promedio de nuestra variable desconocida, en este caso la temperatura $T$,  en nuestro volumen de control, como:
+Definimos la cantidad promedio aproximada de nuestra variable desconocida, en este caso la temperatura $T$, dentro de nuestro volumen de control, como:
 
 $$ T_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} T(t,x) d x$$
 
-y tambien el promedio local en nuestro VC del termino de produccion, como:
+y tambien el promedio local del termino de produccion en nuestro volumen de control, como:
 
 $$ S_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} S(t,x) d x$$
 
-De esta forma podemos escribir nuestra ecuacion deiferencial como
+De esta forma podemos escribir la ecuacion deiferencial como
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \rho C_p v_0\frac{T(t,x_{1+1/2})-T(t,x_{1-1/2})}{\Delta x} - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
+Utilizaremos un esquema central de segundo order para aproximar los flux de transporte de calor. Aproximamos el flux de conduccion de calor como:
 
+$$ F^{D}_{i-1/2} = -k \frac{\partial T}{\partial x}(t,x_{i-1/2}) = -k \frac{T(t,x_{i}) - T(t,x_{i-1})}{\Delta x} $$
 
 
 
