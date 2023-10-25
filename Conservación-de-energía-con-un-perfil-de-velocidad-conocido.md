@@ -54,7 +54,11 @@ De esta forma podemos escribir la ecuacion deiferencial como
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \rho C_p v_0\frac{T(t,x_{1+1/2})-T(t,x_{1-1/2})}{\Delta x} - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
-Utilizaremos un esquema central de segundo order para aproximar los flux de transporte de calor. Para el flux de conduccion de calor aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
+Utilizaremos un esquema central de segundo order para aproximar los flux de transporte de calor. Para el flux de conveccion de calor...
+
+[Add central approx for convective term]
+
+Para el flux de conduccion de calor aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
 
 $$ \begin{alignat}{2}
 F^D_{i-1/2} = -k \frac{\partial T}{\partial x}\left(t,x_{i-1/2}\right) =& -k \frac{T(t,x_{i}) - T(t,x_{i-1})}{\Delta x} + O(\Delta x^2)\\
