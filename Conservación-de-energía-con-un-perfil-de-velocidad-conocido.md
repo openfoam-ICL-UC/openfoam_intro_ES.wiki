@@ -74,6 +74,6 @@ Realizamos la misma aproximacion para el flux por conduccion de calor que cruza 
 
 [Comentar que en section f se implementa en 3-D en OF el mismo problema]
 
-Como vimos una parte fundamental del metodo de volumenes finitos  es convertir las integrales volumentricas que aparecen en nuestra aproximacion a integrales de superficie en nuestros volumnes de control. Para esto se utiliza el teorema de la divergencia o teorema de Gauss expresa que el flujo saliente de un campo vectorial a través de una superficie cerrada es igual a la integral de volumen de la divergencia sobre la región dentro de esta misma superficie. El teorema de la divergencia en su forma general para multiple dimensiones es:
+Como vimos una parte fundamental del metodo de volumenes finitos  es convertir las integrales volumentricas que aparecen en nuestra aproximacion a integrales de superficie en los volumnes de control. Para esto se utiliza el teorema de la divergencia o teorema de Gauss, el que expresa que el flujo saliente de un campo vectorial a través de una superficie cerrada es igual a la integral de volumen de la divergencia sobre la región dentro de esta misma superficie. El teorema de la divergencia en su forma general para multiple dimensiones es:
 
 $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V_P} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
