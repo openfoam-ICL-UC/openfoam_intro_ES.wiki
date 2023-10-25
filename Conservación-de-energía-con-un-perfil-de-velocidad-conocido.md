@@ -24,11 +24,12 @@ Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-En la Figura 2 hemos resaltado un volumen de control (VC) de interes, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier VC interno en nuestra grilla. Tambien deginamos los centros de los VC vecinos con las letras $W$ and $E$ (west and east, en ingles) y definimos las fronteras o planos que dividen dos volumenes vecinos, ubicadas en puntos intermedios entre $WP$ y $PE$ identificados con las letras minusculas $w$ y $e$, respectivamente. 
+En la Figura 2 hemos resaltado un volumen de control de interes, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier VC interno en nuestra grilla. Tambien deginamos los centros de los VC vecinos con las letras $W$ and $E$ (west and east, en ingles) y definimos las fronteras o planos que dividen dos volumenes vecinos, ubicadas en puntos intermedios entre $WP$ y $PE$ identificados con las letras minusculas $w$ y $e$, respectivamente. 
 
 ### Discretización
 
-Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos. Comenzamos por integrar la equation diferencial en el volumen de control con punto central $P$:
+Discretizamos la ecuacion dieferencial utilizando el metodo de volumenes finitos. Ademas utilizaremos un metodo semi-discreto donde solo discretizamos en el espacio y no el tiempo, este metodo se conoce como metodo de lineas (MOL).
+Comenzamos por integrar la equation diferencial en el volumen de control con punto central $P$:
 
 $$ \begin{alignat}{5}
 &\frac{\partial}{\partial t}\int_{V_P} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
@@ -39,14 +40,30 @@ $$ \begin{alignat}{5}
 
 Especificamente para nuestro caso se trata de un proble unidimensional en la coordenada $x$, entonces podemos expresar la misma ecuacion como:
 
-$$ \frac{\partial}{\partial t}\frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p T d x + \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p v_0 \frac{\partial T}{\partial x} d x - \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  k \frac{\partial^2 T}{\partial x^2} d x = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  S d x $$
+$$ \frac{\partial}{\partial t}\frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p T(t,x) d x + \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p v_0 \frac{\partial T(t,x)}{\partial x} d x - \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  k \frac{\partial^2 T(t,x)}{\partial x^2} d x = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  S(t,x) d x $$
 
-Aplicamos el teorema de la divergencia o teorema de Gauss para convertir las integrales volumétricas que representan el transporte de energía en integrales de superficie en nuestro volumne de control. Estos son el segundo y tercer término del lado izquierdo de la ecuación:
+Definimos la cantidad aproximada promedio de nuestra variable desconocida, en este caso la temperatura $T$,  en nuestro volumen de control, como:
 
-$$ \frac{\partial}{\partial t}\int_{V_P} \rho C_p T d V + \int_{\partial V_P} \left(\rho C_p v_0  T\cdot\vec{n}\right)d S - \int_{\partial V_P} \left(k \frac{\partial T}{\partial x}\cdot\vec{n}\right)d S = \int_{V_P} S d V $$
+$$ T_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} T(t,x) d x$$
+
+y tambien el promedio local en nuestro VC del termino de produccion, como:
+
+$$ S_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} S(t,x) d x$$
+
+De esta forma podemos escribir nuestra ecuacion deiferencial como
+
+$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \rho C_p v_0\frac{T(t,x_{1+1/2})-T(t,x_{1-1/2})}{\Delta x} - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
+
+
+
+
 
 [Continua...]
 
 ### Solución de problema 1-D in Python
 
 [Comentar que en section f se implementa en 3-D en OF el mismo problema]
+
+Como vimos una parte fundamental del metodo de volumenes finitos  es convertir las integrales volumentricas que aparecen en nuestra aproximacion a integrales de superficie en nuestros volumnes de control. Para esto se utiliza el teorema de la divergencia o teorema de Gauss expresa que el flujo saliente de un campo vectorial a través de una superficie cerrada es igual a la integral de volumen de la divergencia sobre la región dentro de esta misma superficie. El teorema de la divergencia en su forma general para multiple dimensiones es:
+
+$$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V_P} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
