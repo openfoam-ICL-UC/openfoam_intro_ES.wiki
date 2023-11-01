@@ -14,13 +14,13 @@ Donde el primer término a la izquierda representa la acumulación de la cantida
 
 ### Conservación de calor y masa
 
-Para el caso de transferencia de calor o transferencia de masa, siempre existe un término de transporte molecular como sumando en el lado derecho de la ecuación. Para la transferencia de masa, $\phi = c$ y el flux de la especie $c$ está gobernado por la Ley de Fick para transferencia de masa,
+Para el caso de transferencia de calor o transferencia de masa, siempre existe un término de transporte molecular como sumando en el lado derecho de la ecuación. Para la transferencia de masa, $\phi = c$ y el flux de la especie $A$ está gobernado por la Ley de Fick para transferencia de masa,
 
 $$f_{c} = - \mathfrak{D}_{AB} \nabla c_A$$
 
 donde $\mathfrak{D}_{AB}$ es la difusividad de la especie A en el medio B en una mezcla binaria, y $c_A$ es la concentración de la especie A. Recordemos que el flux de una propiedad es la cantidad de propiedad que fluye por un punto específico del espacio, por unidad de superficie por unidad de tiempo.
 
-Para la conservación de calor, $\phi = \hat{e}$ y la Ley de Fourier gobierna la transferencia de calor por conducción térmica
+Para la conservación de energía, $\phi = \hat{e}$ y la Ley de Fourier gobierna la transferencia de calor por conducción térmica
 
 $$ f_{e} = - k \nabla T $$
 
