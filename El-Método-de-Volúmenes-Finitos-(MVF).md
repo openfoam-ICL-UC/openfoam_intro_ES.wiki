@@ -53,12 +53,12 @@ Donde $S_e$ es el área de la cara este del VC y $f_e$ es el valor de $f$ en el 
 ### Regla trapezoidal
 Se requiere el valor de f en las esquinas nor-este (ne) y sureste (se) de la cara de interés. Este método es de segundo orden de precisión
 
-$$ F_e = \int_{S_e} f dS = \bar{f_e} \frac{S_e}{2} (f_{ne} + f_{se})$$
+$$ F_e = \int_{S_e} f dS = \frac{S_e}{2} (f_{ne} + f_{se})$$
 
 ### Regla de Simpson
 Se requiere el valor de f en tres puntos: las esquinas nor-este (ne), sureste (se) y en el centro de la cara de interés. Este método es de cuarto orden de precisión. Para que la solución del sistema mantenga el mismo orden de precisión, se requiere aproximar los valores de $f$ con una aproximación de al menos el mismo orden de precisión que la regla de Simpson. Esto se puede lograr ajustando polinomios cúbicos.
 
-$$ F_e = \int_{S_e} f dS = \bar{f_e} \frac{S_e}{6} (f_{ne} + 4f_e f_{se})$$
+$$ F_e = \int_{S_e} f dS = \frac{S_e}{6} (f_{ne} + 4f_e f_{se})$$
 
 #### Referencias:
 
