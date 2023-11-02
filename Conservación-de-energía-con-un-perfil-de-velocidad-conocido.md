@@ -73,11 +73,12 @@ $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \rho C_p v_0\frac{T(t,x_{1+1/2}
 
 Necesitamos evaluar los valores de temperature y de gradientes de temperature en las fronteras del volumen de control, $w$ y $e$ ubicados en $x_{i-1/2}$ y $x_{1+1/2}$, respectivamente, para evaluas el flux de calor por convección y conducción. Para esto recordaremos dos esquemas de interporlacion, la interpolación Upwind y la interpolación lineal:
 
-$$ T_e =\begin{cases}
-T_P &\textrm{ if } (\mathbf{v}\cdot\vec{v})_e>0\\
-T_E &\textrm{ if } (\mathbf{v}\cdot\vec{v})_e<0
+$$ \textrm{Upwind:}\quad T_e =\begin{cases}
+T_P &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e>0\\
+T_E &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e<0
 \end{cases}$$
 
+$$ \textrm{Lineal:}\quad T_e = T_E\lambda_e + T_P(1 - \lambda_e),\quad\textrm{where, }\lambda_e = \frac{x_e - x_P}{x_E - x_P}$$
 
 Para el flux de conveccion de calor...
 
