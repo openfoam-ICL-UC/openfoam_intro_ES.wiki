@@ -8,24 +8,28 @@ Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la 
 
 ### Ecuación diferencial y condiciones de borde
 
-Primero escribimos la ecuacion diferencial que describe el cambio de energía interna (o ecuacion de energía calorífica) por unidad de volumne:
+Primero escribimos la ecuación diferencial que describe el cambio de energía interna (o ecuación de energía calorífica) por unidad de volumne:
 
 $$ \begin{alignat}{5}
-&\frac{\partial (\rho \hat{\mathcal{U}})}{\partial t} + \left(\rho\mathbf{v}\cdot\nabla\hat{\mathcal{U}}\right) = && && && &&\qquad\text{(Velocidad de ganacia de energia interna)}\\
+&\frac{\partial (\rho \hat{\mathcal{U}})}{\partial t} + \left(\rho\mathbf{v}\cdot\nabla\hat{\mathcal{U}}\right) = && && && &&\qquad\text{(Velocidad de ganacia de energía interna)}\\
 & && -\left(\nabla\cdot \mathbf{q}\right) && && &&\qquad\text{(Transporte neto de entrada energía interna por conducción)}\\
 & && && -p\left(\nabla\cdot \mathbf{v}\right) && &&\qquad\text{(Cambio reversible de aumento de energía interna por compresión)}\\
 & && && && -\left(\mathbf{\tau}:\nabla\mathbf{v}\right) &&\qquad\text{(Cambio irreversible de aumento de energía interna por disipación viscosa)}
 \end{alignat}$$
 
-Haciendo uso de la definición termodinámica de energía internal $\hat{\mathcal{U}} = \hat{\mathcal{H}} - p\hat{V}$ y teniendo en cuenta the la entalpia puede considerar una funcion de la temperatura y la presión $d\hat{\mathcal{H}} = \hat{C}_p dT +\left[\hat{V} - T\left(\frac{\partial \hat{V}}{\partial T}\right)_p\right]dp$ se puede expresar la ecuacion de cambio de energia interna en funcion de la temperatura:
+Haciendo uso de la definición termodinámica de energía internal, $\hat{\mathcal{U}} = \hat{\mathcal{H}} - p\hat{V}$, y teniendo en cuenta que la entalpía se puede considerar una función de la temperatura y la presión, $d\hat{\mathcal{H}} = \hat{C}_p dT +\left[\hat{V} - T\left(\frac{\partial \hat{V}}{\partial T}\right)_p\right]dp$, se puede expresar la ecuación de cambio de energía interna en función de la temperatura:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right) - \left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p\left(\frac{\partial p}{\partial t} +\mathbf{v}\cdot\nabla p\right)-\left(\mathbf{\tau}:\nabla\mathbf{v}\right)$$
 
-Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es despreciable, ya que en general es solo importante en fluidos con gradientes de velocidad enormes, y (2) que se aplicara a un fluido con densidad contante y por lo tanto el tercer termino de la derecha de la ecuacion es zero (\left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p=0)
+Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es despreciable, ya que en general es sólo importante en fluidos con gradientes de velocidad enormes, y (2) se considera a un fluido con densidad contante y por lo tanto el tercer término de la derecha de la ecuación se elimina $\left(\left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p=0\right)$:
 
-$$\rho C_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho C_p v_0 \frac{\partial T}{\partial x} + S$$
+$$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right)$$
 
-[Aplicar FVM steps to equation]
+Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para la conducción térmica, un perfil de velocidad flujo pistón y agregando un término de fuente homogeneo, escribimos:
+
+$$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
+
+Hemos escrito la transferencia de calor por convección natural como un término de fuente homogeneo, pero en realidad es un fenómeno que ocurre en la superficie de la tubería, por lo tanto debemos considerar la integral a lo largo del area de transferencia del elemento de volumen a considerar que en nuestro caso es una sección tranversal de tubería:
 
 $$ S = \int_A -h(T-T_\text{aire}) dA$$
 
@@ -37,7 +41,7 @@ Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier volumen de control interno en nuestra grilla. También deginamos los centros de los volúmenes de control vecinos con las letras $W$ and $E$ (west and east, en inglés) y definimos las fronteras o planos que dividen dos volúmenes vecinos, ubicadas en puntos intermedios entre $WP$ y $PE$ e identificadas con las letras minusculas $w$ y $e$, respectivamente. 
+En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier volumen de control interno en nuestra grilla. También designamos los centros de los volúmenes de control vecinos con las letras $W$ and $E$ (west and east, en inglés) y definimos las fronteras o planos, ubicadas en puntos intermedios entre $WP$ y $PE$ e identificadas con las letras minusculas $w$ y $e$, respectivamente. 
 
 ### Discretización
 
@@ -67,11 +71,15 @@ De esta forma podemos escribir la ecuación deiferencial como:
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \rho C_p v_0\frac{T(t,x_{1+1/2})-T(t,x_{1-1/2})}{\Delta x} - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
-Utilizaremos un esquema central de segundo order para aproximar los flux de transporte de calor. Para el flux de conveccion de calor...
+Para el flux de conveccion de calor...
 
-[Add central approx for convective term]
+$$ \begin{alignat}{2}
+F^C_{i-1/2} = & \\
+=& \\
+\approx & 
+\end{alignat}$$
 
-Para el flux de conducción de calor aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
+Para el flux de conducción de calor utilizamos un esquema central de segundo order, por lo que aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
 
 $$ \begin{alignat}{2}
 F^D_{i-1/2} = -k \frac{\partial T}{\partial x}\left(t,x_{i-1/2}\right) =& -k \frac{T(t,x_{i}) - T(t,x_{i-1})}{\Delta x} + O(\Delta x^2)\\
@@ -81,7 +89,7 @@ F^D_{i-1/2} = -k \frac{\partial T}{\partial x}\left(t,x_{i-1/2}\right) =& -k \fr
 
 Realizamos una aproximación analoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_{i+1/2}$. 
 
-[Continua...]
+Para la derivada en el tiempo utilizamos un esquema [continuar]
 
 ### Solución de problema 1-D in Python
 
