@@ -27,17 +27,38 @@ $$ f_{e} = - k \nabla T $$
 ## El método de volúmenes finitos
 1. El primer paso consiste en definir volúmenes de control (VC) en una grilla adecuada y se asigna el nodo computacional en su centro. Luego, se asigna Alternativamente, se definen las ubicaciones de los nodos y construir volúmenes de control alrededor de ellos. Esto produce que las caras de los volúmenes de control se encuentren entre medio de dos nodos. En cualquiera de los dos casos, es importante que los VC no se traslapen para garantizar la conservación global. En este curso se favorecerá el primer método. A modo de introducción, se asumirá que el vector velocidad $\mathbf{v}$ y las propiedades termofísicas son conocidas. Para obtener un sistema de ecuaciones algebraicas a partir de la forma integral de las ecuaciones de conservación, se deben aproximar las integrales utilizando diversas fórmulas de cuadratura.
 
-
 ## Fórmulas de cuadratura para aproximar integrales de superficie
 El método de volúmenes finitos es aplicable a sistemas 1-D, 2-D y 3-D. La superficie del volumen de control consiste de dos (1-D), cuatro (2-D) o seis (3-D) caras planas. El flux neto a través de un volumen de control es la suma de las integrales sobre todas las caras:
 
 $$ \int_S f dS = \sum_k \int_{S_k} f dS $$
 
-donde $f$ es el componente del flux convectivo ($\rho \phi \mathbf{v} \cdot n$) o difusivo ($\Gamma \nabla \phi \cdot \mathbf{n}$) en la dirección normal a la cara del volumen de control. A modo de ilustración, se aplicará el método a un dominio 2-D. Cada nodo tiene cuatro vecinos: a la derecha o este (E), a la izquierda u oeste (W), hacia adelante o hacia el norte (N) y hacia atrás o sur (S), como se muestra en la Figura 1. La aproximación 
+donde $f$ es el componente del flux convectivo ($\rho \phi \mathbf{v} \cdot n$) o difusivo ($\Gamma \nabla \phi \cdot \mathbf{n}$) en la dirección normal a la cara del volumen de control. A modo de ilustración, se aplicará el método a un dominio 2-D. Cada nodo tiene cuatro vecinos: a la derecha o este (E), a la izquierda u oeste (W), hacia adelante o hacia el norte (N) y hacia atrás o sur (S), como se muestra en la Figura 1. 
 
 ![2-D-grid-ferziger](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/cc0e3b0e-8daf-4a43-893d-44e38338453e)
 
-Figura 1: Ilustración de un volúmen de control (VC) en una grilla cartesiana 2-D. Reimpreso de Ferziger et al. Computational methods for fluid dynamics. Springer, 2019.
+Figura 1: Ilustración de un volúmen de control (VC) en una grilla cartesiana 2-D. _Reimpreso de Ferziger et al. Computational methods for fluid dynamics. Springer, 2019._
+
+Nótese que en estricto rigor, para cada cara es necesario conocer el valor de $f$ en cada punto de la cara. Esta información no está disponible directamente, ya que la en la grilla se almacenan únicamente los valores de la variable $\phi$ en los centros de las caras. Por lo tanto, es necesario aplicar una aproximación en dos niveles:
+
+* La integral de aproxima en términos de los valores de las variables en uno o más puntos de cada cara
+* Los valores de $f$ en toda la cara se aproximan a los valores nodales o del centro del VC.
+
+### Regla del punto medio
+La aproximación más simple es la regla del punto medio, en donde la integral se aproxima por el producto el integrando evaluado al centro de la cara por el área de la cara. Sin perder generalidad, se ejemplificarán las fórmulas de discretización para la cara hacia la derecha del nodo, $e$. Estas fórmulas son válidas para todas las caras del VC. El flujo que sale por la cara hacia el este, denominada $e$, por el mecanismo $f$ es
+
+$$F_e = \int_{S_e} f dS = \bar{f_e} S_e \approx f_e S_e $$
+
+Donde $S_e$ es el área de la cara este del VC y $f_e$ es el valor de $f$ en el centro de la cara, que a su vez es una aproximación del promedio de $f$ sobre la cara $e$. Esta aproximación de la integral tiene una precisión de segundo orden, siempre que se conozcan $f_e$. Dado que esto no es así, $f_e$ se debe aproximar y para mantener la precisión de segundo orden de la integral, la aproximación de $f_e$ también debe ser de segundo orden.
+
+### Regla trapezoidal
+Se requiere el valor de f en las esquinas nor-este (ne) y sureste (se) de la cara de interés. Este método es de segundo orden de precisión
+
+$$ F_e = \int_{S_e} f dS = \bar{f_e} \frac{S_e}{2} (f_{ne} + f_{se})$$
+
+### Regla de Simpson
+Se requiere el valor de f en tres puntos: las esquinas nor-este (ne), sureste (se) y en el centro de la cara de interés. Este método es de cuarto orden de precisión. Para que la solución del sistema mantenga el mismo orden de precisión, se requiere aproximar los valores de $f$ con una aproximación de al menos el mismo orden de precisión que la regla de Simpson. Esto se puede lograr ajustando polinomios cúbicos.
+
+$$ F_e = \int_{S_e} f dS = \bar{f_e} \frac{S_e}{6} (f_{ne} + 4f_e f_{se})$$
 
 #### Referencias:
 
