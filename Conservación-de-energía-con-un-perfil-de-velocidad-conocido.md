@@ -21,17 +21,19 @@ Haciendo uso de la definición termodinámica de energía internal, $\hat{\mathc
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right) - \left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p\left(\frac{\partial p}{\partial t} +\mathbf{v}\cdot\nabla p\right)-\left(\mathbf{\tau}:\nabla\mathbf{v}\right)$$
 
+[Comentario de porque es mas practica esta ecuacion]
+
 Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es despreciable, ya que en general es sólo importante en fluidos con gradientes de velocidad enormes, y (2) se considera a un fluido con densidad contante y por lo tanto el tercer término de la derecha de la ecuación se elimina $\left(\left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p=0\right)$:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right)$$
 
-Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para la conducción térmica, un perfil de velocidad flujo pistón y agregando un término de fuente homogeneo, escribimos:
+Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para describir el flux de calor por conducción, un perfil de velocidad flujo pistón con una velocidad fija $v_0$ y agregando un término de fuente homogeneo, escribimos:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
-Hemos escrito la transferencia de calor por convección natural como un término de fuente homogeneo, pero en realidad es un fenómeno que ocurre en la superficie de la tubería. Para encontrar el término volumétrico, realizamos un balance diferencial sobre un elemento de cilindro diferencial de espesor $ \Delta z$ exclusivamente para el término de fuente: 
+Hemos escrito la transferencia de calor por convección natural como un término de fuente homogeneo, pero en realidad es un fenómeno que ocurre en la superficie de la tubería. Para encontrar el término fuente volumétrico, realizamos un balance diferencial sobre un elemento de cilindro diferencial de espesor $\Delta z$: 
 
-$$ S = \frac{-h(T-T_\text{aire}) \cdot (\pi d_i \Delta z)}{\pi \frac{d_i^2}{4} \Delta z} = \frac{-4 h(T-T_\text{aire})}{d_i} $$
+$$ S = \frac{-h(T-T_\text{aire})(\pi d_i \Delta z)}{\pi \frac{d_i^2}{4} \Delta z} = \frac{-4 h(T-T_\text{aire})}{d_i} $$
 
 ### Grilla
 
@@ -71,7 +73,7 @@ De esta forma podemos escribir la ecuación diferencial como:
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \rho C_p v_0\frac{T(t,x_{1+1/2})-T(t,x_{1-1/2})}{\Delta x} - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
-Necesitamos evaluar los valores de temperature y de gradientes de temperature en las fronteras del volumen de control, $w$ y $e$ ubicados en $x_{i-1/2}$ y $x_{1+1/2}$, respectivamente, para evaluas el flux de calor por convección y conducción. Para esto recordaremos dos esquemas de interporlacion, la interpolación Upwind y la interpolación lineal:
+Necesitamos evaluar los valores de temperature y de gradientes de temperature en las fronteras del volumen de control, $w$ y $e$ ubicados en $x_{i-1/2}$ y $x_{1+1/2}$, respectivamente, para evaluas el flux de calor por convección y conducción. Para esto recordaremos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
 $$ \textrm{Upwind:}\quad T_e =\begin{cases}
 T_P &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e>0\\
@@ -80,7 +82,7 @@ T_E &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e<0
 
 $$ \textrm{Lineal:}\quad T_e = T_E\lambda_e + T_P(1 - \lambda_e),\quad\textrm{where, }\lambda_e = \frac{x_e - x_P}{x_E - x_P}$$
 
-Para el flux de conveccion de calor...
+Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $e$ ubicada en $x_{i+1/2}$:
 
 $$ \begin{alignat}{2}
 F^C_{i-1/2} = & \\
