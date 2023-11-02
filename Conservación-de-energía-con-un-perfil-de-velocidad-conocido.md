@@ -8,7 +8,20 @@ Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la 
 
 ### Ecuación diferencial y condiciones de borde
 
-[Explicar reduccion de balance de energia micro a esta ecuacion]
+Primero escribimos la ecuacion diferencial que describe el cambio de energía interna (o ecuacion de energía calorífica) por unidad de volumne:
+
+$$ \begin{alignat}{5}
+&\frac{\partial (\rho \hat{\mathcal{U}})}{\partial t} + \left(\rho\mathbf{v}\cdot\nabla\hat{\mathcal{U}}\right) = && && && &&\qquad\text{(Velocidad de ganacia de energia interna)}\\
+& && -\left(\nabla\cdot \mathbf{q}\right) && && &&\qquad\text{(Transporte neto de entrada energía interna por conducción)}\\
+& && && -p\left(\nabla\cdot \mathbf{v}\right) && &&\qquad\text{(Cambio reversible de aumento de energía interna por compresión)}\\
+& && && && -\left(\mathbf{\tau}:\nabla\mathbf{v}\right) &&\qquad\text{(Cambio irreversible de aumento de energía interna por disipación viscosa)}
+\end{alignat}$$
+
+Haciendo uso de la definición termodinámica de energía internal $\hat{\mathcal{U}} = \hat{\mathcal{H}} - p\hat{V}$ y teniendo en cuenta the la entalpia puede considerar una funcion de la temperatura y la presión $d\hat{\mathcal{H}} = \hat{C}_p dT +\left[\hat{V} - T\left(\frac{\partial \hat{V}}{\partial T}\right)_p\right]dp$ se puede expresar la ecuacion de cambio de energia interna en funcion de la temperatura:
+
+$$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right) - \left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p\left(\frac{\partial p}{\partial t} +\mathbf{v}\cdot\nabla p\right)-\left(\mathbf{\tau}:\nabla\mathbf{v}\right)$$
+
+Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es despreciable, ya que en general es solo importante en fluidos con gradientes de velocidad enormes, y (2) que se aplicara a un fluido con densidad contante y por lo tanto el tercer termino de la derecha de la ecuacion es zero (\left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p=0)
 
 $$\rho C_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho C_p v_0 \frac{\partial T}{\partial x} + S$$
 
@@ -77,3 +90,7 @@ Realizamos una aproximación analoga para el flux por conducción de calor que c
 Como vimos una parte fundamental del método de volumenes finitos  es convertir las integrales volumétricas que aparecen en nuestra aproximación a integrales de superficie en los volumnes de control. Para esto se utiliza el teorema de la divergencia o teorema de Gauss, el que expresa que el flujo saliente de un campo vectorial a través de una superficie cerrada es igual a la integral de volumen de la divergencia sobre la región dentro de esta misma superficie. El teorema de la divergencia en su forma general para multiple dimensiones se define como:
 
 $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
+
+#### Referencias:
+Bird - heat conservation chapter ?
+Ferziger, Joel H., Milovan Perić, and Robert L. Street. Computational methods for fluid dynamics. Springer, 2019. Chapters ?
