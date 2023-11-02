@@ -29,9 +29,9 @@ Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizan
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
-Hemos escrito la transferencia de calor por convección natural como un término de fuente homogeneo, pero en realidad es un fenómeno que ocurre en la superficie de la tubería, por lo tanto debemos considerar la integral a lo largo del area de transferencia del elemento de volumen a considerar que en nuestro caso es una sección tranversal de tubería:
+Hemos escrito la transferencia de calor por convección natural como un término de fuente homogeneo, pero en realidad es un fenómeno que ocurre en la superficie de la tubería. Para encontrar el término volumétrico, realizamos un balance diferencial sobre un elemento de cilindro diferencial de espesor $ \Delta z$ exclusivamente para el término de fuente: 
 
-$$ S = \int_A -h(T-T_\text{aire}) dA$$
+$$ S = \frac{-h(T-T_\text{aire}) \cdot (\pi d_i \Delta z)}{\pi \frac{d_i^2}{4} \Delta z} = \frac{-4 h(T-T_\text{aire})}{d_i} $$
 
 ### Grilla
 
@@ -67,7 +67,7 @@ y tambien el promedio local del termino de produccion en nuestro volumen de cont
 
 $$ S_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} S(t,x) d x$$
 
-De esta forma podemos escribir la ecuación deiferencial como:
+De esta forma podemos escribir la ecuación diferencial como:
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \rho C_p v_0\frac{T(t,x_{1+1/2})-T(t,x_{1-1/2})}{\Delta x} - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
