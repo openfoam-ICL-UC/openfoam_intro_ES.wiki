@@ -3,7 +3,7 @@ En esta sección introduciremos el método de volúmenes finitos. Para comprende
 
 # Introducción al método de volúmenes finitos
 
-El método de volúmenes finitos es una métódo numérico para resolver ecuaciones diferenciales parciales que describen fenómenos de transporte. El punto de partida de este método es la forma integral de las ecuaciones de conservación. Esto diferencia al método del método de diferencias finitas o elementos finitos, en que se resuelve la forma diferencial de las ecuaciones de conservación. El método consiste en dividir el dominio espacial en un conjunto de volúmenes de control finitos computacionales, sobre los cuales se aplica la ecuación de conservación de la cantidad física que se transporta. Luego, se obtiene un sistema de ecuaciones algebraicas que se resuelve para obtener la solución aproximada en cada volumen de control. El método de volúmenes finitos es muy flexible y puede adaptarse a geometrías complejas y condiciones de borde variadas. Además, el método garantiza la conservación global y local de la cantidad física que se transporta. El método de volúmenes finitos se ha aplicado exitosamente a problemas de transferencia de calor por conducción, convección y radiación, tanto en medios homogéneos como heterogéneos, y en diferentes regímenes térmicos.
+El método de volúmenes finitos es un métódo numérico para resolver ecuaciones diferenciales parciales que describen fenómenos de transporte. El punto de partida de este método es la forma integral de las ecuaciones de conservación. Esto diferencia al método del método de diferencias finitas o elementos finitos, en que se resuelve la forma diferencial de las ecuaciones de conservación. El método consiste en dividir el dominio espacial en un conjunto de volúmenes de control finitos computacionales, sobre los cuales se aplica la ecuación de conservación de la cantidad física que se transporta. Las variables computacionales se almacenan en el centro de cada uno de los volúmenes, y los valores de las variables en las caras del volumen se obtienen mediante interpolación. Luego, se obtiene un sistema de ecuaciones algebraicas que se resuelve para obtener la solución aproximada en cada volumen de control. El método de volúmenes finitos es muy flexible y puede adaptarse a geometrías complejas y condiciones de borde variadas. Además, el método garantiza la conservación global y local de la cantidad física que se transporta. El método de volúmenes finitos se ha aplicado exitosamente a problemas de transferencia de calor por conducción, convección y radiación, tanto en medios homogéneos como heterogéneos, y en diferentes regímenes térmicos.
 
 ## La forma integral de la ecuación de conservación de una cantidad escalar
 Antes de introducir el método, es conveniente recordar la forma integral de la ecuación de conservación de una cantidad escalar, tal como la energía o la masa, en un volumen de control $V$:
@@ -24,12 +24,21 @@ Para la conservación de energía, $\phi = \hat{e}$ y la Ley de Fourier gobierna
 
 $$ f_{e} = - k \nabla T $$
 
-## Ecuación de conservación de energía unidimensional en estado estacionario
-
-Ilustraremos el método de volúmenes finitos con un ejemplo sencillo que contiene la mayoría de las técnicas de discretización relevantes en coordenadas cartesianas.
-
-Consideremos el caso de conducción de calor unidireccional en un fluido que circula con una velocidad conocida $v_z \mathbf{\hat{z}}$. El perfil de velocidad se puede asumir como flujo pistón, y la velocidad es suficientemente alta para poder asumir que existe régimen turbulento. Por lo tanto, se asumirá que la temperatura no varía a través de cualquier sección transversal del sistema. A medida que el fluido circula, el fluido se calienta debido a la presencia de calentadores eléctricos en las paredes del conducto. Estas paredes emiten un flux de energía $f_{e, elec}$ que se puede modelar 
+## El método de volúmenes finitos
+1. El primer paso consiste en definir volúmenes de control (VC) en una grilla adecuada y se asigna el nodo computacional en su centro. Luego, se asigna Alternativamente, se definen las ubicaciones de los nodos y construir volúmenes de control alrededor de ellos. Esto produce que las caras de los volúmenes de control se encuentren entre medio de dos nodos. En cualquiera de los dos casos, es importante que los VC no se traslapen para garantizar la conservación global. En este curso se favorecerá el primer método. A modo de introducción, se asumirá que el vector velocidad $\mathbf{v}$ y las propiedades termofísicas son conocidas. Para obtener un sistema de ecuaciones algebraicas a partir de la forma integral de las ecuaciones de conservación, se deben aproximar las integrales utilizando diversas fórmulas de cuadratura.
 
 
+## Fórmulas de cuadratura para aproximar integrales de superficie
+El método de volúmenes finitos es aplicable a sistemas 1-D, 2-D y 3-D. La superficie del volumen de control consiste de dos (1-D), cuatro (2-D) o seis (3-D) caras planas. El flux neto a través de un volumen de control es la suma de las integrales sobre todas las caras:
 
+$$ \int_S f dS = \sum_k \int_{S_k} f dS $$
 
+donde $f$ es el componente del flux convectivo ($\rho \phi \mathbf{v} \cdot n$) o difusivo ($\Gamma \nabla \phi \cdot \mathbf{n}$) en la dirección normal a la cara del volumen de control. A modo de ilustración, se aplicará el método a un dominio 2-D. Cada nodo tiene cuatro vecinos: a la derecha o este (E), a la izquierda u oeste (W), hacia adelante o hacia el norte (N) y hacia atrás o sur (S), como se muestra en la Figura 1. La aproximación 
+
+![2-D-grid-ferziger](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/cc0e3b0e-8daf-4a43-893d-44e38338453e)
+
+Figura 1: Ilustración de un volúmen de control (VC) en una grilla cartesiana 2-D. Reimpreso de Ferziger et al. Computational methods for fluid dynamics. Springer, 2019.
+
+#### Referencias:
+
+Ferziger, Joel H., Milovan Perić, and Robert L. Street. Computational methods for fluid dynamics. Springer, 2019. Chapters 1 and 4.
