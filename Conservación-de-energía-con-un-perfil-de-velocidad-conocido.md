@@ -85,9 +85,9 @@ $$ \textrm{Lineal:}\quad T_e = T_E\lambda_e + T_P(1 - \lambda_e),\quad\textrm{wh
 Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $e$ ubicada en $x_{i+1/2}$:
 
 $$ \begin{alignat}{2}
-F^C_{i-1/2} = & \\
-=& \\
-\approx & 
+F^C_{i-1/2} = \rho C_p v_0 T(t,x_{i-1/2}) = & \rho C_p v_0 \frac{\left(T(t,x_{i}) + T(t,x_{i-1})\right)}{2} + O(\Delta x^2)\\
+=& \rho C_p v_0 \frac{\left(T_i(t) + T_{i-1}(t)\right)}{2} + O(\Delta x^2)\\
+\approx & \rho C_p v_0 \frac{\left(T_i(t) + T_{i-1}(t)\right)}{2}
 \end{alignat}$$
 
 Para el flux de conducción de calor utilizamos un esquema central de segundo order, por lo que aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
