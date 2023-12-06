@@ -82,13 +82,15 @@ T_E &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e<0
 
 $$ \textrm{Lineal:}\quad T_e = T_E\lambda_e + T_P(1 - \lambda_e),\quad\textrm{where, }\lambda_e = \frac{x_e - x_P}{x_E - x_P}$$
 
-Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $e$ ubicada en $x_{i+1/2}$:
+Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $e$ ubicada en $x_{i-1/2}$:
 
 $$ \begin{alignat}{2}
 F^C_{i-1/2} = \rho C_p v_0 T(t,x_{i-1/2}) = & \rho C_p v_0 \frac{\left(T(t,x_{i}) + T(t,x_{i-1})\right)}{2} + O(\Delta x^2)\\
 =& \rho C_p v_0 \frac{\left(T_i(t) + T_{i-1}(t)\right)}{2} + O(\Delta x^2)\\
 \approx & \rho C_p v_0 \frac{\left(T_i(t) + T_{i-1}(t)\right)}{2}
 \end{alignat}$$
+
+Realizamos una aproximación analoga para el flux por convección de calor que cruza la frontera $e$, $F^C_{i+1/2}$. 
 
 Para el flux de conducción de calor utilizamos un esquema central de segundo order, por lo que aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
 
@@ -98,7 +100,17 @@ F^D_{i-1/2} = -k \frac{\partial T}{\partial x}\left(t,x_{i-1/2}\right) =& -k \fr
 \approx & -k \frac{T_{i}(t) - T_{i-1}(t)}{\Delta x}
 \end{alignat}$$
 
-Realizamos una aproximación analoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_{i+1/2}$. 
+Realizamos una aproximación análoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_{i+1/2}$. 
+
+Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discretizada de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$) y también hemos sustituido el término de fuente homogéneo definido mas arriba:
+
+$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{2 \Delta x}\left(T_{i+1}(t)-T_{i-1}(t)\right) - \frac{k}{\Delta x^2}\left(T_{i+1}(t)-2 T_{i}(t)+T_{i-1}(t)\right) = \frac{-4 h(T_i(t)-T_\text{aire})}{d_i}$$
+
+Agrupamos los coeficientes para cada variable de temperatura en la grilla:
+
+$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \left[\frac{\rho C_p v_0}{2 \Delta x} - \frac{k}{\Delta x^2}\right]T_{i+1}(t) + \left[\frac{-\rho C_p v_0}{2 \Delta x} - \frac{k}{\Delta x^2}\right]T_{i-1}(t) + \left[\frac{2 k}{\Delta x^2} + \frac{4 h}{d_i}\right]T_i(t) = \frac{4 hT_\text{aire}}{d_i}$$
+
+Nos referimos a este método en el que sólo discretizamos los términos en el espacio de nuestro problema a los valores iniciales y de contorno  como Método de Lineas (ML). En el ML, las ecuacione diferenciales parciales se discretizan en todas excepto una de las dimensiones (usualmente el tiempo) para luego integrar el problema semi-discretizado como un sistem de ecuaciones diferenciales ordinarias (EDO) o un sistema de ecuaciones diferenciales algebraicas (EDA).
 
 Para la derivada en el tiempo utilizamos un esquema [continuar]
 
