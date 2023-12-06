@@ -116,9 +116,9 @@ De manera alternativa, también podemos discretizar la derivada en el tiempo, pa
 
 $$ T^{n+1} = T^n + f\left(t_n,T^n\right)\Delta t$$
 
-Discretizando la derivada en el timepo de la temeprature en la ecuacion anterior, obetenemos:
+Discretizando la derivada en el tiempo de la temperatura en la ecuación anterior, obtenemos:
 
-$$ T_i^{n+1} = T_i^{n} + \Delta t\left[-\frac{v_0}{2 \Delta x} + \frac{k}{\rho C_p \Delta x^2}\right]T_{i+1}^n + \Delta t\left[\frac{v_0}{2 \Delta x} + \frac{k}{\rho C_p\Delta x^2}\right]T_{i-1}^n + \Delta t\left[-\frac{2 k}{\rho C_p \Delta x^2} - \frac{4 h}{\rho C_p d_i}\right]T_i^n + \Delta t\frac{4 hT_\text{aire}}{\rho C_p d_i}$$
+$$ T_i^{n+1} = T_i^{n} + \left[-\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i+1}^n + \left[\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i-1}^n + \left[-\frac{\Delta t}{\Delta x^2}\frac{2 k}{\rho C_p} - \Delta t\frac{4 h}{\rho C_p d_i}\right]T_i^n + \Delta t\frac{4 hT_\text{aire}}{\rho C_p d_i}$$
 
 ### Solución de problema 1-D in Python
 
