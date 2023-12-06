@@ -102,7 +102,7 @@ F^D_{i-1/2} = -k \frac{\partial T}{\partial x}\left(t,x_{i-1/2}\right) =& -k \fr
 
 Realizamos una aproximación análoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_{i+1/2}$. 
 
-Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discretizada de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$) y también hemos sustituido el término de fuente homogéneo definido mas arriba:
+Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discreta de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$) y también hemos sustituido el término de fuente homogéneo definido mas arriba:
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{2 \Delta x}\left(T_{i+1}(t)-T_{i-1}(t)\right) - \frac{k}{\Delta x^2}\left(T_{i+1}(t)-2 T_{i}(t)+T_{i-1}(t)\right) = \frac{-4 h(T_i(t)-T_\text{aire})}{d_i}$$
 
@@ -110,9 +110,15 @@ Agrupamos los coeficientes para cada variable de temperatura en la grilla:
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \left[\frac{\rho C_p v_0}{2 \Delta x} - \frac{k}{\Delta x^2}\right]T_{i+1}(t) + \left[\frac{-\rho C_p v_0}{2 \Delta x} - \frac{k}{\Delta x^2}\right]T_{i-1}(t) + \left[\frac{2 k}{\Delta x^2} + \frac{4 h}{d_i}\right]T_i(t) = \frac{4 hT_\text{aire}}{d_i}$$
 
-Nos referimos a este método en el que sólo discretizamos los términos en el espacio de nuestro problema a los valores iniciales y de contorno  como Método de Lineas (ML). En el ML, las ecuacione diferenciales parciales se discretizan en todas excepto una de las dimensiones (usualmente el tiempo) para luego integrar el problema semi-discretizado como un sistem de ecuaciones diferenciales ordinarias (EDO) o un sistema de ecuaciones diferenciales algebraicas (EDA).
+Nos referimos a este método en el que sólo discretizamos los términos en el espacio de nuestro problema a los valores iniciales y de contorno  como Método de Lineas (ML). En el ML, las ecuacione diferenciales parciales se discretizan en todas excepto una de las dimensiones (usualmente el tiempo) para luego integrar el problema semi-discreto como un sistem de ecuaciones diferenciales ordinarias (EDO) o un sistema de ecuaciones diferenciales algebraicas (EDA).
 
-Para la derivada en el tiempo utilizamos un esquema [continuar]
+De manera alternativa, también podemos discretizar la derivada en el tiempo, para lo que utilizamos un esquema explicito Euler hacia delante:
+
+$$ T^{n+1} = T^n + f\left(t_n,T^n\right)\Delta t$$
+
+Discretizando la derivada en el timepo de la temeprature en la ecuacion anterior, obetenemos:
+
+$$ T_i^{n+1} = T_i^{n} + \Delta t\left[-\frac{v_0}{2 \Delta x} + \frac{k}{\rho C_p \Delta x^2}\right]T_{i+1}^n + \Delta t\left[\frac{v_0}{2 \Delta x} + \frac{k}{\rho C_p\Delta x^2}\right]T_{i-1}^n + \Delta t\left[-\frac{2 k}{\rho C_p \Delta x^2} - \frac{4 h}{\rho C_p d_i}\right]T_i^n + \Delta t\frac{4 hT_\text{aire}}{\rho C_p d_i}$$
 
 ### Solución de problema 1-D in Python
 
