@@ -1,6 +1,6 @@
 En esta sección aplicaremos el método de volúmenes finitos a un problema a los valores iniciales y de contorno unidimensional que describe tranferencia de calor por conducción y convección de un fluido y su enfriamieno por covección natural.
 
-Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la cual se transporta un fluido caliente. La tubería tiene un ancho de pared muy delgado, por lo cual se considerará que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperature $T_{in}$ y se enfría por convección natural a medida que se tranporta por la tubería, ya que la temperatura de los alrededores $T_{aire}$ es menor a la temperatura del fluido. El perfil de velocidad del fluido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo pistón, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$.
+Consideramos una tubería circular de largo $L$ (m) y diámetro interno $d_i$ (m) en la cual se transporta un fluido caliente. La tubería tiene un ancho de pared muy delgado, por lo cual se considerará que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperature $T_{in}$ (K) y se enfría por convección natural a medida que se tranporta por la tubería, ya que la temperatura de los alrededores $T_{aire}$ es menor a la temperatura del fluido. El perfil de velocidad del fluido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo pistón, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$ (m $\textrm{s}^{-1}$).
 
 <p align="center"> 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
@@ -31,9 +31,9 @@ Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizan
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
-Hemos escrito la transferencia de calor por convección natural como un término de fuente homogeneo, pero en realidad es un fenómeno que ocurre en la superficie de la tubería. Para encontrar el término fuente volumétrico, realizamos un balance diferencial sobre un elemento de cilindro diferencial de espesor $\Delta z$: 
+Hemos escrito la transferencia de calor por convección natural como un término de fuente homogéneo, $S$ (W $\textrm{m}^{-3}$), pero en realidad es un fenómeno que ocurre en la superficie de la tubería. Para encontrar el término fuente volumétrico, realizamos un balance diferencial sobre un elemento de cilindro diferencial de espesor $\Delta x$: 
 
-$$ S = \frac{-h(T-T_\text{aire})(\pi d_i \Delta z)}{\pi \frac{d_i^2}{4} \Delta z} = \frac{-4 h(T-T_\text{aire})}{d_i} $$
+$$ S = \frac{-h(T-T_\text{aire})(\pi d_i \Delta x)}{\pi \frac{d_i^2}{4} \Delta x} = \frac{-4 h(T-T_\text{aire})}{d_i} $$
 
 ### Grilla
 
