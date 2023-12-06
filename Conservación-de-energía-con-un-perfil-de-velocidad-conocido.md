@@ -1,6 +1,6 @@
 En esta sección aplicaremos el método de volúmenes finitos a un problema a los valores iniciales y de contorno unidimensional que describe tranferencia de calor por conducción y convección de un fluido y su enfriamieno por covección natural.
 
-Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la cual se transporta un fluido caliente. La tubería tiene un ancho de pared muy delgado, por lo cual se considera que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperature $T_{in}$ y se enfría por convección natural a medida que se tranporta por la tubería ya que la temperatura de los alrededores $T_{aire}$ es menor a la temperatura del fluido. El perfil de velocidad del fuido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo piston, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$.
+Consideramos una tubería circular de largo $L$ y diámetro interno $d_i$ en la cual se transporta un fluido caliente. La tubería tiene un ancho de pared muy delgado, por lo cual se considerará que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperature $T_{in}$ y se enfría por convección natural a medida que se tranporta por la tubería, ya que la temperatura de los alrededores $T_{aire}$ es menor a la temperatura del fluido. El perfil de velocidad del fluido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo pistón, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$.
 
 <p align="center"> 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
@@ -17,7 +17,7 @@ $$ \begin{alignat}{5}
 & && && && -\left(\mathbf{\tau}:\nabla\mathbf{v}\right) &&\qquad\text{(Cambio irreversible de aumento de energía interna por disipación viscosa)}
 \end{alignat}$$
 
-Haciendo uso de la definición termodinámica de energía internal, $\hat{\mathcal{U}} = \hat{\mathcal{H}} - p\hat{V}$, y teniendo en cuenta que la entalpía se puede considerar una función de la temperatura y la presión, $d\hat{\mathcal{H}} = \hat{C}_p dT +\left[\hat{V} - T\left(\frac{\partial \hat{V}}{\partial T}\right)_p\right]dp$, se puede expresar la ecuación de cambio de energía interna en función de la temperatura:
+Haciendo uso de la definición termodinámica de energía internal, $\hat{\mathcal{U}} = \hat{\mathcal{H}} - p\hat{V}$, y teniendo en cuenta que la entalpía se puede considerar una función de la temperatura y la presión, $d\hat{\mathcal{H}} = \hat{C}_p dT +\left[\hat{V} - T\left(\frac{\partial \hat{V}}{\partial T}\right)_p\right]dp$, podemos expresar la ecuación de cambio de energía interna en función de la temperatura:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right) - \left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p\left(\frac{\partial p}{\partial t} +\mathbf{v}\cdot\nabla p\right)-\left(\mathbf{\tau}:\nabla\mathbf{v}\right)$$
 
