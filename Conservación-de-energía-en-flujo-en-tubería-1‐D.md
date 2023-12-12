@@ -120,6 +120,22 @@ Discretizando la derivada en el tiempo de la temperatura en la ecuación anterio
 
 $$ T_i^{n+1} = T_i^{n} + \left[-\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i+1}^n + \left[\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i-1}^n + \left[-\frac{\Delta t}{\Delta x^2}\frac{2 k}{\rho C_p} - \Delta t\frac{4 h}{\rho C_p d_i}\right]T_i^n + \Delta t\frac{4 hT_\text{aire}}{\rho C_p d_i}$$
 
+Por último discretizamos las condiciones de borde
+
+Con condiciones de borde:
+
+$$ T|_{x=0} = T_{in}$$
+
+$$\frac{d T}{d x}|_{x=L} = 0$$
+
+Discretizamos las condiciones de borde y obtenemos en $x=0$:
+
+$$T_1 = T_{in}$$
+
+y en $x=L$:
+
+$$T_{N-2} - 4T_{N-1} +3T_{N} = 0$$
+
 ### Solución de problema 1-D in Python
 
 [Comentar que en section f se implementa en 3-D en OF el mismo problema]
