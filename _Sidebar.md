@@ -6,7 +6,7 @@
 
 > ### [(b) El Método de Volúmenes Finitos (MVF)](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/El-M%C3%A9todo-de-Vol%C3%BAmenes-Finitos-(MVF))
 
-> ### [(c) Conservación de energía con un perfil de velocidad conocido](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Conservaci%C3%B3n-de-energ%C3%ADa-con-un-perfil-de-velocidad-conocido)
+> ### [(c) Conservación de energía en flujo en tubería 1-D](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Conservaci%C3%B3n-de-energ%C3%ADa-con-un-perfil-de-velocidad-conocido)
 
 > ### [(d) Introducción a OpenFOAM](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM)
 
