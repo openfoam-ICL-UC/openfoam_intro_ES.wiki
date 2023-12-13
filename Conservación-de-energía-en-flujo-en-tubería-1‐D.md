@@ -132,9 +132,9 @@ $$ T_i^{n+1} = T_i^{n} + \left[-\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}
 
 Por último discretizamos las condiciones de borde, que estan definidas por:
 
-$$T(x=0) = T_{in}$$
+$$T(x=0,t) = T_{in}$$
 
-$$\frac{d T}{d x}(x=L) = 0$$
+$$\frac{d T}{d x}(x=L,t) = 0$$
 
 Discretizamos las condiciones de borde y obtenemos en $x=0$:
 
