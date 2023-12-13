@@ -6,7 +6,7 @@ Consideramos una tubería circular de largo $L$ (m) y diámetro interno $d_i$ (m
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
 </p>
 
-### Ecuación diferencial y condiciones de borde
+### Ecuación diferencial y condiciones de borde e inicial
 
 Primero escribimos la ecuación diferencial que describe el cambio de energía interna (o ecuación de energía calorífica) por unidad de volumne:
 
@@ -27,9 +27,19 @@ Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es 
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right)$$
 
-Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para describir el flux de calor por conducción, un perfil de velocidad flujo pistón con una velocidad fija $v_0$ y agregando un término de fuente homogeneo, escribimos:
+Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para describir el flux de calor por conducción, un perfil de velocidad flujo pistón con una velocidad fija $v_0$ y agregando un término de fuente homogéneo, escribimos:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
+
+Ecuación sujeta a la condición inicial:
+
+$$ T(x,t=0) = T_{in}$$
+
+Y a las condiciones de borde:
+
+$$ T(x=0,t) = T_{in} $$
+
+$$ \frac{d T}{d x}(x=L,t) = 0$$
 
 Hemos escrito la transferencia de calor por convección natural como un término de fuente homogéneo, $S$ (W $\textrm{m}^{-3}$), pero en realidad es un fenómeno que ocurre en la superficie de la tubería. Para encontrar el término fuente volumétrico, realizamos un balance diferencial sobre un elemento de cilindro diferencial de espesor $\Delta x$: 
 
@@ -120,13 +130,11 @@ Discretizando la derivada en el tiempo de la temperatura en la ecuación anterio
 
 $$ T_i^{n+1} = T_i^{n} + \left[-\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i+1}^n + \left[\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i-1}^n + \left[-\frac{\Delta t}{\Delta x^2}\frac{2 k}{\rho C_p} - \Delta t\frac{4 h}{\rho C_p d_i}\right]T_i^n + \Delta t\frac{4 hT_\text{aire}}{\rho C_p d_i}$$
 
-Por último discretizamos las condiciones de borde
+Por último discretizamos las condiciones de borde, que estan definidas por:
 
-Con condiciones de borde:
+$$T(x=0) = T_{in}$$
 
-$$ T|_{x=0} = T_{in}$$
-
-$$\frac{d T}{d x}|_{x=L} = 0$$
+$$\frac{d T}{d x}(x=L) = 0$$
 
 Discretizamos las condiciones de borde y obtenemos en $x=0$:
 
