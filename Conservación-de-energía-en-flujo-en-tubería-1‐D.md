@@ -128,7 +128,7 @@ $$ T^{n+1} = T^n + f\left(t_n,T^n\right)\Delta t$$
 
 Discretizando la derivada en el tiempo de la temperatura en la ecuación anterior, obtenemos:
 
-$$ T_i^{n+1} = T_i^{n} + \left[-\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i+1}^n + \left[\frac{\Delta t}{2 \Delta x}v_0 + \frac{\Delta t}{\Delta x^2}\frac{k}{\rho C_p}\right]T_{i-1}^n + \left[-\frac{\Delta t}{\Delta x^2}\frac{2 k}{\rho C_p} - \Delta t\frac{4 h}{\rho C_p d_i}\right]T_i^n + \Delta t\frac{4 hT_\text{aire}}{\rho C_p d_i}$$
+$$ T_i^{n+1} = T_i^{n} + \Delta t\left[\left(-\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{i+1}^n + \left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{i-1}^n + \left(-\frac{2 k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_i^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
 
 Por último discretizamos las condiciones de borde, que estan definidas por:
 
