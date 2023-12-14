@@ -1,5 +1,7 @@
 # [Workshop - Introducción a OpenFOAM para la Ingeniería Química](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Workshop-%E2%80%90-Introducci%C3%B3n-a-OpenFOAM-para-la-Ingenier%C3%ADa-Qu%C3%ADmica)
 
+> ## [Instalación de OpenFOAM](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Instalaci%C3%B3n-de-OpenFOAM)
+
 ## 1.1. Introducción al Método de Volúmenes Finitos en OpenFOAM
 
 > ### [(a) OpenFOAM: Una Herramienta Esencial para la Ingeniería Química y de Procesos](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/OpenFOAM:-Una-Herramienta-Esencial-para-la-Ingenier%C3%ADa-Qu%C3%ADmica-y-de-Procesos)
