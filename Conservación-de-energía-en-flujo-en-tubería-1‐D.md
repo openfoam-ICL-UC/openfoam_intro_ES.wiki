@@ -142,7 +142,17 @@ $$T_1 = T_{in}$$
 
 y en $x=L$:
 
-$$T_{N-2} - 4T_{N-1} +3T_{N} = 0$$
+$$\frac{T_{N+1} - T_{N}}{\Delta x} = 0$$
+ 
+$$ T_{N+1} = T_{N} $$
+
+Evaluando la ecuacion discretizada en el volúmen de control N:
+
+$$ T_N^{n+1} = T_N^{n} + \Delta t\left[\left(-\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N+1}^n + \left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N-1}^n + \left(-\frac{2 k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_N^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
+
+$$ T_N^{n+1} = T_N^{n} + \Delta t\left[\left(-\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N}^n + \left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N-1}^n + \left(-\frac{2 k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_N^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
+
+$$ T_N^{n+1} = T_N^{n} + \Delta t\left[\left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N-1}^n + \left(-\frac{v_0}{2 \Delta x} -\frac{k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_N^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
 
 ### Solución de problema 1-D in Python
 
