@@ -67,7 +67,7 @@ Si usted es capaz de ejecutar este comando, observará un mensaje que dice "Open
 
 `cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
 
-Este tutorial consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
+Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
 
 9. Genere la grilla computacional
 
@@ -77,10 +77,26 @@ Este tutorial consiste en la [simulación de flujo turbulento en estado estacion
 
 `pimpleFoam`
 
-Aparecerá en el terminal muchos números, que representan información de cada iteración del algoritmo. Espere entre 30 segundos y 2 minutos hasta que el algoritmo termine. Notará que aparece el mensaje "End". Si usted escribe
+Aparecerán en el terminal muchos números, que representan información de cada iteración del algoritmo. Espere entre 30 segundos y 2 minutos hasta que el algoritmo termine. Notará que aparece el mensaje "End". Si usted escribe el comando
 
 `ls`
 
-Se mostrará una lista de archivos en el directorio, y notará que apareceran 31 una serie de carpetas entre 0.01 hasta 0.3.  
+Se mostrará una lista de archivos en el directorio, y notará que aparecerán 31 una serie de carpetas entre 0.01 hasta 0.3. Estas carpetas contienen los resultados de la simulación, es decir, la presión y velocidad en función del espacio para cada espaciado de tiempo en donde se guardó la solución. Para visualizar estos resultados, se utiliza ParaView. 
 
-### Prueba de in
+11. En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
+
+`touch foam.foam`
+
+12. Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
+
+`paraview foam.foam`
+
+Se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
+
+![Vista de Paraview al momento de abrirse](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/paraview_1.png)
+
+Para mostrar la solución, haga clic en el botón "Apply". En caso de que la simulación se haya ejecutado de manera correcta, usted podrá ver el siguiente perfil de presiones en una malla 2-D. Este perfil representa la presión después de 0.01 segundos iniciada la simulación.
+
+![Perfil de presión después de 0.1 s de simulación para el caso pitzDaily](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/paraview_2.png)
+
+**¡Felicitaciones!** Usted ha completado de manera exitosa su instalación de OpenFOAM.
