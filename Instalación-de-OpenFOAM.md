@@ -8,10 +8,12 @@ Windows Subsystem for Linux (WSL) permite instalar distribuciones de Linux dentr
 
 [Instalación de Linux en Windows con WSL](https://learn.microsoft.com/es-es/windows/wsl/install)
 
-
 Si usted nunca ha utilizado la línea de comando de Linux o quiere asegurarse que configurará bien su WSL, le recomendamos acceder al siguiente tutorial (30 min):
 
 [Entrenamiento: Introducción a Subsistema de Windows para Linux](https://learn.microsoft.com/es-es/training/modules/wsl-introduction/?source=recommendations)
+
+Si aún no lo ha hecho, la primera vez que abra Ubuntu en Windows Subsystem for Linux, deberá usted crear un usuario y contraseña. En caso de tener problemas, visite la siguiente página:
+[Configuración de Ubuntu en WSL](https://learn.microsoft.com/es-es/windows/wsl/setup/environment#set-up-your-linux-username-and-password)
 
 ### Instalación de Visual Studio Code con la extensión WSL
 
@@ -23,7 +25,6 @@ Siga las instrucciones de la siguiente página de Microsoft Learn para instalar 
 
 Además de Visual Studio Code, el Terminal Windows es una herramienta invaluable para gestionar su distribución del subsistema de Windows en Linux. Para ello, siga las instrucciones de la subsección opcional ["Instalación de Terminal Windows (opcional)](https://learn.microsoft.com/es-es/windows/wsl/tutorials/wsl-vscode#install-windows-terminal-optional)
 
-### Configuración de Ubuntu en Windows Subsystem for Linux
 
 
 ### Instalación de pre-requisitos para la instalación de OpenFOAM
