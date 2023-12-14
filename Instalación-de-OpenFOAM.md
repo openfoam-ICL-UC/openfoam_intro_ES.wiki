@@ -67,12 +67,20 @@ Si usted es capaz de ejecutar este comando, observará un mensaje que dice "Open
 
 `cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
 
-Este tutorial
+Este tutorial consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
 
 9. Genere la grilla computacional
 
 `blockMesh`
 
-10. Ejecute el 
+10. Ejecute el solver `pimpleFoam` para flujo incompresible en estado no estacionario.
+
+`pimpleFoam`
+
+Aparecerá en el terminal muchos números, que representan información de cada iteración del algoritmo. Espere entre 30 segundos y 2 minutos hasta que el algoritmo termine. Notará que aparece el mensaje "End". Si usted escribe
+
+`ls`
+
+Se mostrará una lista de archivos en el directorio, y notará que apareceran 31 una serie de carpetas entre 0.01 hasta 0.3.  
 
 ### Prueba de in
