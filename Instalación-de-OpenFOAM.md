@@ -25,26 +25,54 @@ Siga las instrucciones de la siguiente página de Microsoft Learn para instalar 
 
 Además de Visual Studio Code, el Terminal Windows es una herramienta invaluable para gestionar su distribución del subsistema de Windows en Linux. Para ello, siga las instrucciones de la subsección opcional ["Instalación de Terminal Windows (opcional)](https://learn.microsoft.com/es-es/windows/wsl/tutorials/wsl-vscode#install-windows-terminal-optional)
 
+## Instalación de OpenFOAM en WSL
 
+Ahora que tenemos WSL, podemos utilizar la forma más fácil y robusta de instalar OpenFOAM desde Linux. Esta corresponde a utilizar el gestor de paquetes `apt-get` para instalar una versión precompilada de OpenFOAM.
 
-### Instalación de pre-requisitos para la instalación de OpenFOAM
+1. Utilice Windows Terminal para abrir el terminal de WSL
 
+2. Actualice los certificados de su distribución de Ubuntu
 
-### Descargar el código de fuente de OpenFOAM y el software de terceros desde la página oficial de OpenFOAM
+`sudo apt-get install ca-certificates`
+`sudo apt-get update`
 
+3. Agregue el repositorio de OpenFOAM utilizando el comando
 
-### Descomprimir los archivos
+`curl https://dl.openfoam.com/add-debian-repo.sh | sudo bash`
 
-`tar -xvf OpenFOAM-v2306.tgz`
-`tar -xvf ThirdParty-v2306.tgz`
+4. Actualice una vez más la información del repositorio
 
-### Pasos previos a la compilación
+`sudo apt-get update`
 
-
-### Compilación de OpenFOAM
-
+5. Instale la versión de OpenFOAM más reciente. Para este workshop,
+`sudo apt-get install openfoam2306-default`
 
 ### Instalación de ParaView
 
+ParaView es un software de visualización de resultados de simulación de mecánica computacional. Este software no viene instalado por defecto en OpenFOAM, y es necesario para poder visualizar y analizar los resultados. 
 
-### Test
+6. La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en WSL Windows Terminal.
+
+`apt install paraview`
+
+### Uso de OpenFOAM y test de instalación OpenFOAM + paraview
+
+7. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
+
+`openfoam2306`
+
+Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
+
+8. Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
+
+`cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
+
+Este tutorial
+
+9. Genere la grilla computacional
+
+`blockMesh`
+
+10. Ejecute el 
+
+### Prueba de in
