@@ -57,8 +57,7 @@ En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro he
 
 ### Discretización
 
-Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Además utilizaremos un metodo semi-discreto donde solo discretizamos en el espacio y no el tiempo, este método se conoce como metodo de lineas (MOL).
-Comenzamos por integrar la ecuación diferencial en el volumen de control con punto central $P$:
+Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el volúmen de control con punto central $P$ e integrarla sobre un paso fijo de tiempo $\Delta t$:
 
 $$ \begin{alignat}{5}
 &\frac{\partial}{\partial t}\int_{V_P} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
