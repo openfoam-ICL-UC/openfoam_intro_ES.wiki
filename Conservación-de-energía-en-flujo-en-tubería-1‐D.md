@@ -164,4 +164,7 @@ $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mat
 
 #### Referencias:
 Bird - heat conservation chapter ?
+
 Ferziger, Joel H., Milovan Perić, and Robert L. Street. Computational methods for fluid dynamics. Springer, 2019. Chapters ?
+
+Versteeg, H K, and Malalasekera, W, An Introduction to Computational Fluid Dynamics - The Finite Volume Method. Pearson Prentice Hall, 2007, 2nd edition.
