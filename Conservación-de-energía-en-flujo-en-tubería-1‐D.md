@@ -115,20 +115,30 @@ F^D_w = \left(-k \frac{\partial T}{\partial x}\right)_w =& -k \frac{T_P - T_W}{\
 
 Realizamos una aproximación análoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_e$. 
 
-Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discreta de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$) y también hemos sustituido el término de fuente homogéneo definido mas arriba:
+Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discreta de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$). Utilizamos las definiciones de cantidades promedio en el VC para el término de acumulacion y el término de fuente homogéneo definidos mas arriba reordenamos los términos:
 
-$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{2 \Delta x}\left(T_{i+1}(t)-T_{i-1}(t)\right) - \frac{k}{\Delta x^2}\left(T_{i+1}(t)-2 T_{i}(t)+T_{i-1}(t)\right) = \frac{-4 h(T_i(t)-T_\text{aire})}{d_i}$$
+$$ \rho C_p \frac{\partial T_P}{\partial t} = - \frac{\rho C_p v_0}{2 \Delta x}\left(T_E-T_W\right) + \frac{k}{\Delta x^2}\left(T_E-2 T_P+T_W\right) - \frac{4 h(T_P-T_\text{aire})}{d_i}$$
 
-Agrupamos los coeficientes para cada variable de temperatura en la grilla:
+Con esta ecuación es posible agrupar los términos para cada variable de temperatura en la grilla y resolver el problema utilizando un integrador como los disponibles en MATLAB (ode15s for example) or Python (solve_ivp) para problemas a los valores iniciales. Nos referimos a este método en el que sólo discretizamos los términos en el espacio de nuestro problema a los valores iniciales y de contorno como Método de Lineas (ML). En el ML, las ecuacione diferenciales parciales se discretizan en todas excepto una de las dimensiones (usualmente el tiempo) para luego integrar el problema semi-discreto como un sistem de ecuaciones diferenciales ordinarias (EDO) o un sistema de ecuaciones diferenciales algebraicas (EDA).
 
-$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \left[\frac{\rho C_p v_0}{2 \Delta x} - \frac{k}{\Delta x^2}\right]T_{i+1}(t) + \left[\frac{-\rho C_p v_0}{2 \Delta x} - \frac{k}{\Delta x^2}\right]T_{i-1}(t) + \left[\frac{2 k}{\Delta x^2} + \frac{4 h}{d_i}\right]T_i(t) = \frac{4 hT_\text{aire}}{d_i}$$
+En nuestra derivación, continuaremos por discretizar la derivada en el tiempo, paralo que integramos la ecuación para un paso de tiempo $\Delta t$:
 
-Nos referimos a este método en el que sólo discretizamos los términos en el espacio de nuestro problema a los valores iniciales y de contorno  como Método de Lineas (ML). En el ML, las ecuacione diferenciales parciales se discretizan en todas excepto una de las dimensiones (usualmente el tiempo) para luego integrar el problema semi-discreto como un sistem de ecuaciones diferenciales ordinarias (EDO) o un sistema de ecuaciones diferenciales algebraicas (EDA).
+$$ \int_t^{t+\Delta t} \rho C_p \frac{\partial T_P}{\partial t}d t = -\int_t^{t+\Delta t} \frac{\rho C_p v_0}{2 \Delta x}\left(T_E-T_W\right) d t + \int_t^{t+\Delta t} \frac{k}{\Delta x^2}\left(T_E-2 T_P+T_W\right) d t - \int_t^{t+\Delta t}\frac{4 h(T_P-T_\text{aire})}{d_i} dt$$
 
-De manera alternativa, también podemos discretizar la derivada en el tiempo, para lo que utilizamos un esquema explicito Euler hacia delante:
+Evaluamos término del lado izquierdo designando con $n$ el tiempo $t$ y $n+1$ el tiempo $t + \Delta t$: 
 
+$$ \int_t^{t+\Delta t} \rho C_p \frac{\partial T_P}{\partial t}d t = \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t}$$
+
+para evaluar el lado derecho de la ecuación utilizamos una combinación de la temperatura en el tiempo $t$ y el tiempo $t + \Delta t$ lo que 
+
+$$ \int_t^{t+\Delta t} T_P dt = \left[\theta T_P^{n+1} + \left(1-\theta\right)T_P^n \right]\Delta t$$
+
+si el valor es $\theta = 0$ se utiliza la temperatura en el tiempo antiguo $t$ (n) lo que genera un esquema de discretización **explicito**, si el valor es $\theta = 1$ se utiliza la temperatura en el tiempo nuevo $t+\Delta t$ (n+1) lo que genera un esquema de discretización **implicito completo** y si $\theta = 1/2$ se utiliza el promedio de temperatura entre estos dos tiempos lo que genera un esquema de discretización **Crank-Nicolson**.
+
+Para este ejemplo utilizaremos un esquema explicito Euler hacia delante ($\theta=0$):
 $$ T^{n+1} = T^n + f\left(t_n,T^n\right)\Delta t$$
 
+para evaluar 
 Discretizando la derivada en el tiempo de la temperatura en la ecuación anterior, obtenemos:
 
 $$ T_i^{n+1} = T_i^{n} + \Delta t\left[\left(-\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{i+1}^n + \left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{i-1}^n + \left(-\frac{2 k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_i^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
