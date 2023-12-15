@@ -74,11 +74,11 @@ Un paso fundamental del método de volumenes finitos  es convertir las integrale
 
 $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
 
-En nuestro caso se trata de un problema unidimensional en la coordenada $x$, entonces aplicando teorema de Gauss al segundo y tercer término:
+En nuestro caso se trata de un problema unidimensional en la coordenada $x$, en la coordenada $x_{i+1/2}$ se encuentra la forntera $e$ y en la coordenada $x_{i-1/2}$ la frontera $w$.Aplicando teorema de Gauss al segundo y tercer término:
 
-$$ \int_{V_P}\frac{\partial}{\partial t} \rho C_p T d V + {\left( \rho C_p v_0 \frac{\partial T}{\partial x} \right)}_e - {\left(\rho C_p v_0 \frac{\partial T}{\partial x}\right)}_w - {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_e $$
+$$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p v_0 \frac{\partial T}{\partial x} \right)}_e - {\left(\rho C_p v_0 \frac{\partial T}{\partial x}\right)}_w $$
 
-$$+ {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_w = \int_{V_P} S d V $$
+$$ \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_e - {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_w$$
 
 Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
@@ -88,15 +88,6 @@ y tambien el promedio local del termino de produccion en nuestro volumen de cont
 
 $$ S_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} S(t,x) d x$$
 
-En la coordenada $x_{i+1/2}$ se encuentra la forntera $e$ y en la coordenada $x_{i-1/2}$ la frontera $w$.
-De esta forma podemos escribir la ecuación diferencial como:
-
-$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{\Delta x}\left(T(t,x_{i+1/2})-T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
-
-Esta ecuación tambien puede ser escrita en terminos de los indices $W$, $P$, $E$ para los volúmenes de control y las interfaces $w$ y $e$:
-
-$$ \rho C_p \frac{\partial T_P(t)}{\partial t} + \left(\frac{\rho C_p v_0}{\Delta x}T_E(t)\right) - \left(\frac{\rho C_p v_0}{\Delta x}T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
-
 Necesitamos evaluar los valores de temperature y de gradientes de temperature en las fronteras del volumen de control, $w$ y $e$ ubicados en $x_{i-1/2}$ y $x_{1+1/2}$, respectivamente, para evaluas el flux de calor por convección y conducción. Para esto recordaremos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
 $$ \textrm{Upwind:}\quad T_e =\begin{cases}
@@ -105,6 +96,14 @@ T_E &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e<0
 \end{cases}$$
 
 $$ \textrm{Lineal:}\quad T_e = T_E\lambda_e + T_P(1 - \lambda_e),\quad\textrm{where, }\lambda_e = \frac{x_e - x_P}{x_E - x_P}$$
+
+De esta forma podemos escribir la ecuación diferencial como:
+
+$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{\Delta x}\left(T(t,x_{i+1/2})-T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
+
+Esta ecuación tambien puede ser escrita en terminos de los indices $W$, $P$, $E$ para los volúmenes de control y las interfaces $w$ y $e$:
+
+$$ \rho C_p \frac{\partial T_P(t)}{\partial t} + \left(\frac{\rho C_p v_0}{\Delta x}T_E(t)\right) - \left(\frac{\rho C_p v_0}{\Delta x}T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
 Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $e$ ubicada en $x_{i-1/2}$:
 
