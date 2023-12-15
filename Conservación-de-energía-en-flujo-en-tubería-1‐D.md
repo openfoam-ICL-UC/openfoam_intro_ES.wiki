@@ -51,7 +51,7 @@ $$ S = \frac{\text{flux de calor}\times\text{área de transferencia diferencial}
 
 ### Grilla
 
-Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tubería que representan los centros de $N$ volúmenes de control (VC). La distancia entre los puntos es $\Delta x = \delta x$, la cual es también el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tubería es de $\Delta x/2$ (mitad del ancho de un volumen).
+Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tubería que representan los centros de $N$ volúmenes de control (VC). La distancia entre los puntos es $\Delta x = \delta x$, la cual es también el ancho de cada VC. La distancia entre el centro del volumen inicial y final y el borde de la tubería es de $\Delta x/2$ (mitad del ancho de un VC).
 
 <p align="center">
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
@@ -64,15 +64,21 @@ En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro he
 Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el volúmen de control con punto central $P$:
 
 $$ \begin{alignat}{5}
-&\frac{\partial}{\partial t} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
+&\int_{V_P}\frac{\partial}{\partial t} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
 & &&+ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V && && &&\qquad\text{(Transport neto de energia por conveccion)}\\
 & && && - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V && &&\qquad\text{(Transporte neto de energia por conduccion)}\\
 & && && && = \int_{V_P} S d V &&\qquad\text{(Produccion neta de energia en volumen P)}
 \end{alignat}$$
 
-Nuestro caso se trata de un problema unidimensional en la coordenada $x$, entonces podemos expresar la misma ecuacion en la siguiente forma:
+Un paso fundamental del método de volumenes finitos  es convertir las integrales volumétricas que aparecen en nuestra aproximación a integrales de superficie en los volumnes de control. Para esto se utiliza el teorema de la divergencia o teorema de Gauss, el que expresa que el flujo saliente de un campo vectorial a través de una superficie cerrada es igual a la integral de volumen de la divergencia sobre la región dentro de esta misma superficie. El teorema de la divergencia en su forma general para multiple dimensiones se define como:
 
-$$ \frac{\partial}{\partial t}\frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p T(t,x) d x + \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} \rho C_p v_0 \frac{\partial T(t,x)}{\partial x} d x - \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  k \frac{\partial^2 T(t,x)}{\partial x^2} d x = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}  S(t,x) d x $$
+$$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
+
+En nuestro caso se trata de un problema unidimensional en la coordenada $x$, entonces aplicando teorema de Gauss al segundo y tercer término:
+
+$$ \int_{V_P}\frac{\partial}{\partial t} \rho C_p T d V + {\left( \rho C_p v_0 \frac{\partial T}{\partial x} \right)}_e - {\left(\rho C_p v_0 \frac{\partial T}{\partial x}\right)}_w - {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_e $$
+
+$$+ {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_w = \int_{V_P} S d V $$
 
 Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
@@ -82,6 +88,7 @@ y tambien el promedio local del termino de produccion en nuestro volumen de cont
 
 $$ S_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} S(t,x) d x$$
 
+En la coordenada $x_{i+1/2}$ se encuentra la forntera $e$ y en la coordenada $x_{i-1/2}$ la frontera $w$.
 De esta forma podemos escribir la ecuación diferencial como:
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{\Delta x}\left(T(t,x_{i+1/2})-T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
@@ -163,11 +170,6 @@ $$ T_N^{n+1} = T_N^{n} + \Delta t\left[\left(\frac{v_0}{2 \Delta x} + \frac{k}{\
 
 ### Solución de problema 1-D in Python
 
-[Comentar que en section f se implementa en 3-D en OF el mismo problema]
-
-Como vimos una parte fundamental del método de volumenes finitos  es convertir las integrales volumétricas que aparecen en nuestra aproximación a integrales de superficie en los volumnes de control. Para esto se utiliza el teorema de la divergencia o teorema de Gauss, el que expresa que el flujo saliente de un campo vectorial a través de una superficie cerrada es igual a la integral de volumen de la divergencia sobre la región dentro de esta misma superficie. El teorema de la divergencia en su forma general para multiple dimensiones se define como:
-
-$$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
 
 #### Referencias:
 Bird - heat conservation chapter ?
