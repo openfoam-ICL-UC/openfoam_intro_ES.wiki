@@ -57,10 +57,10 @@ En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro he
 
 ### Discretización
 
-Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el volúmen de control con punto central $P$ e integrarla sobre un paso fijo de tiempo $\Delta t$:
+Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el volúmen de control con punto central $P$:
 
 $$ \begin{alignat}{5}
-&\frac{\partial}{\partial t}\int_{V_P} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
+&\frac{\partial}{\partial t} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
 & &&+ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V && && &&\qquad\text{(Transport neto de energia por conveccion)}\\
 & && && - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V && &&\qquad\text{(Transporte neto de energia por conduccion)}\\
 & && && && = \int_{V_P} S d V &&\qquad\text{(Produccion neta de energia en volumen P)}
@@ -81,6 +81,10 @@ $$ S_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} S(t,x) d x$$
 De esta forma podemos escribir la ecuación diferencial como:
 
 $$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{\Delta x}\left(T(t,x_{i+1/2})-T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
+
+Esta ecuación tambien puede ser escrita en terminos de los indices $W$, $P$, $E$ para los volúmenes de control y las interfaces $w$ y $e$:
+
+$$ \rho C_p \frac{\partial T_P(t)}{\partial t} + \left(\frac{\rho C_p v_0}{\Delta x}T_E(t)\right) - \left(\frac{\rho C_p v_0}{\Delta x}T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
 Necesitamos evaluar los valores de temperature y de gradientes de temperature en las fronteras del volumen de control, $w$ y $e$ ubicados en $x_{i-1/2}$ y $x_{1+1/2}$, respectivamente, para evaluas el flux de calor por convección y conducción. Para esto recordaremos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
