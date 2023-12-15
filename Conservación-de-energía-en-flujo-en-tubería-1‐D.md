@@ -74,11 +74,11 @@ Un paso fundamental del método de volumenes finitos  es convertir las integrale
 
 $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
 
-En nuestro caso se trata de un problema unidimensional en la coordenada $x$, en la coordenada $x_{i+1/2}$ se encuentra la forntera $e$ y en la coordenada $x_{i-1/2}$ la frontera $w$.Aplicando teorema de Gauss al segundo y tercer término:
+En nuestro caso se trata de un problema unidimensional en la coordenada $x$, en la coordenada $x_{i+1/2}$ se encuentra la forntera $e$ y en la coordenada $x_{i-1/2}$ la frontera $w$. Aplicando teorema de Gauss al segundo y tercer término:
 
 $$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p v_0 T \right)}_e - {\left(\rho C_p v_0 T\right)}_w $$
 
-$$ \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = {\left(k \frac{\partial T}{\partial x} \right)}_e - {\left(k \frac{\partial T}{\partial x} \right)}_w$$
+$$ \int_{V_P} - k \frac{\partial^2 T}{\partial x^2} d V = {\left(- k \frac{\partial T}{\partial x} \right)}_e - {\left(- k \frac{\partial T}{\partial x} \right)}_w$$
 
 Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
@@ -97,27 +97,23 @@ T_E &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e<0
 
 $$ \textrm{Lineal:}\quad T_e = T_E\lambda_e + T_P(1 - \lambda_e),\quad\textrm{where, }\lambda_e = \frac{x_e - x_P}{x_E - x_P}$$
 
-
-
-Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $e$ ubicada en $x_{i-1/2}$:
+Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $w$ ubicada en $x_{i-1/2}$:
 
 $$ \begin{alignat}{2}
-F^C_{i-1/2} = \rho C_p v_0 T(t,x_{i-1/2}) = & \rho C_p v_0 \frac{\left(T(t,x_{i}) + T(t,x_{i-1})\right)}{2} + O(\Delta x^2)\\
-=& \rho C_p v_0 \frac{\left(T_i(t) + T_{i-1}(t)\right)}{2} + O(\Delta x^2)\\
-\approx & \rho C_p v_0 \frac{\left(T_i(t) + T_{i-1}(t)\right)}{2}
+F^C_w = \left(\rho C_p v_0 T\right)_w = & \rho C_p v_0 \frac{\left(T_P + T_W\right)}{2} + O(\Delta x^2)\\
+\approx & \rho C_p v_0 \frac{\left(T_P + T_W\right)}{2}
 \end{alignat}$$
 
-Realizamos una aproximación analoga para el flux por convección de calor que cruza la frontera $e$, $F^C_{i+1/2}$. 
+Realizamos una aproximación analoga para el flux por convección de calor que cruza la frontera $e$, $F^C_e$. 
 
 Para el flux de conducción de calor utilizamos un esquema central de segundo order, por lo que aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
 
 $$ \begin{alignat}{2}
-F^D_{i-1/2} = -k \frac{\partial T}{\partial x}\left(t,x_{i-1/2}\right) =& -k \frac{T(t,x_{i}) - T(t,x_{i-1})}{\Delta x} + O(\Delta x^2)\\
-=& -k \frac{T_{i}(t) - T_{i-1}(t)}{\Delta x} + O(\Delta x^2) \\
-\approx & -k \frac{T_{i}(t) - T_{i-1}(t)}{\Delta x}
+F^D_w = \left(-k \frac{\partial T}{\partial x}\right)_w =& -k \frac{T_P - T_W}{\Delta x} + O(\Delta x^2)\\
+\approx & -k \frac{T_P - T_W}{\Delta x}
 \end{alignat}$$
 
-Realizamos una aproximación análoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_{i+1/2}$. 
+Realizamos una aproximación análoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_e$. 
 
 Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discreta de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$) y también hemos sustituido el término de fuente homogéneo definido mas arriba:
 
