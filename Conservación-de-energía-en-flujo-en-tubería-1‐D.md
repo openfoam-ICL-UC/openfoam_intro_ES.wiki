@@ -82,11 +82,11 @@ $$ \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = {\left(k \frac{\partial^
 
 Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
-$$ T_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} T(t,x) d x$$
+$$ T_i(t) = \frac{1}{\Delta x}\int_{V_P} T(t,x) d V$$
 
 y tambien el promedio local del termino de produccion en nuestro volumen de control, como:
 
-$$ S_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} S(t,x) d x$$
+$$ S_i(t) = \frac{1}{\Delta x}\int_{V_P} S(t,x) d V$$
 
 Necesitamos evaluar los valores de temperature y de gradientes de temperature en las fronteras del volumen de control, $w$ y $e$ ubicados en $x_{i-1/2}$ y $x_{1+1/2}$, respectivamente, para evaluas el flux de calor por convección y conducción. Para esto recordaremos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
