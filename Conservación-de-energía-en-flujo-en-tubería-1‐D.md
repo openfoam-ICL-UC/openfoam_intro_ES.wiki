@@ -76,9 +76,9 @@ $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mat
 
 En nuestro caso se trata de un problema unidimensional en la coordenada $x$, en la coordenada $x_{i+1/2}$ se encuentra la forntera $e$ y en la coordenada $x_{i-1/2}$ la frontera $w$.Aplicando teorema de Gauss al segundo y tercer término:
 
-$$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p v_0 \frac{\partial T}{\partial x} \right)}_e - {\left(\rho C_p v_0 \frac{\partial T}{\partial x}\right)}_w $$
+$$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p v_0 T \right)}_e - {\left(\rho C_p v_0 T\right)}_w $$
 
-$$ \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_e - {\left(k \frac{\partial^2 T}{\partial x^2} \right)}_w$$
+$$ \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V = {\left(k \frac{\partial T}{\partial x} \right)}_e - {\left(k \frac{\partial T}{\partial x} \right)}_w$$
 
 Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
@@ -97,13 +97,7 @@ T_E &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e<0
 
 $$ \textrm{Lineal:}\quad T_e = T_E\lambda_e + T_P(1 - \lambda_e),\quad\textrm{where, }\lambda_e = \frac{x_e - x_P}{x_E - x_P}$$
 
-De esta forma podemos escribir la ecuación diferencial como:
 
-$$ \rho C_p \frac{\partial T_i(t)}{\partial t} + \frac{\rho C_p v_0}{\Delta x}\left(T(t,x_{i+1/2})-T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
-
-Esta ecuación tambien puede ser escrita en terminos de los indices $W$, $P$, $E$ para los volúmenes de control y las interfaces $w$ y $e$:
-
-$$ \rho C_p \frac{\partial T_P(t)}{\partial t} + \left(\frac{\rho C_p v_0}{\Delta x}T_E(t)\right) - \left(\frac{\rho C_p v_0}{\Delta x}T(t,x_{i-1/2})\right) - k\frac{1}{\Delta x}\left(\frac{\partial T}{\partial x}(t,x_{i+1/2})-\frac{\partial T}{\partial x}(t,x_{i-1/2})\right) = S_i(t)$$
 
 Para el flux de calor por convección utilizamos interpolación lineal para evaluar el valor de la temperature, por ejemplo en la frontera $e$ ubicada en $x_{i-1/2}$:
 
