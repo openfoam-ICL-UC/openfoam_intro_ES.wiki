@@ -21,33 +21,37 @@ Haciendo uso de la definición termodinámica de energía internal, $\hat{\mathc
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right) - \left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p\left(\frac{\partial p}{\partial t} +\mathbf{v}\cdot\nabla p\right)-\left(\mathbf{\tau}:\nabla\mathbf{v}\right)$$
 
-[Comentario de porque es mas practica esta ecuacion]
+Esta ecuación es de gran utilidad en Ingeniería Química ya que permite obtener el cambio de energía en terminos de la temperatura del fluido, lo que es un parámetro observable y medible en diversas aplicaciones.
 
-Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es despreciable, ya que en general es sólo importante en fluidos con gradientes de velocidad enormes, y (2) se considera a un fluido con densidad contante y por lo tanto el tercer término de la derecha de la ecuación se elimina $\left(\left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p=0\right)$:
+Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es despreciable, ya que en general es sólo importante en fluidos con gradientes de velocidad enormes, y (2) se considera a un fluido con densidad contante y por lo tanto el tercer término de la derecha de la ecuación se elimina $\left(\left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p=0\right)$, quedando:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right)$$
 
-Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para describir el flux de calor por conducción, un perfil de velocidad flujo pistón con una velocidad fija $v_0$ y agregando un término de fuente homogéneo, escribimos:
+Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para describir el flux de calor por conducción, un perfil de velocidad flujo pistón con una velocidad fija $v_0$ y agregando un término de fuente por covección natural como un termino de fuente homogéneo, tenemos:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
-Ecuación sujeta a la condición inicial:
+Esta ecuación esta sujeta a la condición inicial:
 
 $$ T(x,t=0) = T_{in}$$
 
 Y a las condiciones de borde:
 
+En $x=0$ (CB1) fijamos la temperatura de entrada de Nitrógeno (Dirichlet):
+
 $$ T(x=0,t) = T_{in} $$
+
+En $x = L$ (CB2) utilizamos una condicion de salida para lo que seteamos un gradiente de temperatura nulo:
 
 $$ \frac{d T}{d x}(x=L,t) = 0$$
 
 Hemos escrito la transferencia de calor por convección natural como un término de fuente homogéneo, $S$ (W $\textrm{m}^{-3}$), pero en realidad es un fenómeno que ocurre en la superficie de la tubería. Para encontrar el término fuente volumétrico, realizamos un balance diferencial sobre un elemento de cilindro diferencial de espesor $\Delta x$: 
 
-$$ S = \frac{-h(T-T_\text{aire})(\pi d_i \Delta x)}{\pi \frac{d_i^2}{4} \Delta x} = \frac{-4 h(T-T_\text{aire})}{d_i} $$
+$$ S = \frac{\text{flux de calor}\times\text{área de transferencia diferencial}}{\text{volumen de elemento diferencial}} = \frac{-h(T-T_\text{aire})(\pi d_i \Delta x)}{\pi \frac{d_i^2}{4} \Delta x} = \frac{-4 h(T-T_\text{aire})}{d_i} $$
 
 ### Grilla
 
-Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tubería que representan los centros de $N$ volúmenes de control. La distancia entre los puntos es $\Delta x = \delta x$, la cual es también el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tubería es de $\Delta x/2$ (mitad del ancho de un volumen).
+Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tubería que representan los centros de $N$ volúmenes de control (VC). La distancia entre los puntos es $\Delta x = \delta x$, la cual es también el ancho de cada volumen. La distancia entre el centro del volumen inicial y final y el borde de la tubería es de $\Delta x/2$ (mitad del ancho de un volumen).
 
 <p align="center">
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
