@@ -102,13 +102,25 @@ La instalación de `paraview` se realiza de manera directa escribiendo la siguie
 
 ## Uso de OpenFOAM y test de instalación OpenFOAM + paraview
 
-1. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
+1. [Windows] Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
 
 `openfoam2306`
 
 Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
 
-2. Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
+1. [MAC OS X] Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe comenzar la imagen con el ambiente OpenFOAM.
+
+Abrir Docker desde la carpeta de Applications.
+
+Abrir el app Terminal.
+
+`cd 'directorio donde se encuentra openfoam-docker'`
+
+`./openfoam2306-run`
+
+Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
+
+2. [Windows] Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
 
 `cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
 
