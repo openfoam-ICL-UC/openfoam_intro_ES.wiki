@@ -51,13 +51,23 @@ Ahora que tenemos WSL, podemos utilizar la forma más fácil y robusta de instal
 
 ParaView es un software de visualización de resultados de simulación de mecánica computacional. Este software no viene instalado por defecto en OpenFOAM, y es necesario para poder visualizar y analizar los resultados. 
 
-6. La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en WSL Windows Terminal.
+La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en WSL Windows Terminal.
 
 `apt install paraview`
 
 ## MAC OS X
 
 Instalaremos una version pre-compilada de OpenFOAM en un container Docker. No necesitas instalar una interfaz gráfica de Terminal.
+
+#### Preliminar
+
+[Command line tools:](https://mac.install.guide/commandlinetools/4.html)
+
+`xcode-select --install`
+
+[Homebrew](https://brew.sh/):
+
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
 ### Instalación de Docker en MAC OS
 
@@ -70,11 +80,19 @@ En la siguiente pagina se encuentran las instrucciones oficiales de Docker para 
 
 ### Instalación de Visual Studio Code en MAC OS
 
-### Terminal en MAC OS
+### Instalación de OpenFOAM Docker
 
-### Instalación de OpenFOAM en Docker
+OpenCFD Ltd. utiliza [Docker Hub](https://hub.docker.com/u/opencfd) para distribuir 'containers' con versiones pre-empacadas, pre-compiladas de OpenFOAM para Linux, Mac OS X y Windows. Estos 'containers' permiten que binarios compilados en un OS corran en otro OS sin perdida de performance significativa. La imagen disponible utiliza la última version de Ubuntu LTS. 
+
+[Instalación de OpenFOAM Docker](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled/docker)
 
 ### Instalación de ParaView
+
+ParaView es un software de visualización de resultados de simulación de mecánica computacional. Este software no viene instalado por defecto en OpenFOAM, y es necesario para poder visualizar y analizar los resultados. 
+
+La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en MAC OS X Terminal.
+
+`brew install --cask paraview`
 
 ## Uso de OpenFOAM y test de instalación OpenFOAM + paraview
 
