@@ -61,6 +61,9 @@ Instalaremos una version pre-compilada de OpenFOAM en un container Docker. No ne
 
 ### Instalación de Docker en MAC OS
 
+Docker es similar a una maquina virtual, pero es mas rápido y liviano ya que no requiere la instalación de un OS completo dentro de una maquina virtual. Docker utiliza 'containers' que se instalan sobre tu OS actual a través del programa docker, el cual utiliza componentes de tu OS para correr el programa que tu deseas utilizar, en este caso OpenFOAM. 
+Si deseas saber mas de DOcker y como funciona puedes revisar los tutoriales en las ["Get started Pages"](https://docs.docker.com/get-started/)
+
 ### Instalación de Visual Studio Code en MAC OS
 
 ### Terminal en MAC OS
