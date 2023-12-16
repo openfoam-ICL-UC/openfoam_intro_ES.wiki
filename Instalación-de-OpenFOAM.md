@@ -1,4 +1,4 @@
-Windows
+## Windows
 
 La forma más flexible y potente de instalar OpenFOAM en Windows es instalarlo directamente en una distribución de linux dentro de la máquina virtual "Windows Subsystem for Linux". Además, instalaremos la interfaz gráfica Windows Terminal para facilitar la interacción con la línea de comandos Unix de Linux.
 
