@@ -118,7 +118,7 @@ Abrir el app Terminal.
 
 `./openfoam2306-run`
 
-Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
+Si usted es capaz de ejecutar este comando, se abrirá un shell interactivo de OpenFOAM `openfoam$`.
 
 2. [Windows] Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
 
