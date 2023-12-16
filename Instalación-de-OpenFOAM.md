@@ -80,6 +80,12 @@ En la siguiente pagina se encuentran las instrucciones oficiales de Docker para 
 
 ### Instalación de Visual Studio Code en MAC OS
 
+Visual Studio Code es un ambiente de desarrollo de código que se puede utilizar para múltiples lenguajes. Está altamente optimizado y se ha convertido en el estándar en programación científica. Es posible aumentar las capacidades del editor con extensiones. 
+
+La instalación de `Visual Studio Code` se realiza de manera directa escribiendo la siguiente línea en la app Terminal de MAC.
+
+`brew install --cask visual-studio-code`
+
 ### Instalación de OpenFOAM Docker
 
 OpenCFD Ltd. utiliza [Docker Hub](https://hub.docker.com/u/opencfd) para distribuir 'containers' con versiones pre-empacadas, pre-compiladas de OpenFOAM para Linux, Mac OS X y Windows. Estos 'containers' permiten que binarios compilados en un OS corran en otro OS sin perdida de performance significativa. La imagen disponible utiliza la última version de Ubuntu LTS. 
