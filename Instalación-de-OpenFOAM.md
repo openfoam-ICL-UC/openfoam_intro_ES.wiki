@@ -90,7 +90,7 @@ OpenCFD Ltd. utiliza [Docker Hub](https://hub.docker.com/u/opencfd) para distrib
 
 ParaView es un software de visualización de resultados de simulación de mecánica computacional. Este software no viene instalado por defecto en OpenFOAM, y es necesario para poder visualizar y analizar los resultados. 
 
-La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en MAC OS X Terminal.
+La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en la app Terminal de MAC.
 
 `brew install --cask paraview`
 
