@@ -128,9 +128,7 @@ Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en es
 
 2. [MAC OS X] Desde la pagina de OpenFOAM, dirígase a la carpeta de [tutorial pitzDaily de pimpleFoam](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) y descarge este tutorial al directorio openfoam-docker.
 
-Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
-
-Las instrucciones siguientes son las mismas para Wondows y MAC OS X.
+Las instrucciones siguientes son las mismas para Windows y MAC OS X.
 
 3. Genere la grilla computacional
 
