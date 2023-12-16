@@ -71,23 +71,23 @@ Instalaremos una version pre-compilada de OpenFOAM en un container Docker. No ne
 
 ## Uso de OpenFOAM y test de instalación OpenFOAM + paraview
 
-7. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
+1. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
 
 `openfoam2306`
 
 Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
 
-8. Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
+2. Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
 
 `cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
 
 Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
 
-9. Genere la grilla computacional
+3. Genere la grilla computacional
 
 `blockMesh`
 
-10. Ejecute el solver `pimpleFoam` para flujo incompresible en estado no estacionario.
+4. Ejecute el solver `pimpleFoam` para flujo incompresible en estado no estacionario.
 
 `pimpleFoam`
 
@@ -97,11 +97,11 @@ Aparecerán en el terminal muchos números, que representan información de cada
 
 Se mostrará una lista de archivos en el directorio, y notará que aparecerán 31 una serie de carpetas entre 0.01 hasta 0.3. Estas carpetas contienen los resultados de la simulación, es decir, la presión y velocidad en función del espacio para cada espaciado de tiempo en donde se guardó la solución. Para visualizar estos resultados, se utiliza ParaView. 
 
-11. En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
+5. En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
 
 `touch foam.foam`
 
-12. Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
+6. Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
 
 `paraview foam.foam`
 
