@@ -21,11 +21,11 @@ Visual Studio Code es un ambiente de desarrollo de código que se puede utilizar
 
 Siga las instrucciones de la siguiente página de Microsoft Learn para instalar Visual studio Code con la extensión WSL: [https://learn.microsoft.com/es-es/windows/wsl/tutorials/wsl-vscode](https://learn.microsoft.com/es-es/windows/wsl/tutorials/wsl-vscode)
 
-#### Instalación de Terminal Windows
+### Instalación de Terminal Windows
 
 Además de Visual Studio Code, el Terminal Windows es una herramienta invaluable para gestionar su distribución del subsistema de Windows en Linux. Para ello, siga las instrucciones de la subsección opcional ["Instalación de Terminal Windows (opcional)](https://learn.microsoft.com/es-es/windows/wsl/tutorials/wsl-vscode#install-windows-terminal-optional)
 
-## Instalación de OpenFOAM en WSL
+### Instalación de OpenFOAM en WSL
 
 Ahora que tenemos WSL, podemos utilizar la forma más fácil y robusta de instalar OpenFOAM desde Linux. Esta corresponde a utilizar el gestor de paquetes `apt-get` para instalar una versión precompilada de OpenFOAM.
 
@@ -55,7 +55,21 @@ ParaView es un software de visualización de resultados de simulación de mecán
 
 `apt install paraview`
 
-### Uso de OpenFOAM y test de instalación OpenFOAM + paraview
+## MAC OS X
+
+Instalaremos una version pre-compilada de OpenFOAM en un container Docker. No necesitas instalar una interfaz gráfica de Terminal.
+
+### Instalación de Docker en MAC OS
+
+### Instalación de Visual Studio Code en MAC OS
+
+### Terminal en MAC OS
+
+### Instalación de OpenFOAM en Docker
+
+### Instalación de ParaView
+
+## Uso de OpenFOAM y test de instalación OpenFOAM + paraview
 
 7. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
 
