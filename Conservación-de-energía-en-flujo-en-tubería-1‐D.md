@@ -191,6 +191,8 @@ $$ Pe = \frac{\text{velocidad de transporte por convección}}{\text{velocidad de
 
 En la discretisación FTCS 
 
+Utilizando 100 VCs y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los VCs internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos este esquema de discretización producirá oscilaciones.
+
 Si se evalúa los coeficientes y número de celda      
 
 Por último discretizamos las condiciones de borde, que estan definidas por:
