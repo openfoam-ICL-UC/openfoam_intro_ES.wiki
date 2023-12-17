@@ -102,13 +102,13 @@ La instalación de `paraview` se realiza de manera directa escribiendo la siguie
 
 ## Uso de OpenFOAM y test de instalación OpenFOAM + paraview
 
-1.a **(Windows)** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
+1. (a) **[Windows]** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
 
 `openfoam2306`
 
 Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
 
-1.b **(MAC OS X)** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe comenzar la imagen con el ambiente OpenFOAM.
+1. (b) **[MAC OS X]** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe comenzar la imagen con el ambiente OpenFOAM.
 
 Abrir Docker desde la carpeta de Applications.
 
@@ -120,13 +120,13 @@ Abrir el app Terminal.
 
 Si usted es capaz de ejecutar este comando, se abrirá un shell interactivo con el ambiente OpenFOAM y su terminal cambiara a `openfoam$`.
 
-2.a **(Windows)** Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
+2. (a) **[Windows]** Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
 
 `cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
 
 Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
 
-2.b **(MAC OS X)** Desde la pagina de OpenFOAM, dirígase a la carpeta de [tutorial pitzDaily de pimpleFoam](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) y descarge este tutorial al directorio openfoam-docker.
+2. (b) **[MAC OS X]** Desde la pagina de OpenFOAM, dirígase a la carpeta de [tutorial pitzDaily de pimpleFoam](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) y descarge este tutorial al directorio openfoam-docker.
 
 Las instrucciones siguientes son las mismas para Windows y MAC OS X.
 
@@ -144,7 +144,7 @@ Aparecerán en el terminal muchos números, que representan información de cada
 
 Se mostrará una lista de archivos en el directorio, y notará que aparecerán 31 una serie de carpetas entre 0.01 hasta 0.3. Estas carpetas contienen los resultados de la simulación, es decir, la presión y velocidad en función del espacio para cada espaciado de tiempo en donde se guardó la solución. Para visualizar estos resultados, se utiliza ParaView. 
 
-5. **(Windows)** En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
+5. (a) **[Windows]** En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
 
 `touch foam.foam`
 
@@ -152,7 +152,7 @@ Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
 
 `paraview foam.foam`
 
-5. **(MAC OS X)** Se utiliza ParaView nativamente en el OS principal directamente. Para utilizar ParaView y conectarse con las carpetas que contienen la solución del caso utilizamos la función de OpenFOAM para convertir los archivos a VTK. 
+5. (b) **[MAC OS X]** Se utiliza ParaView nativamente en el OS principal directamente. Para utilizar ParaView y conectarse con las carpetas que contienen la solución del caso utilizamos la función de OpenFOAM para convertir los archivos a VTK. 
 
 `foamToVTK`
 
