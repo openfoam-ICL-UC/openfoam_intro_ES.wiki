@@ -209,7 +209,7 @@ Mientras que mantenemos un esqueme central para el transporte de calor por condu
 
 $$ \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t} = - \frac{\rho C_p v_0}{2 \Delta x}\left(T_P^n-T_W^n\right) + \frac{k}{\Delta x^2}\left(T_E^n-2 T_P^n+T_W^n\right) - \frac{4 h(T_P^n-T_\text{aire})}{d_i}$$
 
-$$ \frac{\rho C_p \Delta x}{\Delta t} T_P^{n+1} = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_E^n + \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_W^n + \left(\frac{\rho C_p \Delta x}{\Delta t} -2\frac{k}{\Delta x} - \frac{4 h \Delta x}{d_i}\right)T_P^n + \frac{4 h\Delta x}{d_i}T_\text{aire}$$
+$$ \frac{\rho C_p \Delta x}{\Delta t} T_P^{n+1} = \left(\frac{k}{\Delta x}\right)T_E^n + \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_W^n + \left(\frac{\rho C_p \Delta x}{\Delta t} -\frac{\rho C_p v_0}{2} -2\frac{k}{\Delta x} - \frac{4 h \Delta x}{d_i}\right)T_P^n + \frac{4 h\Delta x}{d_i}T_\text{aire}$$
 
 Podemos definir los siquientes coeficientes:
 
