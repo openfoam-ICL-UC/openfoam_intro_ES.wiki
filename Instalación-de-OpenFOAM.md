@@ -110,7 +110,7 @@ La instalación de `paraview` se realiza de manera directa escribiendo la siguie
 
 Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
 
-1. (b) **[MAC OS X]** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe comenzar la imagen con el ambiente OpenFOAM.
+1. (b) **[macOS]** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe comenzar la imagen con el ambiente OpenFOAM.
 
 Primero, abrir Docker desde la carpeta de Applications.
 
@@ -128,7 +128,7 @@ Si usted es capaz de ejecutar este comando, se abrirá un `shell` interactivo co
 
 Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
 
-2. (b) **[MAC OS X]** Desde la página de OpenFOAM, dirígase a la carpeta de [tutorial pitzDaily de pimpleFoam](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) y descargue el tutorial al directorio de openfoam-docker.
+2. (b) **[macOS]** Desde la página de OpenFOAM, dirígase a la carpeta de [tutorial pitzDaily de pimpleFoam](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) y descargue el tutorial al directorio de openfoam-docker.
 
 Luego, en el app Terminal cambie el directorio. 
 
@@ -156,7 +156,7 @@ Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
 
 `paraview foam.foam`
 
-5. (b) **[MAC OS X]** Se utiliza ParaView nativamente en macOS. Para utilizar ParaView y conectarse con las carpetas que contienen la solución del caso utilizamos una función de OpenFOAM que permite convertir los archivos de solución a formato VTK. 
+5. (b) **[macOS]** Se utiliza ParaView nativamente en macOS. Para utilizar ParaView y conectarse con las carpetas que contienen la solución del caso utilizamos una función de OpenFOAM que permite convertir los archivos de solución a formato VTK. 
 
 `foamToVTK`
 
