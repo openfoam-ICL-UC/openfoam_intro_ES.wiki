@@ -205,9 +205,29 @@ F^C_e = \left(\rho C_p v_0 T\right)_e = & \rho C_p v_0 T_P + O(\Delta x)\\
 \approx & \rho C_p v_0 T_P
 \end{alignat}$$
 
-Realizamos una aproximación analoga para el flux por convección de calor que cruza la frontera $e$, $F^C_e$. 
+Mientras que mantenemos un esqueme central para el transporte de calor por conducción. Re construyendo la ecuación discretizada y utilizando nuevamente un esquema explicito Euler hacia delante ($\theta=0$) para el tiempo, tenemos:
 
-Si se evalúa los coeficientes y número de celda      
+$$ \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t} = - \frac{\rho C_p v_0}{2 \Delta x}\left(T_P^n-T_W^n\right) + \frac{k}{\Delta x^2}\left(T_E^n-2 T_P^n+T_W^n\right) - \frac{4 h(T_P^n-T_\text{aire})}{d_i}$$
+
+$$ \frac{\rho C_p \Delta x}{\Delta t} T_P^{n+1} = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_E^n + \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_W^n + \left(\frac{\rho C_p \Delta x}{\Delta t} -2\frac{k}{\Delta x} - \frac{4 h \Delta x}{d_i}\right)T_P^n + \frac{4 h\Delta x}{d_i}T_\text{aire}$$
+
+Podemos definir los siquientes coeficientes:
+
+$$ a_P T_P^{n+1} = a_E T_E^n + a_W T_W^n + a_P' T_P^n + S_u$$
+
+$$ a_P = \frac{\rho C_p \Delta x}{\Delta t}$$
+
+$$ a_E = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+
+$$ a_W = \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+
+$$ S_p = - \frac{4 h \Delta x}{d_i}$$
+
+$$ a_P' = a_P - (a_E + a_W) + S_p$$
+
+$$ S_u = \frac{4 h \Delta x}{d_i}T_\text{aire}$$
+
+    
 
 Por último discretizamos las condiciones de borde, que estan definidas por:
 
