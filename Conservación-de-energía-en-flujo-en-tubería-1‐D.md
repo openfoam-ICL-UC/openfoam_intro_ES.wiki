@@ -161,9 +161,9 @@ $$ a_P T_P^{n+1} = a_E T_E^n + a_W T_W^n + a_P' T_P^n + S_u$$
 
 $$ a_P = \frac{\rho C_p \Delta x}{\Delta t}$$
 
-$$ a_E = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+$$ a_E = -\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}$$
 
-$$ a_W = \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+$$ a_W = \frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}$$
 
 $$ S_p = - \frac{4 h \Delta x}{d_i}$$
 
@@ -207,9 +207,9 @@ F^C_e = \left(\rho C_p v_0 T\right)_e = & \rho C_p v_0 T_P + O(\Delta x)\\
 
 Mientras que mantenemos un esqueme central para el transporte de calor por conducción. Re construyendo la ecuación discretizada y utilizando nuevamente un esquema explicito Euler hacia delante ($\theta=0$) para el tiempo, tenemos:
 
-$$ \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t} = - \frac{\rho C_p v_0}{2 \Delta x}\left(T_P^n-T_W^n\right) + \frac{k}{\Delta x^2}\left(T_E^n-2 T_P^n+T_W^n\right) - \frac{4 h(T_P^n-T_\text{aire})}{d_i}$$
+$$ \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_P^n-T_W^n\right) + \frac{k}{\Delta x^2}\left(T_E^n-2 T_P^n+T_W^n\right) - \frac{4 h(T_P^n-T_\text{aire})}{d_i}$$
 
-$$ \frac{\rho C_p \Delta x}{\Delta t} T_P^{n+1} = \left(\frac{k}{\Delta x}\right)T_E^n + \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_W^n + \left(\frac{\rho C_p \Delta x}{\Delta t} -\frac{\rho C_p v_0}{2} -2\frac{k}{\Delta x} - \frac{4 h \Delta x}{d_i}\right)T_P^n + \frac{4 h\Delta x}{d_i}T_\text{aire}$$
+$$ \frac{\rho C_p \Delta x}{\Delta t} T_P^{n+1} = \left(\frac{k}{\Delta x}\right)T_E^n + \left(\rho C_p v_0 + \frac{k}{\Delta x}\right)T_W^n + \left(\frac{\rho C_p \Delta x}{\Delta t} -\rho C_p v_0 -2\frac{k}{\Delta x} - \frac{4 h \Delta x}{d_i}\right)T_P^n + \frac{4 h\Delta x}{d_i}T_\text{aire}$$
 
 Podemos definir los siquientes coeficientes:
 
@@ -217,9 +217,9 @@ $$ a_P T_P^{n+1} = a_E T_E^n + a_W T_W^n + a_P' T_P^n + S_u$$
 
 $$ a_P = \frac{\rho C_p \Delta x}{\Delta t}$$
 
-$$ a_E = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+$$ a_E = \frac{k}{\Delta x}$$
 
-$$ a_W = \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+$$ a_W = \rho C_p v_0 + \frac{k}{\Delta x}$$
 
 $$ S_p = - \frac{4 h \Delta x}{d_i}$$
 
@@ -227,21 +227,31 @@ $$ a_P' = a_P - (a_E + a_W) + S_p$$
 
 $$ S_u = \frac{4 h \Delta x}{d_i}T_\text{aire}$$
 
-    
-
 Por último discretizamos las condiciones de borde, que estan definidas por:
 
-$$T(x=0,t) = T_{in}$$
+- CB1 (VC 1):
 
-$$\frac{d T}{d x}(x=L,t) = 0$$
+$$T(x=0,t) = T_{in} \rightarrow T_1^n = T_{in}$$
 
-Discretizamos las condiciones de borde y obtenemos en $x=0$:
+$$ \rho C_p \frac{T_1^{n+1} - T_1^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_1^n-T_{in}\right) + \frac{1}{\Delta x}\left(k\left(\frac{T_2^n-T_1^n}{\Delta x}\right) - k\left(\frac{T_1^n - T_{in}}{\Delta x/2}\right)\right) - \frac{4 h(T_1^n-T_\text{aire})}{d_i}$$
 
-$$T_1 = T_{in}$$
+$$\frac{\rho C_p\Delta x}{\Delta t} T_1^{n+1} = \left(\frac{k}{\Delta x}\right)T_2^n + \left(\frac{\rho C_p\Delta x}{\Delta t} - \rho C_p v_0-\frac{3 k}{\Delta x} -\frac{4 h\Delta x}{d_i}\right)T_1^n + \left(\rho C_p v_0 + \frac{2 k}{\Delta x}\right)T_{in} + \frac{4 h \Delta x}{d_i}T_{aire}$$
 
-y en $x=L$:
+$$ a_P = \frac{\rho C_p \Delta x}{\Delta t}$$
 
-$$\frac{T_{N+1} - T_{N}}{\Delta x} = 0$$
+$$ a_E = \frac{k}{\Delta x}$$
+
+$$ a_W = 0$$
+
+$$ S_p = - \frac{4 h \Delta x}{d_i}$$
+
+$$ a_P' = a_P - a_E - \rho C_p v_0 -\frac{2 k}{\Delta x} + S_p $$
+
+$$ S_u = \left(\rho C_p v_0 + \frac{2 k}{\Delta x}\right)T_{in} + \frac{4 h \Delta x}{d_i}T_{aire}$$
+
+- CB2:
+
+$$\frac{d T}{d x}(x=L,t) = 0 \rightarrow \frac{T_{N+1} - T_{N}}{\Delta x} = 0 \rightarrow T_{N+1}^n = T_N^n$$
  
 $$ T_{N+1} = T_{N} $$
 
