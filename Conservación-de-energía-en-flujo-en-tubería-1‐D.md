@@ -135,7 +135,7 @@ $$ \int_t^{t+\Delta t} \rho C_p \frac{\partial T_P}{\partial t}d t = -\int_t^{t+
 
 Evaluamos el término del lado izquierdo designando con $n$ el tiempo en $t$ y $n+1$ el tiempo en $t + \Delta t$: 
 
-$$ \int_t^{t+\Delta t} \rho C_p \frac{\partial T_P}{\partial t}d t = \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t}$$
+$$ \int_t^{t+\Delta t} \rho C_p \frac{\partial T_P}{\partial t}d t = \rho C_p (T_P^{n+1} - T_P^n)$$
 
 Para evaluar el lado derecho de la ecuación, se utiliza una combinación de la temperatura en el tiempo $t$ y el tiempo $t + \Delta t$: 
 
@@ -151,13 +151,36 @@ Si $\theta = 1/2$ se utiliza el promedio de temperatura entre estos dos tiempos 
 
 Para nuestro ejemplo utilizaremos un esquema explicito Euler hacia delante ($\theta=0$):
 
-[HERE]
-$$ T^{n+1} = T^n + f\left(t_n,T^n\right)\Delta t$$
+$$ \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t} = - \frac{\rho C_p v_0}{2 \Delta x}\left(T_E^n-T_W^n\right) + \frac{k}{\Delta x^2}\left(T_E^n-2 T_P^n+T_W^n\right) - \frac{4 h(T_P^n-T_\text{aire})}{d_i}$$
 
-para evaluar 
-Discretizando la derivada en el tiempo de la temperatura en la ecuación anterior, obtenemos:
+$$ \frac{\rho C_p \Delta x}{\Delta t} T_P^{n+1} = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_E^n + \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_W^n + \left(\frac{\rho C_p \Delta x}{\Delta t} -2\frac{k}{\Delta x} - \frac{4 h \Delta x}{d_i}\right)T_P^n + \frac{4 h\Delta x}{d_i}T_\text{aire}$$
 
-$$ T_i^{n+1} = T_i^{n} + \Delta t\left[\left(-\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{i+1}^n + \left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{i-1}^n + \left(-\frac{2 k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_i^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
+Podemos definir los siquientes coeficientes:
+
+$$ a_P T_P^{n+1} = a_E T_E^n + a_W T_W^n + a_P' T_P^n + S_u$$
+
+$$ a_P = \frac{\rho C_p \Delta x}{\Delta t}$$
+
+$$ a_E = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+
+$$ a_W = \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)$$
+
+$$ S_p = - \frac{4 h \Delta x}{d_i}$$
+
+$$ a_P' = a_P - (a_E + a_W) + S_p$$
+
+$$ S_u = \frac{4 h \Delta x}{d_i}T_\text{aire}$$
+
+Este ecuación utiliza discretización hacia adelante en el tiempo y un esquema de diferencias centrales en el espacio (FTCS en inglés) y produce oscilaciones en problemas que combinan difusión y convección. Es posible reducir el espaciado ($\Delta x$) para obtener una solución sin oscilaciones, pero se requiere un numero no práctico de celdas en la grilla. 
+
+Existen propiedades del esquema de discretización que deben cumplirse para obtener resultados fisicamente realistas para una grilla:
+- Conservativeness: Consistencia de flux dejando un CV a través de una frontera y entrando al CV vecino a través de la misma frontera.
+- Boundedness: Scarborough criterion 
+
+$$ \frac{\sum |a_{nb}|}{|a_P'|} \begin{cases} \end{cases}$$
+
+- Transportivess:
+      
 
 Por último discretizamos las condiciones de borde, que estan definidas por:
 
