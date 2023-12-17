@@ -175,9 +175,11 @@ Este ecuación utiliza discretización hacia adelante en el tiempo y un esquema 
 
 Existen propiedades del esquema de discretización que deben cumplirse para obtener resultados fisicamente realistas para una grilla:
 - Conservativeness: Consistencia de flux dejando un CV a través de una frontera y entrando al CV vecino a través de la misma frontera.
-- Boundedness: Scarborough criterion 
+- Boundedness: Scarborough criterion es condición suficiente para la convergencia de un método iterativo ya que produce matrices con diagonal dominante. 
 
-$$ \frac{\sum |a_{nb}|}{|a_P'|} \begin{cases} \end{cases}$$
+$$ \frac{\sum |a_{nb}|}{|a_P'|} ~\leq 1 \text{ en todos los nodos};~< 1 \text{ en un nodo al menos}$$
+
+Además, otro requisito necesario para boundedness es que todos los coeficientes de la ecuación discretizada tengan el mismo signo (en general positivos).
 
 - Transportivess:
       
