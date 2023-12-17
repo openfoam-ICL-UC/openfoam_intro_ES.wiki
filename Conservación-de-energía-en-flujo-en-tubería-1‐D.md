@@ -191,7 +191,21 @@ $$ Pe = \frac{\text{velocidad de transporte por convección}}{\text{velocidad de
 
 En la discretisación FTCS 
 
-Utilizando 100 VCs y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los VCs internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos este esquema de discretización producirá oscilaciones.
+Utilizando 100 VCs y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los VCs internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos este esquema de discretización producirá oscilaciones. Se observa que para que se cumplan las condiciones necesarias de todos los coeficientes positivos ser requiere $Pe < 2$, lo que solo puede cumplirse para este fluido si la velocidad disminuye o el espaciado de la grilla disminuye. 
+
+Existen otros esquemas de discretizacion que generan propiedades más favorables, aquí utilizaremos un esquema Upwind. Para lo que discretizamos el témino de transport de calor por convección nuevamente en la frontera $w$ y $e$ ubicada en $x_{i-1/2}$ y $x_{i+1/2}$ para el caso de $u_0 > 0$:
+
+$$ \begin{alignat}{2}
+F^C_w = \left(\rho C_p v_0 T\right)_w = & \rho C_p v_0 T_W + O(\Delta x)\\
+\approx & \rho C_p v_0 T_W
+\end{alignat}$$
+
+$$ \begin{alignat}{2}
+F^C_e = \left(\rho C_p v_0 T\right)_e = & \rho C_p v_0 T_P + O(\Delta x)\\
+\approx & \rho C_p v_0 T_P
+\end{alignat}$$
+
+Realizamos una aproximación analoga para el flux por convección de calor que cruza la frontera $e$, $F^C_e$. 
 
 Si se evalúa los coeficientes y número de celda      
 
