@@ -171,21 +171,27 @@ $$ a_P' = a_P - (a_E + a_W) + S_p$$
 
 $$ S_u = \frac{4 h \Delta x}{d_i}T_\text{aire}$$
 
-Este ecuación utiliza discretización hacia adelante en el tiempo y un esquema de diferencias centrales en el espacio (FTCS en inglés) y produce oscilaciones en problemas que combinan difusión y convección. Es posible reducir el espaciado ($\Delta x$) para obtener una solución sin oscilaciones, pero se requiere un numero no práctico de celdas en la grilla. 
+Esta ecuación puede expresarse el forma matricial:
 
-Existen propiedades del esquema de discretización que deben cumplirse para obtener resultados fisicamente realistas para una grilla:
-- Conservativeness: Consistencia de flux dejando un VC a través de una frontera y entrando al VC vecino a través de la misma frontera. Esto esta definido por en método de sicretización implementado.
-- Boundedness: Scarborough criterion es condición suficiente para la convergencia de un método iterativo ya que produce matrices con diagonales dominante. 
+$$ a_P \mathbf{T}^{n+1} = \mathbf{A}\mathbf{T}^n = \mathbf{b}$$
+
+Esta ecuación utiliza una discretización hacia adelante en el tiempo y un esquema de diferencias centrales en el espacio (FTCS en inglés) y produce oscilaciones en problemas que combinan difusión y convección. Es posible reducir el espaciado ($\Delta x$) para obtener una solución sin oscilaciones, pero puede requerirse un número no práctico de celdas en la grilla. 
+
+Existen propiedades del esquema de discretización que deben cumplirse para obtener resultados fisicamente realistas para una grilla dada:
+- Conservativeness: Consistencia del flux dejando un VC a través de una frontera y entrando al VC vecino por la misma frontera. Esto esta definido por en método de sicretización implementado.
+- Boundedness: Scarborough criterion es condición suficiente para la convergencia de un método iterativo ya que produce matrices con diagonales dominantes. 
 
 $$ \frac{\sum |a_{nb}|}{|a_P'|} ~\leq 1 \text{ en todos los nodos};~< 1 \text{ en un nodo al menos}$$
 
-Además, otro requisito necesario para boundedness es que todos los coeficientes de la ecuación discretizada tengan el mismo signo (en general positivos). Lo que fisicamente producirá que el aumento de la variable en un nodo genere su aumento en los nodos vecinos. 
+Además, otro requisito necesario para boundedness es que todos los coeficientes de la ecuación discretizada tengan el mismo signo (en general positivos). Lo que fisicamente producirá que el aumento de la variable en un VC genere su aumento en los VC vecinos. 
 
 - Transportivess: Se considera la dirección de flujo y la magnitud del número de celda Peclet utilizando como largo característico $\Delta x$:
 
-$$ Pe = \frac{\rho u0}{(\rho \alpha)/\Delta x}$$
+$$ Pe = \frac{\text{velocidad de transporte por convección}}{\text{velocidad de transporte por difusión}} = \frac{\rho u}{(\rho \alpha)/\Delta x}$$
 
-En la discretisación FTCS      
+En la discretisación FTCS 
+
+Si se evalúa los coeficientes y número de celda      
 
 Por último discretizamos las condiciones de borde, que estan definidas por:
 
