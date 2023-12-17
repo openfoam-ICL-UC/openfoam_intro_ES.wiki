@@ -179,7 +179,7 @@ Existen propiedades del esquema de discretización que deben cumplirse para obte
 
 $$ \frac{\sum |a_{nb}|}{|a_P'|} ~\leq 1 \text{ en todos los nodos};~< 1 \text{ en un nodo al menos}$$
 
-Además, otro requisito necesario para boundedness es que todos los coeficientes de la ecuación discretizada tengan el mismo signo (en general positivos).
+Además, otro requisito necesario para boundedness es que todos los coeficientes de la ecuación discretizada tengan el mismo signo (en general positivos). Lo que fisicamente producirá que el aumento de la variable en un nodo produzca su aumento en los nodos vecinos. 
 
 - Transportivess:
       
