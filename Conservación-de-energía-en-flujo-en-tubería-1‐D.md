@@ -191,9 +191,9 @@ $$ Pe = \frac{\text{velocidad de transporte por convección}}{\text{velocidad de
 
 En la discretisación FTCS 
 
-Utilizando 100 VCs y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los VCs internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos este esquema de discretización producirá oscilaciones. Se observa que para que se cumplan las condiciones necesarias de todos los coeficientes positivos ser requiere $Pe < 2$, lo que solo puede cumplirse para este fluido si la velocidad disminuye o el espaciado de la grilla disminuye. 
+Utilizando 100 VCs y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los VCs internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos que este esquema de discretización produzca oscilaciones. Se observa que para que se cumplan las condiciones necesarias de todos los coeficientes positivos se requiere que $Pe < 2$, lo que sólo puede cumplirse para este fluido si disminuye la velocidad o el espaciado de la grilla de manera significativa. 
 
-Existen otros esquemas de discretizacion que generan propiedades más favorables, aquí utilizaremos un esquema Upwind. Para lo que discretizamos el témino de transport de calor por convección nuevamente en la frontera $w$ y $e$ ubicada en $x_{i-1/2}$ y $x_{i+1/2}$ para el caso de $u_0 > 0$:
+Existen otros esquemas de discretización que generan propiedades más favorables, aquí utilizaremos un esquema Upwind. Para lo que discretizamos el término de transport de calor por convección nuevamente en la frontera $w$ y $e$ ubicada en $x_{i-1/2}$ y $x_{i+1/2}$ para el caso de $u_0 > 0$:
 
 $$ \begin{alignat}{2}
 F^C_w = \left(\rho C_p v_0 T\right)_w = & \rho C_p v_0 T_W + O(\Delta x)\\
@@ -278,6 +278,14 @@ $$ S_p = - \frac{4 h \Delta x}{d_i}$$
 $$ a_P' = a_P - (a_E + a_W) + S_p $$
 
 $$ S_u = \frac{4 h \Delta x}{d_i}T_{aire}$$
+
+### Implementación
+
+Ambos esquemas de discretización son implementados en Python utilizando la aplicación en línea Jupiter Notebook.
+
+La resolución de este problema de convección de calor forazada 1-D no estacionaria con un esquema de discretizacion de diferencias centrales se encuentra [aquí](). Puedes verificar que el resultado produce oscilaciones, como también modificar los valores de la velocidad y del espaciado de la grilla para obtener una solución sin oscilaciones.
+
+La resolución de este problema utilizando un esquema de discretizacion de diferencias centrales para el término de conducción y un esquema de discretización Upwind para el término de convección se encuentra [aquí](). Con este ejemplo seguiremos trabajando para visualizar la solución del perfil de temperatura a lo largo de la tubería y calcular cantidades de interés ingenieril en Jupiter Notebook.
 
 #### Referencias:
 Bird - heat conservation chapter ?
