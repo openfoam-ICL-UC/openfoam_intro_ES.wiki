@@ -6,7 +6,7 @@ Consideramos una tubería circular de largo $L$ (1 m) y diámetro interno $d_i$ 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
 </p>
 
-Las propiedades termo-físicas del fluido y otros parámetros del problema:
+Las propiedades termofísicas del fluido y parámetros del problema:
 
 - Coeficiente de transferencia de calor por convección natural, h = 25 $\text{W m}^{-2}~\text{K}^{-1}$ 
 - Densidad del fluido, $\rho$ = 838.645 $\text{kg m}^{-3}$
