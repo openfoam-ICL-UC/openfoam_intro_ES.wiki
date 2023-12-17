@@ -21,7 +21,7 @@ Haciendo uso de la definición termodinámica de energía internal, $\hat{\mathc
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right) - \left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p\left(\frac{\partial p}{\partial t} +\mathbf{v}\cdot\nabla p\right)-\left(\mathbf{\tau}:\nabla\mathbf{v}\right)$$
 
-Esta ecuación es de gran utilidad en Ingeniería Química ya que permite obtener el cambio de energía en terminos de la temperatura del fluido, lo que es un parámetro observable y medible en diversas aplicaciones.
+Esta ecuación es de gran utilidad en Ingeniería Química ya que permite obtener el cambio de energía en terminos de la temperatura del sistema, un parámetro observable y medible en diversas aplicaciones.
 
 Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es despreciable, ya que en general es sólo importante en fluidos con gradientes de velocidad enormes, y (2) se considera a un fluido con densidad contante y por lo tanto el tercer término de la derecha de la ecuación se elimina $\left(\left(\frac{\partial \ln{\rho}}{\partial\ln{T}}\right)_p=0\right)$, quedando:
 
