@@ -144,15 +144,21 @@ Aparecerán en el terminal muchos números, que representan información de cada
 
 Se mostrará una lista de archivos en el directorio, y notará que aparecerán 31 una serie de carpetas entre 0.01 hasta 0.3. Estas carpetas contienen los resultados de la simulación, es decir, la presión y velocidad en función del espacio para cada espaciado de tiempo en donde se guardó la solución. Para visualizar estos resultados, se utiliza ParaView. 
 
-5. En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
+5. [Windows] En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
 
 `touch foam.foam`
 
-6. Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
+Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
 
 `paraview foam.foam`
 
-Se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
+5. [MAC OS X] Se utiliza ParaView nativamente en el OS principal directamente. Para utilizar ParaView y conectarse con las carpetas que contienen la solución del caso utilizamos la función de OpenFOAM para convertir los archivos a VTK. 
+
+`foamToVTK`
+
+Luego se abre la app ParaView y se cargan los archivos VTK desde la carpeta del caso.
+
+7. En ParaView, se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
 
 ![Vista de Paraview al momento de abrirse](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/paraview_1.png)
 
