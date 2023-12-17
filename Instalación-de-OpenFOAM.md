@@ -156,13 +156,13 @@ Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
 
 `paraview foam.foam`
 
-5. (b) **[macOS]** Se utiliza ParaView nativamente en macOS. Para utilizar ParaView y conectarse con las carpetas que contienen la solución del caso utilizamos una función de OpenFOAM que permite convertir los archivos de solución a formato VTK. 
+5. (b) **[macOS]** Se utiliza ParaView nativamente en macOS para conectarse con las carpetas que contienen la solución del caso. Primero, utilizamos una función de OpenFOAM que permite convertir los archivos de solución a formato VTK. 
 
 `foamToVTK`
 
-Esto genera una nueva carpeta en el directorio de nombre "VTK" en la cual se encuentran una serie de archivos en formato VTK (.vtm, .vtu, .vtp) para cada tiempo almacenado de la solución.
+Esto genera una nueva carpeta en el directorio del caso con el nombre "VTK" en la cual se encuentran una serie de archivos en formato VTK (.vtm, .vtu, .vtp) para cada tiempo almacenado de la solución.
 
-Luego se abre la app ParaView en Mac y se cargan los archivos VTK desde la carpeta del caso.
+Luego se abre la app ParaView y se cargan los archivos VTK desde la carpeta del caso.
 
 6. En ParaView, se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
 
