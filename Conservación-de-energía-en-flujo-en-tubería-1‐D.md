@@ -247,9 +247,9 @@ $$ a_E = \frac{k}{\Delta x}$$
 
 $$ a_W = 0$$
 
-$$ S_p = - \frac{4 h \Delta x}{d_i}$$
+$$ S_p = - \rho C_p v_0 -\frac{2 k}{\Delta x} - \frac{4 h \Delta x}{d_i}$$
 
-$$ a_P' = a_P - a_E - \rho C_p v_0 -\frac{2 k}{\Delta x} + S_p $$
+$$ a_P' = a_P - (a_E + a_W) + S_p $$
 
 $$ S_u = \left(\rho C_p v_0 + \frac{2 k}{\Delta x}\right)T_{in} + \frac{4 h \Delta x}{d_i}T_{aire}$$
 
