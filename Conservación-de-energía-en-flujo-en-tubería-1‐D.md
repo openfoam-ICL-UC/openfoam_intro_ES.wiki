@@ -283,9 +283,9 @@ $$ S_u = \frac{4 h \Delta x}{d_i}T_{aire}$$
 
 Ambos esquemas de discretización son implementados en Python utilizando la aplicación en línea Jupiter Notebook.
 
-La resolución de este problema de convección de calor forazada 1-D no estacionaria con un esquema de discretizacion de diferencias centrales se encuentra [aquí](). Puedes verificar que el resultado produce oscilaciones, como también modificar los valores de la velocidad y del espaciado de la grilla para obtener una solución sin oscilaciones.
+La resolución de este problema de convección de calor forazada 1-D no estacionaria con un esquema de discretizacion de diferencias centrales se encuentra [aquí](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/notebooks/tuberia_conveccion_1D_FVM_Central.ipynb). Puedes verificar que el resultado produce oscilaciones, como también modificar los valores de la velocidad y del espaciado de la grilla para obtener una solución sin oscilaciones.
 
-La resolución de este problema utilizando un esquema de discretizacion de diferencias centrales para el término de conducción y un esquema de discretización Upwind para el término de convección se encuentra [aquí](). Con este ejemplo seguiremos trabajando para visualizar la solución del perfil de temperatura a lo largo de la tubería y calcular cantidades de interés ingenieril en Jupiter Notebook.
+La resolución de este problema utilizando un esquema de discretizacion de diferencias centrales para el término de conducción y un esquema de discretización Upwind para el término de convección se encuentra [aquí](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/notebooks/tuberia_conveccion_1D_FVM_Upwind.ipynb). Con este ejemplo seguiremos trabajando para visualizar la solución del perfil de temperatura a lo largo de la tubería y calcular cantidades de interés ingenieril en Jupiter Notebook.
 
 #### Referencias:
 Bird - heat conservation chapter ?
