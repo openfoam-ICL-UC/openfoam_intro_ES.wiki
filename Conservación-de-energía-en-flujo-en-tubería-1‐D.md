@@ -27,7 +27,7 @@ Aquí consideramos dos suposiciones: (1) el término de discipación viscosa es 
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} + \rho\hat{C}_p\mathbf{v}\cdot\nabla T = -\left(\nabla\cdot \mathbf{q}\right)$$
 
-Por ultimo, aplicando esta ecuación a nuestro problema unidimensional, utilizando la ecuación de Fourier para describir el flux de calor por conducción, un perfil de velocidad flujo pistón con una velocidad fija $v_0$ y agregando un término de fuente por covección natural como un termino de fuente homogéneo, tenemos:
+Por último, aplicando esta ecuación a nuestro problema unidimensional, y utilizando la ecuación de Fourier para describir el flux de calor por conducción, un perfil de velocidad flujo pistón con una velocidad fija $v_0$ y considerando un término de fuente por covección natural como un termino de fuente homogéneo ($S$), tenemos:
 
 $$\rho \hat{C}_p \frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2} - \rho \hat{C}_p v_0 \frac{\partial T}{\partial x} + S$$
 
@@ -41,7 +41,7 @@ En $x=0$ (CB1) fijamos la temperatura de entrada de Nitrógeno (Dirichlet):
 
 $$ T(x=0,t) = T_{in} $$
 
-En $x = L$ (CB2) utilizamos una condicion de salida para lo que seteamos un gradiente de temperatura nulo:
+En $x = L$ (CB2) utilizamos una condición de salida para lo que seteamos un gradiente de temperatura nulo:
 
 $$ \frac{d T}{d x}(x=L,t) = 0$$
 
@@ -57,11 +57,11 @@ Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier volumen de control interno en nuestra grilla. También designamos los centros de los volúmenes de control vecinos con las letras $W$ and $E$ (west and east, en inglés) y definimos las fronteras o planos, ubicadas en puntos intermedios entre $WP$ y $PE$ e identificadas con las letras minusculas $w$ y $e$, respectivamente. 
+En la Figura 2 hemos resaltado un VC de interés, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier VC interno en nuestra grilla. También designamos los centros de los volúmenes de control vecinos con las letras $W$ and $E$ (west and east, en inglés) y definimos las fronteras o planos, ubicadas en puntos intermedios entre $WP$ y $PE$ e identificadas con las letras minusculas $w$ y $e$, respectivamente. 
 
 ### Discretización
 
-Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el volúmen de control con punto central $P$:
+Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el VC con punto central $P$:
 
 $$ \begin{alignat}{5}
 &\int_{V_P}\frac{\partial}{\partial t} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
@@ -74,21 +74,21 @@ Un paso fundamental del método de volumenes finitos  es convertir las integrale
 
 $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mathbf{F}\cdot\vec{n}\right)d S$$
 
-En nuestro caso se trata de un problema unidimensional en la coordenada $x$, en la coordenada $x_{i+1/2}$ se encuentra la forntera $e$ y en la coordenada $x_{i-1/2}$ la frontera $w$. Aplicando teorema de Gauss al segundo y tercer término:
+En nuestro caso se trata de un problema unidimensional en la coordenada $x$, donde en $x_{i+1/2}$ se encuentra la forntera $e$ y en $x_{i-1/2}$ la frontera $w$. Aplicando teorema de Gauss al segundo y tercer término:
 
 $$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p v_0 T \right)}_e - {\left(\rho C_p v_0 T\right)}_w $$
 
 $$ \int_{V_P} - k \frac{\partial^2 T}{\partial x^2} d V = {\left(- k \frac{\partial T}{\partial x} \right)}_e - {\left(- k \frac{\partial T}{\partial x} \right)}_w$$
 
-Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
+Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro VC, como:
 
 $$ T_P(t) = \frac{1}{\Delta x}\int_{V_P} T d V$$
 
-y tambien el promedio local del termino de produccion en nuestro volumen de control, como:
+y también el promedio local del término de producción en nuestro VC, como:
 
 $$ S_P(t) = \frac{1}{\Delta x}\int_{V_P} S d V$$
 
-Necesitamos evaluar los valores de temperatura y de gradientes de temperatura en las fronteras del volumen de control, para evaluar el flux de calor por convección y conducción. Para esto recordaremos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
+Necesitamos evaluar los valores de temperatura y de gradientes de temperatura en las fronteras del VC ($e$ y $w$), para evaluar el flux de calor por convección y conducción. Para esto consideramos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
 $$ \textrm{Upwind:}\quad T_e =\begin{cases}
 T_P &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e>0\\
@@ -106,7 +106,7 @@ F^C_w = \left(\rho C_p v_0 T\right)_w = & \rho C_p v_0 \frac{\left(T_P + T_W\rig
 
 Realizamos una aproximación analoga para el flux por convección de calor que cruza la frontera $e$, $F^C_e$. 
 
-Para el flux de conducción de calor utilizamos un esquema central de segundo order, por lo que aproximamos las primeras derivadas en la coordenada $x$ por ejemplo para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
+Para el flux de conducción de calor utilizamos un esquema central de segundo order, por lo que aproximamos las primeras derivadas en la coordenada $x$. Por ejemplo, para el flux que cruza la frontera $w$ en $x_{i-1/2}$, como:
 
 $$ \begin{alignat}{2}
 F^D_w = \left(-k \frac{\partial T}{\partial x}\right)_w =& -k \frac{T_P - T_W}{\Delta x} + O(\Delta x^2)\\
