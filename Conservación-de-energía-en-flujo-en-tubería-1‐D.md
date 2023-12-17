@@ -1,10 +1,18 @@
 En esta sección aplicaremos el método de volúmenes finitos a un problema a los valores iniciales y de contorno unidimensional que describe tranferencia de calor por conducción y convección de un fluido y su enfriamieno por covección natural.
 
-Consideramos una tubería circular de largo $L$ (m) y diámetro interno $d_i$ (m) en la cual se transporta un líquido criogénico, en este caso Nitrógeno a 70 K y presion atmosférica (101325 Pa). La tubería tiene un ancho de pared muy delgado, por lo cual se considerará que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperatura $T_{in}$ (K) de 70 K y se calienta por convección natural a medida que se tranporta a lo largo de la tubería, ya que la temperatura de los alrededores $T_{aire}$ es mayor a la temperatura del fluido. El perfil de velocidad del fluido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo pistón, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$ (m $\textrm{s}^{-1}$).
+Consideramos una tubería circular de largo $L$ (1 m) y diámetro interno $d_i$ (0.0508 m) en la cual se transporta un líquido criogénico, en este caso Nitrógeno a 70 K y presion atmosférica (101325 Pa). La tubería tiene un ancho de pared muy delgado, por lo cual se considerará que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperatura $T_{in}$ (K) de 70 K y se calienta por convección natural a medida que se tranporta a lo largo de la tubería, ya que la temperatura de los alrededores $T_{aire}$ (25$^o$C) es mayor a la temperatura del fluido. El perfil de velocidad del fluido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo pistón, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$ (0.1 m $\textrm{s}^{-1}$).
 
 <p align="center"> 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
 </p>
+
+Las propiedades termo-físicas del fluido y otros parámetros del problema:
+
+- Coeficiente de transferencia de calor por convección natural, h = 25 $\text{W m}^{-2}~\text{K}^{-1}$ 
+- Densidad del fluido, $\rho$ = 838.645 $\text{kg m}^{-3}$
+- Viscosida, mu = 0.00022 Pa s
+- Conductividad termica, k = 0.16 $\text{W m}^{-1}~\text{K}^{-1}$ 
+- Capacidad calorífica a presión constante, Cp = 2014.03 $\text{J kg}^{-1}~\text{K}^{-1}$
 
 ### Ecuación diferencial y condiciones de borde e inicial
 
