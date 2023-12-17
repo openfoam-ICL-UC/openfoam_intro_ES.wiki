@@ -158,7 +158,7 @@ Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
 
 Luego se abre la app ParaView y se cargan los archivos VTK desde la carpeta del caso.
 
-7. En ParaView, se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
+6. En ParaView, se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
 
 ![Vista de Paraview al momento de abrirse](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/paraview_1.png)
 
