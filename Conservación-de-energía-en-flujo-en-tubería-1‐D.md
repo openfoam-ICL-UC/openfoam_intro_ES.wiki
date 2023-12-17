@@ -233,7 +233,11 @@ Por último discretizamos las condiciones de borde, que estan definidas por:
 
 $$T(x=0,t) = T_{in} \rightarrow T_1^n = T_{in}$$
 
+Sustituyendo en la ecuacion discretizada:
+
 $$ \rho C_p \frac{T_1^{n+1} - T_1^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_1^n-T_{in}\right) + \frac{1}{\Delta x}\left(k\left(\frac{T_2^n-T_1^n}{\Delta x}\right) - k\left(\frac{T_1^n - T_{in}}{\Delta x/2}\right)\right) - \frac{4 h(T_1^n-T_\text{aire})}{d_i}$$
+
+Reordenando términos:
 
 $$\frac{\rho C_p\Delta x}{\Delta t} T_1^{n+1} = \left(\frac{k}{\Delta x}\right)T_2^n + \left(\frac{\rho C_p\Delta x}{\Delta t} - \rho C_p v_0-\frac{3 k}{\Delta x} -\frac{4 h\Delta x}{d_i}\right)T_1^n + \left(\rho C_p v_0 + \frac{2 k}{\Delta x}\right)T_{in} + \frac{4 h \Delta x}{d_i}T_{aire}$$
 
@@ -249,22 +253,31 @@ $$ a_P' = a_P - a_E - \rho C_p v_0 -\frac{2 k}{\Delta x} + S_p $$
 
 $$ S_u = \left(\rho C_p v_0 + \frac{2 k}{\Delta x}\right)T_{in} + \frac{4 h \Delta x}{d_i}T_{aire}$$
 
-- CB2:
+- CB2 (VC N):
 
-$$\frac{d T}{d x}(x=L,t) = 0 \rightarrow \frac{T_{N+1} - T_{N}}{\Delta x} = 0 \rightarrow T_{N+1}^n = T_N^n$$
- 
-$$ T_{N+1} = T_{N} $$
+$$\frac{d T}{d x}(x=L,t) = 0 \rightarrow \frac{T_{N+1/2} - T_{N}}{\Delta x/2} = 0 \rightarrow T_{N+1/2}^n = T_N^n$$
 
-Evaluando la ecuacion discretizada en el volúmen de control N:
+Sustituyendo en la ecuacion discretizada:
 
-$$ T_N^{n+1} = T_N^{n} + \Delta t\left[\left(-\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N+1}^n + \left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N-1}^n + \left(-\frac{2 k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_N^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
+$$ \rho C_p \frac{T_N^{n+1} - T_N^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_N^n-T_{N-1}^n\right) + \frac{1}{\Delta x}\left(k\left(\frac{T_{N+1/2}^n-T_N^n}{\Delta x/2}\right) - k\left(\frac{T_N^n - T_{N-1}^n}{\Delta x}\right)\right) - \frac{4 h(T_N^n-T_\text{aire})}{d_i}$$
 
-$$ T_N^{n+1} = T_N^{n} + \Delta t\left[\left(-\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N}^n + \left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N-1}^n + \left(-\frac{2 k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_N^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
+$$ \rho C_p \frac{T_N^{n+1} - T_N^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_N^n-T_{N-1}^n\right) + \frac{1}{\Delta x}\left(0 - k\left(\frac{T_N^n - T_{N-1}^n}{\Delta x}\right)\right) - \frac{4 h(T_N^n-T_\text{aire})}{d_i}$$
 
-$$ T_N^{n+1} = T_N^{n} + \Delta t\left[\left(\frac{v_0}{2 \Delta x} + \frac{k}{\Delta x^2\rho C_p}\right)T_{N-1}^n + \left(-\frac{v_0}{2 \Delta x} -\frac{k}{\Delta x^2\rho C_p} - \frac{4 h}{\rho C_p d_i}\right)T_N^n + \frac{4 hT_\text{aire}}{\rho C_p d_i}\right]$$
+Reordenando términos:
 
-### Solución de problema 1-D in Python
+$$\frac{\rho C_p\Delta x}{\Delta t} T_N^{n+1} = \left(\frac{\rho C_p\Delta x}{\Delta t} - \rho C_p v_0 -\frac{k}{\Delta x} -\frac{4 h\Delta x}{d_i}\right)T_N^n + \left(\rho C_p v_0 + \frac{k}{\Delta x}\right)T_{N-1}^n + \frac{4 h \Delta x}{d_i}T_{aire}$$
 
+$$ a_P = \frac{\rho C_p \Delta x}{\Delta t}$$
+
+$$ a_E = 0$$
+
+$$ a_W = \rho C_p v_0 + \frac{k}{\Delta x}$$
+
+$$ S_p = - \frac{4 h \Delta x}{d_i}$$
+
+$$ a_P' = a_P - (a_E + a_W) + S_p $$
+
+$$ S_u = \frac{4 h \Delta x}{d_i}T_{aire}$$
 
 #### Referencias:
 Bird - heat conservation chapter ?
