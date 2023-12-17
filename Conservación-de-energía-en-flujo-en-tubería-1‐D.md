@@ -59,17 +59,17 @@ $$ S = \frac{\text{flux de calor}\times\text{área de transferencia diferencial}
 
 ### Grilla
 
-Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tubería que representan los centros de $N$ volúmenes de control (VC). La distancia entre los puntos es $\Delta x = \delta x$, la cual es también el ancho de cada VC. La distancia entre el centro del volumen inicial y final y el borde de la tubería es de $\Delta x/2$ (mitad del ancho de un VC).
+Generamos una grilla regular unidimensional (1-D) como se muestra en la Figura 2, creando $N$ puntos a lo largo de la tubería que representan los centros de $N$ volúmenes de control. La distancia entre los puntos es $\Delta x = \delta x$, la cual es también el ancho de cada volumen de control. La distancia entre el centro del volumen inicial y final y el borde de la tubería es de $\Delta x/2$ (mitad del ancho de un volumen de control).
 
 <p align="center">
 <img src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_2_Seccion_1.1_c.png">
 </p>
 
-En la Figura 2 hemos resaltado un VC de interés, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier VC interno en nuestra grilla. También designamos los centros de los volúmenes de control vecinos con las letras $W$ and $E$ (west and east, en inglés) y definimos las fronteras o planos, ubicadas en puntos intermedios entre $WP$ y $PE$ e identificadas con las letras minusculas $w$ y $e$, respectivamente. 
+En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro hemos designado con la letra $P$, y el cual representa a cualquier volumen de control interno en nuestra grilla. También designamos los centros de los volúmenes de control vecinos con las letras $W$ and $E$ (west and east, en inglés) y definimos las fronteras o planos, ubicadas en puntos intermedios entre $WP$ y $PE$ e identificadas con las letras minusculas $w$ y $e$, respectivamente. 
 
 ### Discretización
 
-Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el VC con punto central $P$:
+Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el volumen de control con punto central $P$:
 
 $$ \begin{alignat}{5}
 &\int_{V_P}\frac{\partial}{\partial t} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
@@ -88,15 +88,15 @@ $$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p 
 
 $$ \int_{V_P} - k \frac{\partial^2 T}{\partial x^2} d V = {\left(- k \frac{\partial T}{\partial x} \right)}_e - {\left(- k \frac{\partial T}{\partial x} \right)}_w$$
 
-Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro VC, como:
+Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
 $$ T_P(t) = \frac{1}{\Delta x}\int_{V_P} T d V$$
 
-y también el promedio local del término de producción en nuestro VC, como:
+y también el promedio local del término de producción en nuestro volumen de control, como:
 
 $$ S_P(t) = \frac{1}{\Delta x}\int_{V_P} S d V$$
 
-Necesitamos evaluar los valores de temperatura y de gradientes de temperatura en las fronteras del VC ($e$ y $w$), para evaluar el flux de calor por convección y conducción. Para esto consideramos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
+Necesitamos evaluar los valores de temperatura y de gradientes de temperatura en las fronteras del volumen de control ($e$ y $w$), para evaluar el flux de calor por convección y conducción. Para esto consideramos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
 $$ \textrm{Upwind:}\quad T_e =\begin{cases}
 T_P &\textrm{ if } (\mathbf{v}\cdot\vec{n})_e>0\\
@@ -123,7 +123,7 @@ F^D_w = \left(-k \frac{\partial T}{\partial x}\right)_w =& -k \frac{T_P - T_W}{\
 
 Realizamos una aproximación análoga para el flux por conducción de calor que cruza la frontera $e$, $F^D_e$. 
 
-Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discreta de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$). Utilizamos las definiciones de cantidades promedio en el VC para el término de acumulacion y el término de fuente homogéneo definidos mas arriba reordenamos los términos:
+Después de que hemos aproximado los flux de calor por conducción y convección, podemos escribir la forma semi-discreta de la ecuación en la que hemos discretizado todos los términos dependientes del espacio (en la coordenada $x$). Utilizamos las definiciones de cantidades promedio en el volumen de control para el término de acumulacion y el término de fuente homogéneo definidos mas arriba reordenamos los términos:
 
 $$ \rho C_p \frac{\partial T_P}{\partial t} = - \frac{\rho C_p v_0}{2 \Delta x}\left(T_E-T_W\right) + \frac{k}{\Delta x^2}\left(T_E-2 T_P+T_W\right) - \frac{4 h(T_P-T_\text{aire})}{d_i}$$
 
@@ -178,12 +178,12 @@ $$ a_P \mathbf{T}^{n+1} = \mathbf{A}\mathbf{T}^n = \mathbf{b}$$
 Esta ecuación utiliza una discretización hacia adelante en el tiempo y un esquema de diferencias centrales en el espacio (FTCS en inglés) y produce oscilaciones en problemas que combinan difusión y convección. Es posible reducir el espaciado ($\Delta x$) para obtener una solución sin oscilaciones, pero puede requerirse un número no práctico de celdas en la grilla. 
 
 Existen propiedades del esquema de discretización que deben cumplirse para obtener resultados fisicamente realistas para una grilla dada:
-- Conservativeness: Consistencia del flux dejando un VC a través de una frontera y entrando al VC vecino por la misma frontera. Esto esta definido por en método de sicretización implementado.
+- Conservativeness: Consistencia del flux dejando un volumen de control a través de una frontera y entrando al volumen de control vecino por la misma frontera. Esto esta definido por en método de sicretización implementado.
 - Boundedness: Scarborough criterion es condición suficiente para la convergencia de un método iterativo ya que produce matrices con diagonales dominantes. 
 
 $$ \frac{\sum |a_{nb}|}{|a_P'|} ~\leq 1 \text{ en todos los nodos};~< 1 \text{ en un nodo al menos}$$
 
-Además, otro requisito necesario para boundedness es que todos los coeficientes de la ecuación discretizada tengan el mismo signo (en general positivos). Lo que fisicamente producirá que el aumento de la variable en un VC genere su aumento en los VC vecinos. 
+Además, otro requisito necesario para boundedness es que todos los coeficientes de la ecuación discretizada tengan el mismo signo (en general positivos). Lo que fisicamente producirá que el aumento de la variable en un volumen de control genere su aumento en los volumen de control vecinos. 
 
 - Transportivess: Se considera la dirección de flujo y la magnitud del número de celda Peclet utilizando como largo característico $\Delta x$:
 
@@ -191,7 +191,7 @@ $$ Pe = \frac{\text{velocidad de transporte por convección}}{\text{velocidad de
 
 En la discretisación FTCS 
 
-Utilizando 100 VCs y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los VCs internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos que este esquema de discretización produzca oscilaciones. Se observa que para que se cumplan las condiciones necesarias de todos los coeficientes positivos se requiere que $Pe < 2$, lo que sólo puede cumplirse para este fluido si disminuye la velocidad o el espaciado de la grilla de manera significativa. 
+Utilizando 100 volúmenes de control y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los volúmenes de control internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos que este esquema de discretización produzca oscilaciones. Se observa que para que se cumplan las condiciones necesarias de todos los coeficientes positivos se requiere que $Pe < 2$, lo que sólo puede cumplirse para este fluido si disminuye la velocidad o el espaciado de la grilla de manera significativa. 
 
 Existen otros esquemas de discretización que generan propiedades más favorables, aquí utilizaremos un esquema Upwind. Para lo que discretizamos el término de transport de calor por convección nuevamente en la frontera $w$ y $e$ ubicada en $x_{i-1/2}$ y $x_{i+1/2}$ para el caso de $u_0 > 0$:
 
@@ -229,7 +229,7 @@ $$ S_u = \frac{4 h \Delta x}{d_i}T_\text{aire}$$
 
 Por último discretizamos las condiciones de borde, que estan definidas por:
 
-- CB1 (VC 1):
+- CB1 (volumen de control 1):
 
 $$T(x=0,t) = T_{in} \rightarrow T_1^n = T_{in}$$
 
@@ -253,7 +253,7 @@ $$ a_P' = a_P - (a_E + a_W) + S_p $$
 
 $$ S_u = \left(\rho C_p v_0 + \frac{2 k}{\Delta x}\right)T_{in} + \frac{4 h \Delta x}{d_i}T_{aire}$$
 
-- CB2 (VC N):
+- CB2 (volumen de control N):
 
 $$\frac{d T}{d x}(x=L,t) = 0 \rightarrow \frac{T_{N+1/2} - T_{N}}{\Delta x/2} = 0 \rightarrow T_{N+1/2}^n = T_N^n$$
 
