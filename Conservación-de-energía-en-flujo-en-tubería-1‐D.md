@@ -1,6 +1,6 @@
 En esta sección aplicaremos el método de volúmenes finitos a un problema a los valores iniciales y de contorno unidimensional que describe tranferencia de calor por conducción y convección de un fluido y su enfriamieno por covección natural.
 
-Consideramos una tubería circular de largo $L$ (1 m) y diámetro interno $d_i$ (0.0508 m) en la cual se transporta un líquido criogénico, en este caso Nitrógeno a 70 K y presion atmosférica (101325 Pa). La tubería tiene un ancho de pared muy delgado, por lo cual se considerará que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperatura $T_{in}$ (K) de 70 K y se calienta por convección natural a medida que se tranporta a lo largo de la tubería, ya que la temperatura de los alrededores $T_{aire}$ (25$^o$C) es mayor a la temperatura del fluido. El perfil de velocidad del fluido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo pistón, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$ (0.1 m $\textrm{s}^{-1}$).
+Consideramos una tubería circular de largo $L$ (1 m) y diámetro interno $d_i$ (0.0508 m) en la cual se transporta un líquido criogénico, en este caso Nitrógeno a 70 K y presion atmosférica (101325 Pa). La tubería tiene un ancho de pared muy delgado, por lo cual se considerará que el diámetro externo e interno son aproximadamente iguales. El fluido entra a la tubería en $x=0$ a una temperatura $T_{in}$ (K) de 70 K y se calienta por convección natural a medida que se tranporta a lo largo de la tubería, ya que la temperatura de los alrededores $T_{aire}$ (298.15 K) es mayor a la temperatura del fluido. El perfil de velocidad del fluido dentro de la tubería alcanza un perfil de velocidad estacionario. Por simplicidad, asumiremos que podemos describir el perfil de velocidad como flujo pistón, es decir, que es independiente de la coordenada axial y radial y con un valor fijo de $v_0$ (0.1 m $\textrm{s}^{-1}$).
 
 <p align="center"> 
 <img width="600" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/Documentacion/Figuras/Fig_1_Seccion_1.1_c.png"/>
@@ -11,7 +11,7 @@ Las propiedades termofísicas del fluido y parámetros del problema:
 - Coeficiente de transferencia de calor por convección natural, h = 25 $\text{W m}^{-2}~\text{K}^{-1}$ 
 - Densidad del fluido, $\rho$ = 838.645 $\text{kg m}^{-3}$
 - Viscosida, mu = 0.00022 Pa s
-- Conductividad termica, k = 0.16 $\text{W m}^{-1}~\text{K}^{-1}$ 
+- Conductividad térmica, k = 0.16 $\text{W m}^{-1}~\text{K}^{-1}$ 
 - Capacidad calorífica a presión constante, Cp = 2014.03 $\text{J kg}^{-1}~\text{K}^{-1}$
 
 ### Ecuación diferencial y condiciones de borde e inicial
@@ -127,7 +127,7 @@ Después de que hemos aproximado los flux de calor por conducción y convección
 
 $$ \rho C_p \frac{\partial T_P}{\partial t} = - \frac{\rho C_p v_0}{2 \Delta x}\left(T_E-T_W\right) + \frac{k}{\Delta x^2}\left(T_E-2 T_P+T_W\right) - \frac{4 h(T_P-T_\text{aire})}{d_i}$$
 
-Desde esta ecuación es posible agrupar los términos para cada variable de temperatura en la grilla ($T_{W},~T_{P},~T_{E}$) y resolver el problema utilizando un integrador para problemas a los valores iniciales (sistema de EDOs), como los disponibles en MATLAB (e.g., ode15s) or Python (e.g., solve_ivp) para problemas a los valores iniciales. Nos referimos a este método en el que sólo discretizamos los términos en el espacio de nuestro problema a los valores iniciales y de contorno como Método de Lineas (ML). En el ML, las ecuacione diferenciales parciales se discretizan en todas excepto una de las dimensiones (usualmente el tiempo) para luego integrar el problema semi-discreto como un sistem de ecuaciones diferenciales ordinarias (EDO) o un sistema de ecuaciones diferenciales algebraicas (EDA).
+Desde esta ecuación es posible agrupar los términos para cada variable de temperatura en la grilla ($T_{W},~T_{P},~T_{E}$) y resolver el problema utilizando un integrador para problemas a los valores iniciales (sistema de EDOs), como los disponibles en MATLAB (e.g., ode15s) or Python (e.g., solve_ivp) para problemas a los valores iniciales. Nos referimos a este método en el que sólo discretizamos los términos en el espacio de nuestro problema a los valores iniciales y de contorno como Método de Lineas (ML). En el ML, las ecuaciones diferenciales parciales se discretizan en todas excepto una de las dimensiones (usualmente el tiempo) para luego integrar el problema semi-discreto como un sistem de ecuaciones diferenciales ordinarias (EDO) o un sistema de ecuaciones diferenciales algebraicas (EDA).
 
 En nuestra derivación, continuaremos por discretizar la derivada en el tiempo, para lo que integramos la ecuación para un paso de tiempo $\Delta t$:
 
@@ -141,7 +141,7 @@ Para evaluar el lado derecho de la ecuación, se utiliza una combinación de la 
 
 $$ \int_t^{t+\Delta t} T_P dt = \left[\theta T_P^{n+1} + \left(1-\theta\right)T_P^n \right]\Delta t$$
 
-Si el valor es $\theta = 0$ se utiliza la temperatura en el tiempo antiguo $t$ (n) lo que genera un esquema de discretización **explicito**.
+Si el valor es $\theta = 0$ se utiliza la temperatura en el tiempo antiguo $t$ (n) lo que genera un esquema de discretización **explícito**.
 
 Si el valor es $0<\theta <1$ se utiliza una combinación de la temperatura en los tiempos $t$ y $t+\Delta t$ (n+1) lo que genera un esquema de discretización **implicito**.
 
@@ -155,7 +155,7 @@ $$ \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t} = - \frac{\rho C_p v_0}{2 \Delta 
 
 $$ \frac{\rho C_p \Delta x}{\Delta t} T_P^{n+1} = \left(-\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_E^n + \left(\frac{\rho C_p v_0}{2} + \frac{k}{\Delta x}\right)T_W^n + \left(\frac{\rho C_p \Delta x}{\Delta t} -2\frac{k}{\Delta x} - \frac{4 h \Delta x}{d_i}\right)T_P^n + \frac{4 h\Delta x}{d_i}T_\text{aire}$$
 
-Podemos definir los siquientes coeficientes:
+Podemos definir los siguientes coeficientes:
 
 $$ a_P T_P^{n+1} = a_E T_E^n + a_W T_W^n + a_P' T_P^n + S_u$$
 
@@ -205,7 +205,7 @@ F^C_e = \left(\rho C_p v_0 T\right)_e = & \rho C_p v_0 T_P + O(\Delta x)\\
 \approx & \rho C_p v_0 T_P
 \end{alignat}$$
 
-Mientras que mantenemos un esqueme central para el transporte de calor por conducción. Re construyendo la ecuación discretizada y utilizando nuevamente un esquema explicito Euler hacia delante ($\theta=0$) para el tiempo, tenemos:
+Mientras que mantenemos un esquema central para el transporte de calor por conducción. Re construyendo la ecuación discretizada y utilizando nuevamente un esquema explicito Euler hacia delante ($\theta=0$) para el tiempo, tenemos:
 
 $$ \rho C_p \frac{T_P^{n+1} - T_P^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_P^n-T_W^n\right) + \frac{k}{\Delta x^2}\left(T_E^n-2 T_P^n+T_W^n\right) - \frac{4 h(T_P^n-T_\text{aire})}{d_i}$$
 
@@ -233,7 +233,7 @@ Por último discretizamos las condiciones de borde, que estan definidas por:
 
 $$T(x=0,t) = T_{in} \rightarrow T_1^n = T_{in}$$
 
-Sustituyendo en la ecuacion discretizada:
+Sustituyendo en la ecuación discretizada:
 
 $$ \rho C_p \frac{T_1^{n+1} - T_1^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_1^n-T_{in}\right) + \frac{1}{\Delta x}\left(k\left(\frac{T_2^n-T_1^n}{\Delta x}\right) - k\left(\frac{T_1^n - T_{in}}{\Delta x/2}\right)\right) - \frac{4 h(T_1^n-T_\text{aire})}{d_i}$$
 
@@ -257,7 +257,7 @@ $$ S_u = \left(\rho C_p v_0 + \frac{2 k}{\Delta x}\right)T_{in} + \frac{4 h \Del
 
 $$\frac{d T}{d x}(x=L,t) = 0 \rightarrow \frac{T_{N+1/2} - T_{N}}{\Delta x/2} = 0 \rightarrow T_{N+1/2}^n = T_N^n$$
 
-Sustituyendo en la ecuacion discretizada:
+Sustituyendo en la ecuación discretizada:
 
 $$ \rho C_p \frac{T_N^{n+1} - T_N^n}{\Delta t} = - \frac{\rho C_p v_0}{\Delta x}\left(T_N^n-T_{N-1}^n\right) + \frac{1}{\Delta x}\left(k\left(\frac{T_{N+1/2}^n-T_N^n}{\Delta x/2}\right) - k\left(\frac{T_N^n - T_{N-1}^n}{\Delta x}\right)\right) - \frac{4 h(T_N^n-T_\text{aire})}{d_i}$$
 
@@ -283,13 +283,13 @@ $$ S_u = \frac{4 h \Delta x}{d_i}T_{aire}$$
 
 Ambos esquemas de discretización son implementados en Python utilizando la aplicación en línea Jupiter Notebook.
 
-La resolución de este problema de convección de calor forazada 1-D no estacionaria con un esquema de discretizacion de diferencias centrales se encuentra [aquí](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/notebooks/tuberia_conveccion_1D_FVM_Central.ipynb). Puedes verificar que el resultado produce oscilaciones, como también modificar los valores de la velocidad y del espaciado de la grilla para obtener una solución sin oscilaciones.
+La resolución de este problema de convección de calor forazada 1-D no estacionaria con un esquema de discretización de diferencias centrales se encuentra [aquí](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/notebooks/tuberia_conveccion_1D_FVM_Central.ipynb). Puedes verificar que el resultado produce oscilaciones, como también modificar los valores de la velocidad y del espaciado de la grilla para obtener una solución sin oscilaciones.
 
-La resolución de este problema utilizando un esquema de discretizacion de diferencias centrales para el término de conducción y un esquema de discretización Upwind para el término de convección se encuentra [aquí](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/notebooks/tuberia_conveccion_1D_FVM_Upwind.ipynb). Con este ejemplo seguiremos trabajando para visualizar la solución del perfil de temperatura a lo largo de la tubería y calcular cantidades de interés ingenieril en Jupiter Notebook.
+La resolución de este problema utilizando un esquema de discretización de diferencias centrales para el término de conducción y un esquema de discretización Upwind para el término de convección se encuentra [aquí](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/notebooks/tuberia_conveccion_1D_FVM_Upwind.ipynb). Con este ejemplo seguiremos trabajando para visualizar la solución del perfil de temperatura a lo largo de la tubería y calcular cantidades de interés ingenieril en Jupiter Notebook.
 
 #### Referencias:
 Bird - heat conservation chapter ?
 
-Ferziger, Joel H., Milovan Perić, and Robert L. Street. Computational methods for fluid dynamics. Springer, 2019. Chapters ?
+Ferziger, Joel H., Milovan Perić, and Robert L. Street. Computational methods for fluid dynamics. Springer, 2019.
 
 Versteeg, H K, and Malalasekera, W, An Introduction to Computational Fluid Dynamics - The Finite Volume Method. Pearson Prentice Hall, 2007, 2nd edition.
