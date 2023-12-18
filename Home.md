@@ -5,13 +5,13 @@ Aquí encontraras la documentación de las distintas sesiones del curso, inlcuye
 Este taller tiene dos sesiones con dos partes cada una:
 
 #### Sesión 1 Parte 1: Introducción al método de volúmenes finitos
-1. Introcucción a la utilidad de OepnFOAM en Ingeniería de Procesos
+1. OpenFOAM: Una herramienta escencial para la Ingeniería Química y de Procesos
 2. El método de volúmenes finitos
-3. **Ejemplo**: Aplicación del método de volúmenes finitos en un problema de convección forzada 1-D no estacionaria
+3. **Ejemplo**: Aplicación del método de volúmenes finitos en un problema de convección forzada de calor 1-D no estacionaria
 
 #### Sesión 1, Parte 2: OpenFOAM para resolver convección forzada
 1. Introducción a OpenFOAM y flujo de trabajo
-2. **Ejemplo**: Utilizar OpenFOAM para la resolucion de un proble de convección forzada 3-D no estacionaria.
+2. **Ejemplo**: Utilizar OpenFOAM para la resolucion de un proble de convección forzada de calor 3-D no estacionaria.
 
 #### Sesión 2, Parte 1: Post-procesamiento de resultados en OpenFOAM
 1. 
