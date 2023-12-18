@@ -1,6 +1,6 @@
 ## macOS
 
-Instalaremos una version pre-compilada de OpenFOAM en un contenedor Docker. En Mac, no se necesita instalar una interfaz gráfica de Terminal, ya que utilizas directamente el app Terminal de Mac.
+Instalaremos una versión pre-compilada de OpenFOAM en un contenedor Docker. En Mac, no se necesita instalar una interfaz gráfica de Terminal, ya que utilizas directamente el app Terminal de Mac.
 
 #### Instalación previa
 
@@ -51,15 +51,15 @@ La instalación de `paraview` se realiza de manera directa escribiendo la siguie
 
 1. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe comenzar la imagen con el ambiente OpenFOAM.
 
-Primero, abrir Docker desde la carpeta de Applications.
+Primero, abrir Docker desde la carpeta de Applicaciones.
 
-Abrir el app Terminal.
+Luego, abrir el app Terminal.
 
 `cd "directorio donde se encuentra openfoam-docker"`
 
 `./openfoam2306-run`
 
-Si usted es capaz de ejecutar este comando, se abrirá un `shell` interactivo con el ambiente OpenFOAM y su terminal cambiara a `openfoam$`.
+Si usted es capaz de ejecutar este comando, se abrirá un `shell` interactivo con el ambiente OpenFOAM y su terminal cambiará a `openfoam$`.
 
 2. Desde la página de OpenFOAM, dirígase a la carpeta de [tutorial pitzDaily de pimpleFoam](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) y descargue el tutorial al directorio de openfoam-docker.
 
@@ -87,7 +87,7 @@ Se mostrará una lista de archivos en el directorio, y notará que aparecerán 3
 
 Esto genera una nueva carpeta en el directorio del caso con el nombre "VTK" en la cual se encuentran una serie de archivos en formato VTK (.vtm, .vtu, .vtp) para cada tiempo almacenado de la solución.
 
-Luego se abre la app ParaView y se cargan los archivos VTK desde la carpeta del caso.
+Luego, abrir el app ParaView y cargar los archivos VTK desde la carpeta del caso.
 
 6. En ParaView, se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
 
