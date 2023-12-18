@@ -34,6 +34,7 @@ Ahora que tenemos WSL, podemos utilizar la forma más fácil y robusta de instal
 2. Actualice los certificados de su distribución de Ubuntu
 
 `sudo apt-get install ca-certificates`
+
 `sudo apt-get update`
 
 3. Agregue el repositorio de OpenFOAM utilizando el comando
