@@ -10,7 +10,7 @@
 
 > ### [(b) El Método de Volúmenes Finitos (MVF)](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/El-M%C3%A9todo-de-Vol%C3%BAmenes-Finitos-(MVF))
 
-> ### [(c) Conservación de energía en flujo en tubería 1-D](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Conservaci%C3%B3n-de-energ%C3%ADa-en-flujo-en-tuber%C3%ADa-1%E2%80%90D)
+> ### [(c) Convección forzada de calor 1-D no estacionaria](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Convecci%C3%B3n-forzada-de-calor-1%E2%80%90D-no-estacionaria)
 
 ## 1.2.
 
