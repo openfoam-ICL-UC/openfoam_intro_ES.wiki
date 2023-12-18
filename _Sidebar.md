@@ -14,7 +14,7 @@
 
 ## 1.2.
 
-> ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM)
+> ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM-y-Flujo-de-Trabajo)
 
 ## 2.1.
 
