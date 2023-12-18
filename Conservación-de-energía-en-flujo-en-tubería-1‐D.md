@@ -193,9 +193,7 @@ Además, otro requisito necesario para boundedness es que todos los coeficientes
 
 $$ Pe = \frac{\text{velocidad de transporte por convección}}{\text{velocidad de transporte por difusión}} = \frac{\rho u}{(\rho \alpha)/\Delta x}$$
 
-En la discretisación FTCS 
-
-Utilizando 100 volúmenes de control y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los volúmenes de control internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos que este esquema de discretización produzca oscilaciones. Se observa que para que se cumplan las condiciones necesarias de todos los coeficientes positivos se requiere que $Pe < 2$, lo que sólo puede cumplirse para este fluido si disminuye la velocidad o el espaciado de la grilla de manera significativa. 
+En la discretisación FTCS, si se utiliza 100 volúmenes de control y los parametros del problema a resolver obtenemos valores de $Pe \approx 10557$ y valores en los volúmenes de control internos de $a_E = -84436.8$, $a_W = 84468.8$ y $a_P' = 422212.4$. Por lo tanto esperamos que este esquema de discretización produzca oscilaciones. Se observa que para que se cumplan las condiciones necesarias de todos los coeficientes positivos se requiere que $Pe < 2$, lo que sólo puede cumplirse para este fluido si disminuye la velocidad o el espaciado de la grilla de manera significativa. 
 
 Existen otros esquemas de discretización que generan propiedades más favorables, aquí utilizaremos un esquema Upwind. Para lo que discretizamos el término de transport de calor por convección nuevamente en la frontera $w$ y $e$ ubicada en $x_{i-1/2}$ y $x_{i+1/2}$ para el caso de $u_0 > 0$:
 
