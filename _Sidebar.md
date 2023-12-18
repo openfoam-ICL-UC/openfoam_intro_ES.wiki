@@ -12,13 +12,9 @@
 
 > ### [(c) Conservación de energía en flujo en tubería 1-D](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Conservaci%C3%B3n-de-energ%C3%ADa-en-flujo-en-tuber%C3%ADa-1%E2%80%90D)
 
-> ### [(d) Introducción a OpenFOAM](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM)
-
-> ### (e) fvScheme and solver?
-
-> ### (f) Implementacion Problema de Calor?
-
 ## 1.2.
+
+> ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM)
 
 ## 2.1.
 
