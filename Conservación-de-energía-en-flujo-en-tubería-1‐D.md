@@ -72,10 +72,10 @@ En la Figura 2 hemos resaltado un volumen de control de interés, cuyo centro he
 Discretizamos la ecuación diferencial utilizando el método de volúmenes finitos. Comenzamos por integrar en el espacio la ecuación diferencial en el volumen de control con punto central $P$:
 
 $$ \begin{alignat}{5}
-&\int_{V_P}\frac{\partial}{\partial t} \rho C_p T d V && && && &&\qquad\text{(Acumulacion de energia en volumne P)}\\
-& &&+ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V && && &&\qquad\text{(Transport neto de energia por conveccion)}\\
-& && && - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V && &&\qquad\text{(Transporte neto de energia por conduccion)}\\
-& && && && = \int_{V_P} S d V &&\qquad\text{(Produccion neta de energia en volumen P)}
+&\int_{V_P}\frac{\partial}{\partial t} \rho C_p T d V && && && &&\qquad\text{(Acumulación de energía en volumen P)}\\
+& &&+ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V && && &&\qquad\text{(Transporte neto de energía por convección)}\\
+& && && - \int_{V_P} k \frac{\partial^2 T}{\partial x^2} d V && &&\qquad\text{(Transporte neto de energía por conducción)}\\
+& && && && = \int_{V_P} S d V &&\qquad\text{(Producción neta de energía en volumen P)}
 \end{alignat}$$
 
 Un paso fundamental del método de volumenes finitos  es convertir las integrales volumétricas que aparecen en nuestra aproximación a integrales de superficie en los volumnes de control. Para esto se utiliza el teorema de la divergencia o teorema de Gauss, el que expresa que el flujo saliente de un campo vectorial a través de una superficie cerrada es igual a la integral de volumen de la divergencia sobre la región dentro de esta misma superficie. El teorema de la divergencia en su forma general para multiple dimensiones se define como:
