@@ -54,7 +54,7 @@ ParaView es un software de visualización de resultados de simulación de mecán
 
 La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en WSL Windows Terminal.
 
-`apt install paraview`
+`sudo apt install paraview`
 
 ## Uso de OpenFOAM y test de instalación OpenFOAM + ParaView
 
