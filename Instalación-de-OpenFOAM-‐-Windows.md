@@ -55,86 +55,19 @@ La instalación de `paraview` se realiza de manera directa escribiendo la siguie
 
 `apt install paraview`
 
-## macOS
-
-Instalaremos una version pre-compilada de OpenFOAM en un contenedor Docker. En Mac, no se necesita instalar una interfaz gráfica de Terminal, ya que utilizas directamente el app Terminal de Mac.
-
-#### Instalación previa
-
-Abrir la app Terminal de Mac para instalar:
-
-[Command line tools:](https://mac.install.guide/commandlinetools/4.html)
-
-`xcode-select --install`
-
-[Homebrew](https://brew.sh/):
-
-`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
-
-### Instalación de Docker en macOS
-
-Docker es similar a una maquina virtual, pero es mas rápido y liviano ya que no requiere la instalación de un OS completo dentro de una maquina virtual. Docker utiliza contenedores que se instalan sobre tu OS actual a través del programa docker, el cual utiliza componentes de tu OS para correr el programa que tu deseas utilizar, en este caso OpenFOAM. 
-Si deseas saber más de Docker y como funciona puedes revisar los tutoriales en las ["Get started Pages"](https://docs.docker.com/get-started/)
-
-Además, este [tutorial](https://www.youtube.com/watch?v=xXdD-5xxXio) explica en más detalle los pasos descritos aquí para la instalación de OpenFOAM en Docker.
-
-En la siguiente pagina se encuentran las instrucciones oficiales de Docker para su instalación en macOS. 
-
-[Instalacion de Docker Desktop en MAC](https://docs.docker.com/desktop/install/mac-install/)
-
-### Instalación de Visual Studio Code en macOS
-
-Visual Studio Code es un ambiente de desarrollo de código que se puede utilizar para múltiples lenguajes. Está altamente optimizado y se ha convertido en el estándar en programación científica. Es posible aumentar las capacidades del editor con extensiones. 
-
-La instalación de `Visual Studio Code` se realiza de manera directa escribiendo la siguiente línea en la app Terminal de Mac.
-
-`brew install --cask visual-studio-code`
-
-### Instalación de OpenFOAM Docker
-
-OpenCFD Ltd. utiliza [Docker Hub](https://hub.docker.com/u/opencfd) para distribuir contenedores con versiones pre-empacadas, pre-compiladas de OpenFOAM para Linux, macOS y Windows. Estos contenedores permiten que binarios compilados en un OS corran en otro OS sin perdida de desempeño significativa. La imagen disponible de OpenFOAM utiliza la última version de Ubuntu LTS. 
-
-[Instalación de OpenFOAM Docker](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled/docker)
-
-### Instalación de ParaView
-
-ParaView es un software de visualización de resultados de simulación de mecánica computacional. Este software no viene instalado por defecto en OpenFOAM, y es necesario para poder visualizar y analizar los resultados. 
-
-La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en la app Terminal de Mac.
-
-`brew install --cask paraview`
-
 ## Uso de OpenFOAM y test de instalación OpenFOAM + ParaView
 
-1. (a) **[Windows]** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
+1. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
 
 `openfoam2306`
 
 Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
 
-1. (b) **[macOS]** Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe comenzar la imagen con el ambiente OpenFOAM.
-
-Primero, abrir Docker desde la carpeta de Applications.
-
-Abrir el app Terminal.
-
-`cd "directorio donde se encuentra openfoam-docker"`
-
-`./openfoam2306-run`
-
-Si usted es capaz de ejecutar este comando, se abrirá un `shell` interactivo con el ambiente OpenFOAM y su terminal cambiara a `openfoam$`.
-
-2. (a) **[Windows]** Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
+2. Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
 
 `cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
 
 Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
-
-2. (b) **[macOS]** Desde la página de OpenFOAM, dirígase a la carpeta de [tutorial pitzDaily de pimpleFoam](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) y descargue el tutorial al directorio de openfoam-docker.
-
-Luego, en el app Terminal cambie el directorio. 
-
-`cd openfoam-master-tutorials-incompressible-pimpleFoam-RAS-pitzDaily/tutorials/incompressible/pimpleFoam/RAS/pitzDaily/`
 
 3. Genere la grilla computacional
 
@@ -150,21 +83,13 @@ Aparecerán en el terminal muchos números, que representan información de cada
 
 Se mostrará una lista de archivos en el directorio, y notará que aparecerán 31 una serie de carpetas entre 0.01 hasta 0.3. Estas carpetas contienen los resultados de la simulación, es decir, la presión y velocidad en función del espacio para cada espaciado de tiempo en donde se guardó la solución. Para visualizar estos resultados, se utiliza ParaView. 
 
-5. (a) **[Windows]** En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
+5. En primer lugar, se crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso 
 
 `touch foam.foam`
 
 Luego, abrimos el caso en ParaView utilizando el archivo foam.foam:
 
 `paraview foam.foam`
-
-5. (b) **[macOS]** Se utiliza ParaView nativamente en macOS para conectarse con las carpetas que contienen la solución del caso. Primero, utilizamos una función de OpenFOAM que permite convertir los archivos de solución a formato VTK. 
-
-`foamToVTK`
-
-Esto genera una nueva carpeta en el directorio del caso con el nombre "VTK" en la cual se encuentran una serie de archivos en formato VTK (.vtm, .vtu, .vtp) para cada tiempo almacenado de la solución.
-
-Luego se abre la app ParaView y se cargan los archivos VTK desde la carpeta del caso.
 
 6. En ParaView, se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
 
