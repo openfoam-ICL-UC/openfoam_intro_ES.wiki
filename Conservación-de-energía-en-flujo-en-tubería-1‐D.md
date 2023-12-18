@@ -88,6 +88,8 @@ $$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p 
 
 $$ \int_{V_P} - k \frac{\partial^2 T}{\partial x^2} d V = {\left(- k A\frac{\partial T}{\partial x} \right)}_e - {\left(- k A\frac{\partial T}{\partial x} \right)}_w$$
 
+$A$ es el área transversal de la frontera del volumne de control.
+
 Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
 $$ T_P(t) = \frac{1}{\Delta V}\int_{V_P} T d V$$
@@ -95,6 +97,8 @@ $$ T_P(t) = \frac{1}{\Delta V}\int_{V_P} T d V$$
 y también el promedio local del término de producción en nuestro volumen de control, como:
 
 $$ S_P(t) = \frac{1}{\Delta V}\int_{V_P} S d V$$
+
+$\Delta V$ es el volumen del volumne de control P.
 
 Necesitamos evaluar los valores de temperatura y de gradientes de temperatura en las fronteras del volumen de control ($e$ y $w$), para evaluar el flux de calor por convección y conducción. Para esto consideramos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
