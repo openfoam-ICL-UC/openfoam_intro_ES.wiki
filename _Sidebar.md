@@ -12,7 +12,7 @@
 
 > ### [(c) Convección forzada de calor 1-D no estacionaria](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Convecci%C3%B3n-forzada-de-calor-1%E2%80%90D-no-estacionaria)
 
-## 1.2.
+## 1.2. OpenFOAM para resolver convección forzada
 
 > ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM-y-Flujo-de-Trabajo)
 
