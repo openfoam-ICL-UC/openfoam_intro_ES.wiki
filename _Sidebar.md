@@ -16,7 +16,7 @@
 
 > ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM-y-Flujo-de-Trabajo)
 
-## 2.1.
+## 2.1. Post-procesamiento de resultados en OpenFOAM
 
 > ### [Post-procesamiento de cantidades de interés ingenieril](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
 
