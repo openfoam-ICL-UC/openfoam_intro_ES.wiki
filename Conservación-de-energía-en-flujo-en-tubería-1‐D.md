@@ -290,7 +290,8 @@ La resolución de este problema de convección de calor forazada 1-D no estacion
 La resolución de este problema utilizando un esquema de discretización de diferencias centrales para el término de conducción y un esquema de discretización Upwind para el término de convección se encuentra [aquí](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/blob/main/notebooks/tuberia_conveccion_1D_FVM_Upwind.ipynb). Con este ejemplo seguiremos trabajando para visualizar la solución del perfil de temperatura a lo largo de la tubería y calcular cantidades de interés ingenieril en Jupiter Notebook.
 
 #### Referencias:
-Bird - heat conservation chapter ?
+
+Bird, R. Byron, Stewart, Warren E., and Lightfoot, Edwin N. Transport Phenomena. John Wiley & Sons Inc., 2006, Revised 2nd Edition.
 
 Ferziger, Joel H., Milovan Perić, and Robert L. Street. Computational methods for fluid dynamics. Springer, 2019.
 
