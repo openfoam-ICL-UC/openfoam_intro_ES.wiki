@@ -84,17 +84,17 @@ $$ \int_{V} \left(\nabla\cdot\mathbf{F}\right)d V = \int_{\partial V} \left(\mat
 
 En nuestro caso se trata de un problema unidimensional en la coordenada $x$, donde en $x_{i+1/2}$ se encuentra la forntera $e$ y en $x_{i-1/2}$ la frontera $w$. Aplicando teorema de Gauss al segundo y tercer término:
 
-$$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p v_0 T \right)}_e - {\left(\rho C_p v_0 T\right)}_w $$
+$$ \int_{V_P} \rho C_p v_0 \frac{\partial T}{\partial x} d V = {\left( \rho C_p v_0 T A\right)}_e - {\left(\rho C_p v_0 T A\right)}_w $$
 
-$$ \int_{V_P} - k \frac{\partial^2 T}{\partial x^2} d V = {\left(- k \frac{\partial T}{\partial x} \right)}_e - {\left(- k \frac{\partial T}{\partial x} \right)}_w$$
+$$ \int_{V_P} - k \frac{\partial^2 T}{\partial x^2} d V = {\left(- k A\frac{\partial T}{\partial x} \right)}_e - {\left(- k A\frac{\partial T}{\partial x} \right)}_w$$
 
 Definimos la cantidad promedio aproximada de nuestra variable desconocida, la temperatura $T$, dentro de nuestro volumen de control, como:
 
-$$ T_P(t) = \frac{1}{\Delta x}\int_{V_P} T d V$$
+$$ T_P(t) = \frac{1}{\Delta V}\int_{V_P} T d V$$
 
 y también el promedio local del término de producción en nuestro volumen de control, como:
 
-$$ S_P(t) = \frac{1}{\Delta x}\int_{V_P} S d V$$
+$$ S_P(t) = \frac{1}{\Delta V}\int_{V_P} S d V$$
 
 Necesitamos evaluar los valores de temperatura y de gradientes de temperatura en las fronteras del volumen de control ($e$ y $w$), para evaluar el flux de calor por convección y conducción. Para esto consideramos dos esquemas de interporlación, la interpolación Upwind y la interpolación lineal:
 
