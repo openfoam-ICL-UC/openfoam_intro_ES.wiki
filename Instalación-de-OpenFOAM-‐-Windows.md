@@ -52,6 +52,13 @@ Ahora que tenemos WSL, podemos utilizar la forma más fácil y robusta de instal
 
 ParaView es un software de visualización de resultados de simulación de mecánica computacional. Este software no viene instalado por defecto en OpenFOAM, y es necesario para poder visualizar y analizar los resultados. 
 
+#### Compatibilidad de interfaces gráficas en WSL
+Para ejecutar interfaces gráficas desde WSL, es necesario actualizar los controladores o *drivers* de su tarjeta de video. En la siguiente sección de la documentación oficial de Microsoft para WSL usted encontrará los vínculos para descargar los drivers adecuados para su tarjeta de video (Intel, NVIDIA o AMD)
+
+[Instalación de compatibilidad con aplicaciones de GUI de Linux](https://learn.microsoft.com/es-es/windows/wsl/tutorials/gui-apps#install-support-for-linux-gui-apps)
+
+#### Instalación directa de paraview utilizando el gestor de paquetes apt
+
 La instalación de `paraview` se realiza de manera directa escribiendo la siguiente línea en WSL Windows Terminal.
 
 `sudo apt install paraview`
@@ -64,9 +71,13 @@ La instalación de `paraview` se realiza de manera directa escribiendo la siguie
 
 Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
 
-2. Desde la OpenFOAM shell, dirígase a la carpeta de tutorial pitzDaily de pimpleFoam.
+2. Desde la OpenFOAM shell, dirígase a su carpeta raíz, haga una copia de la carpeta de tutorial pitzDaily de pimpleFoam y luego ingrese al directorio pitzDaily
 
-`cd $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/`
+`cd`
+
+`cp -r $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/ .`
+
+`cd pitzDaily`
 
 Este tutorial, o **caso**, consiste en la [simulación de flujo turbulento en estado estacionario sobre un escalón hacia atrás](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
 
