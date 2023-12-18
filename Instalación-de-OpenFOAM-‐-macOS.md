@@ -87,7 +87,11 @@ Se mostrará una lista de archivos en el directorio, y notará que aparecerán 3
 
 Esto genera una nueva carpeta en el directorio del caso con el nombre "VTK" en la cual se encuentran una serie de archivos en formato VTK (.vtm, .vtu, .vtp) para cada tiempo almacenado de la solución.
 
-Luego, abrir el app ParaView y cargar los archivos VTK desde la carpeta del caso.
+O alternativamente, se puede crea un archivo en blanco para que permitirá a ParaView conectarse con las carpetas que contienen la solución del caso
+
+`touch foam.foam`
+
+Luego, abrir el app ParaView y cargar los archivos VTK (o archivo en blanco foam.foam) desde la carpeta del caso.
 
 6. En ParaView, se abrirá una ventana de ParaView en que no se mostrará nada inicialmente. 
 
