@@ -2,7 +2,6 @@
 
 En este tutorial, usted aprenderá a utilizar ParaView para post-procesar resultados de simulaciones obtenidas con OpenFOAM. Estos conocimientos serán transferibles a cualquier objeto que pueda guarderse en formato .VTK. Además, usted aprenderá principios básicos que mejorarán la calidad de sus ilustraciones. Para poder post-procesar un caso de simulación, es necesario contar con resultados para post-procesar. Estos resultados serán los obtenidos durante el día 1 para la Convección de calor 3-D en estado no estacionario en una tubería circular.
 
-
 #### 1. Ejecutar el caso tuboConv_grande
 
 En primer lugar, usted debe asegurarse de que cuenta con el repositorio en su sistema Linux, Windows Subsystem for Linux o Docker. Para ello:
@@ -75,13 +74,100 @@ Al hacer clic el menú desplegable, aparecerá una lista con los campos repetido
 
 ![fig4-T](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/8590096b-1643-4c9e-bef6-bf2bd2f16698)
 
-
-####
 ![fig4.1-T](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/9cfb093b-88d5-47e7-8e0f-c45579695e05)
 
+### 2.2 Filtros
+
+#### 2.2.1 Calculator: cálculo de propiedades aritméticas a partir de los campos disponibles
+
+En muchas oportunidades, la imagen por defecto no entrega mucha información útil o de interés directamente. Para esto, es posible aplicar filtros a la imagen para calcular distintos tipos de cantidades de interés ingenieril. Por ejemplo, imaginemos que queremos calcular el flux de energía térmica transportado por convección
+
+$$ F_{conv} = \rho \hat{c}_p T \mathbf{v} $$
+
+Para esto, podemos utilizar el filtro Calculator, llamar a la cantidad "F_e" 
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/455679fe-390f-4ca8-98ac-cb9f51782e79)
+
+Es posible aplicar nuevos filtros sobre filtros anteriores, o aplicar filtros desde los resultados originales. Para esto último, se debe seleccionar el archivo "foam.foam" una vez más desde Pipeline Browser, y además presionar el "ojo" cerca de Calculator1 para dejar de mostrar los resultados del cálculo de flux de energía térmica por convección. 
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/c7ca0b9e-341f-499e-8a7c-e2445f1f8f63)
+
+#### 2.2.2 Contour: gráfico de curvas de nivel
+
+El filtro Contour permite graficar curvas de nivel y como estas cambian con el tiempo. Esto genera "iso-superficies" que muestran la región del dominio que se encuentra a una temperatura específica a largo del tiempo. Podemos aplicar el filtro Contour para examinar cómo la temperatura del tubo va evolucionando de manera radial. 
+
+* Hacemos clic en foam.foam
+* Seleccionamos el campo de temperatura, "T", para visualizar la temperatura.
+* Hacemos clic en `Filters > Common > Contour`
+* Seleccionamos `Contour By` **T** y eliminamos el valor por defecto en las `Isosurfaces¬
+* Agregamos los siguientes valores a las `Isosurfaces`:
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/02080132-bfe9-4e3a-8ee6-f5a72acf2cd1)
+* Hacemos clic en "Apply" y apareceran varias capas cerca de las paredes para el tiempo "Time 0.1".
+* Presionamos el botón "Play" para ver como las superficies se van moviendo hacia adentro y hacia la entrada.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/590adaa0-2697-496f-a395-ed069a467bab)
+
+La siguiente figura muestra los gráficos de contorno o iso-superficies de la temperatura luego de 6 segundos comenzada la simulación. Los resultados clarifican la evolución espacial del perfil de temperatura con el tiempo.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/fd91fd75-4b0a-45ae-9def-c7f3c19485ea)
+
+#### 2.2.3 Clip: definir subconjuntos del dominio 
+
+El filtro Clip permite recortar los resultados a una región de interés delimitada por el final o comienzo (opción Invert) del sistema de coordenadas. Por ejemplo, si deseáramos graficar la sección de la tubería dentro de la primera mitad del largo de entrada, $0 \leq z \leq 5D$:
+
+* Hacemos clic en foam.foam
+* Hacemos clic en `Filters > Common > Clip`
+* Hacemos clic en el botón "Z Normal" de la carpeta properties para generar un plano normal al eje axial de la tubería.
+* Especificamos el origen del vector normal en el punto $(x, y, z) = (0, 0, 0.25)$
+* Hacemos clic en la opción "Invert" para seleccionar el intervalo entre el origen del sistema de coordenadas y el origen del vector normal.
+* Hacemos clic en el botón Apply para aplicar el filtro
+* De-seleccionamos la casilla "Show Plane" de Plane Parameters para dejar de mostrar el plano.
+* Hacemos clic en el botón Reset, con dos flechas diagonales cruzadas, para ajustar la visualización 
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/f40c207c-e6c5-4052-9578-f1268b6522ce)
+
+* Navegamos en el menú de Properties hasta seleccionar el botón "Data Axes Grid" para mostrar las coordenadas del paralelepípedo que contiene al dominio recortado.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/3e832d78-bd48-4317-b919-ae95f47ce8bc)
+
+#### 2.2.4 Slice: definir subconjuntos del dominio 
+
+#### 2.2.5 Plot over line: definir subconjuntos del dominio 
+
+#### 2.2.6 Integrate Variables + PlotDataOverTime 
+
+El primer filtro permite calcular propiedades promedio en volúmenes y superficies de interés. El segundo filtro permite calcular la evolución temporal de una variables. La combinación de ambos filtros permiten encontrar la evolución temporal de una cantidad promedio, que suele ser relevante para balances de propiedad macroscópicos.
+
+Por ejemplo, si se desea calcular la temperatura promedio a la salida de la tubería en función del tiempo, realizamos lo siguiente:
+
+* Clic en Pipeline Browser > foam.foam
+* Seleccionamos en "Mesh Regions" exclusivamente `patch/outlet`, en Cell Arrays la temperatura `T` y hacemos clic en "Apply".
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/9f25a616-b167-4373-946e-2ebdab40f302)
+* Clic en Pipeline Browser > foam.foam una vez más
+* Clic en Filters > Data Analysis > IntegrateVariables.
+* Marque la casilla "Divide Cell data By Volume" en Properties, y luego Apply.
+* En la ventana de la derecha, seleccione el menú desplegable a la derecha de "Attribute" y cambie "Point" por "Cell".
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/8b133ed7-6108-4294-90fc-b38dbc3ea5a2)
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/f1e55a2b-0533-45e0-991d-67796679ca04)
+
+* Haga clic en la celda donde aparece la temperatura arriba a la derecha.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/07598332-c2f1-4d85-b01e-a25e128f12bd)
+
+* Haga clic en Filters > Data Analysis > Plot Data Over Time, luego en el menú desplegable Field Association marque Cells, y finalmente presione el botón Apply.
+
+* Aparecerá a la derecha un gráfico en que no se ve muy bien la temperatura promedio. Vaya a Series Parameters y de-seleccione el cuadro cerca de la variable Area (stats). Esto mejorará la estética del gráfico de la evolución de la temperatura promedio a la salida del cilindro en función del tiempo.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/a6abc5b5-bd1e-4d4b-bddb-ed5987c9c942)
+
+#### 2.2.7 Plot Global Variables Over Time: definir subconjuntos del dominio 
+
+#### 2.2.8 Plot Selection Over Time: definir subconjuntos del dominio 
 
 ## Códigos functionObject para calcular cantidades de interés ingenieril en OpenFOAM
-
 
 ### Cálculo de flujo de calor a través de las paredes
 
@@ -96,10 +182,11 @@ El cálculo de flujo de calor se puede realizar en tres grandes pasos:
 1. Calcular el gradiente de temperatura en la pared con un functionObject en el diccionario system/controldict
 2. Integrar el producto punto entre el gradiente de temperatura y el vector normal en la superficie
 
-
-
 $$ $$
 
 
 3. Multiplicar el
 
+#### Referencias
+
+[Nilsson, Post-procesamiento con ParaView](https://www.tfd.chalmers.se/~hani/kurser/OS_CFD_2022/lectureNotes/03_paraFoamTutorial.pdf)
