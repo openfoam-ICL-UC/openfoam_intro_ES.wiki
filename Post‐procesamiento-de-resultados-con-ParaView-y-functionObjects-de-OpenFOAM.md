@@ -6,18 +6,18 @@ En este tutorial, usted aprenderá a utilizar ParaView para post-procesar result
 
 En primer lugar, usted debe asegurarse de que cuenta con el repositorio en su sistema Linux, Windows Subsystem for Linux o Docker. Para ello:
 
-* Si usted tiene GitHub, simplemente dirígase a la página inicial del repositorio, haga clic en el botón verde "code" y clone el repositorio con el comando git clone [link dek repositorio]
-* Si usted no tiene GitHub, dirígase a la misma página, haga clic en el botón verde y luego seleccione "Descargar como .zip". Esto descargará un archivo comprimido con los contenidos del repositorio. Una vez que la descarga finalice, extraiga los contenidos del repositorio, lo que probablemente generará una carpeta. Dentro de esa carpeta, usted encontrará otra carpeta con el contenido del repositorio. Ahora usted debe mover el contenido de esa carpeta al directorio por defecto que se abre en Windows Subsystem for Linux.
+* Si usted tiene GitHub, simplemente diríjase a la página inicial del repositorio, haga clic en el botón verde "code" y clone el repositorio con el comando git clone [link dek repositorio]
+* Si usted no tiene GitHub, diríjase a la misma página, haga clic en el botón verde y luego seleccione "Descargar como .zip". Esto descargará un archivo comprimido con los contenidos del repositorio. Una vez que la descarga finalice, extraiga los contenidos del repositorio, lo que probablemente generará una carpeta. Dentro de esa carpeta, usted encontrará otra carpeta con el contenido del repositorio. Ahora usted debe mover el contenido de esa carpeta al directorio por defecto que se abre en Windows Subsystem for Linux.
 * Para encontrar el directorio por defecto, abra WSL y escriba `pwd`. Esto imprimirá la ruta de su carpeta por defecto en Linux.
 * Mueva la carpeta del repositorio hacia la carpeta por defecto de Linux. Para esto, haga clic en el explorador de archivos, luego haga clic en la unidad "Linux" o "Ubuntu" en el menú lateral izquierdo, que debería aparecer con el ícono de un pingüino. Esto abrirá la carpeta raíz de Linux, y desde esta carpeta usted podrá navegar a la carpeta por defecto de Linux. Una vez que encuentre se ubique en esa carpeta, copie y pegue la carpeta del repositorio.
 
 Si usted participó de la sesión 1.2 del workshop, probablemente usted ya haya realizado los pasos antes descritos.
 
-Para verificar que la copia del repositorio fue satisfactoria, abra WSL e ingrese el comando `ls`. La carpeta `openfoam_intro_ES-main` o `openfoam_intro_ES` debería aparecer. Dirígase a ese directorio utilizando el comando `cd`, que permite cambiar de directorio:
+Para verificar que la copia del repositorio fue satisfactoria, abra WSL e ingrese el comando `ls`. La carpeta `openfoam_intro_ES-main` o `openfoam_intro_ES` debería aparecer. Diríjase a ese directorio utilizando el comando `cd`, que permite cambiar de directorio:
 
 `cd openfoam_intro_ES-main`
 
-Una vez en el directorio, acceda al espacio de trabajo de openfoam, dirígase al directorio tubeConv_grande y genere la malla utilizando los siguientes comandos:
+Una vez en el directorio, acceda al espacio de trabajo de openfoam, diríjase al directorio tubeConv_grande y genere la malla utilizando los siguientes comandos:
 
 ```
 openfoam2306
@@ -203,7 +203,7 @@ Aparecerá un perfil de velocidades muy similar a lo que se esperaría de un flu
 
 #### 2.2.9 Integrate Variables + PlotDataOverTime 
 
-El primer filtro permite calcular propiedades promedio en volúmenes y superficies de interés. El segundo filtro permite calcular la evolución temporal de una variables. La combinación de ambos filtros permiten encontrar la evolución temporal de una cantidad promedio, que suele ser relevante para balances de propiedad macroscópicos.
+El primer filtro permite calcular propiedades promedio en volúmenes y superficies de interés. El segundo filtro permite calcular la evolución temporal de una variable. La combinación de ambos filtros permite encontrar la evolución temporal de una cantidad promedio, que suele ser relevante para balances de propiedad macroscópicos.
 
 Por ejemplo, si se desea calcular la temperatura promedio a la salida de la tubería en función del tiempo, realizamos lo siguiente:
 
