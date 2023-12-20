@@ -137,14 +137,71 @@ El filtro Slice permite reducir la dimensionalidad de la visualización mediante
 Primero, cortaremos la tubería con un plano para un ángulo fijo. Como Paraview tiene un sistema de coordenadas cartesianas por defecto, esto quedará representado como un plano normal a la coordenada $x$ o a la coordenada $y$. Si existe simetría angular, cualquiera de estos planos dará un perfil equivalente. Cortaremos la tubería con un plano normal al eje $x$:
 
 * Eliminar de Pipeline Browser otros filtros existentes, excepto foam.foam
-* Hacer clic en foam.foam, y luego Filters > Common > Slice
-* El plano por defecto será normal al eje $x$. Esto se puede ver en el menú Properties, que tiene un vector normal $\hat{n} = (1, 0 ,0)$
+* Hacer clic en foam.foam, seleccione en Mesh Regiones `internalMesh` y en Cell Arrays, todas las variables. Luego haga clic en el menú del extremo superior de la pantalla: Filters > Common > Slice.slic
+* El plano por defecto será normal al eje $x$. Esto se puede ver en el menú Properties, que tiene un vector normal $\hat{n} = (1, 0 ,0)$.
+* De-seleccione la casilla "Show Plane" y luego haga clic en Apply.
+* Para obtener una vista entendible del sistema, haga clic en el botón +X del tercer menú, y luego rote el dominio 90 grados a la derecha:
 
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/2049aec8-7828-4014-840b-872bd77e86dd)
 
+Usted visualizará la geometría de la tubería y el perfil de temperatura en colores. 
 
-#### 2.2.5 Plot over line: definir subconjuntos del dominio 
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/e452e50d-0a11-4b93-b550-9c8f9b39a6e2)
 
-#### 2.2.6 Integrate Variables + PlotDataOverTime 
+Si hace clic en "Play" podrá visualizar la evolución de temperatura dentro de la tubería. Al final de la simulación, se observa que cerca de la entrada la temperatura es mínima, y a medida que el flujo circula se desarrolla la capa límite de temperatura.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/b598e9fe-874a-4a9b-9d5e-c8268799cb1f)
+
+Dado que la temperatura de las paredes es sustancialmente más alta que en el resto del dominio, la escala de temperatura oscurece el incremento de temperatura en el eje $z$. Para poder corregir esto, buscamos en el menú Properties la sección **Coloring**, y luego hacemos clic en el botón "c" con dos flechas. Esto permite ingresar un rango de temperatura personalizado. Escogemos 70-72 como rango personalizado, y luego observamos como cambia el perfil.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/7ed111a2-be12-4122-9f5c-3d0c450a7850)
+
+El perfil obtenido es visualmente más atractivo y permite observar con mayor claridad la evolución axial de la temperatura. No obstante, no entrega el valor real de la temperatura de la pared.
+
+#### 2.2.7 Glyph: gráfico de perfiles de velocidad
+
+Esta vista es muy útil para visualizar perfiles de velocidad. Para esto, utilizaremos el filtro **Glyph** sobre el filtro **Slice**.
+
+* Hacemos clic en Pipeline Browser > Slice1
+* Hacemos clic en Filters > Common > Glyph
+* En Properties, seleccionamos Orientation Array > U. Esto generará flechas que representan el vector velocidad en cada punto.
+* Opcionalmente, puede seleccionar en **Scale Array** el campo U, y luego Scale by Magnitude.
+* Si lo desea, "de-seleccione" de Pipeline Browser" la vista del Slice para dejar de ver el perfil de temperatura.
+* Haga zoom a la región de entrada, y encontrará un perfil de flujo pistón.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/25580ceb-73e0-4e8a-9a25-5f3364ea92a8)
+
+* Muévase a la salida de la tubería arrastrando la imagen hacia la derecha con el mouse, para visualizar cómo se va desarrollando un perfil turbulento [que pareciera seguir la ley 1/7](https://www.sciencedirect.com/science/article/pii/S0096300304000050).
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/6c5369a0-8283-43aa-a079-31abdaeb5ac3)
+
+#### 2.2.8 Plot over line: definir subconjuntos del dominio 
+
+Imaginemos que efectivamente queremos verificar la velocidad axial en función del radio para distintos puntos en la tubería: en una región a la entrada $z_1 = 0.25 m$, y a la salida de la tubería, $z_2 = 1 m$. Comenzamos con $z_2$:
+
+* Hacemos clic en Pipeline Browser > foam.foam.
+* En Mesh Regions, seleccionamos únicamente patch/outlet
+* Hacemos clic en Filters > Data Analysis > Plot Over Line
+* En Line Parameters, Ingresamos las coordenadas de dos puntos de una recta que cruce desde $-r$ a $r$. Por ejemplo, 
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/c8ce49cf-8a98-485d-8fe8-1902d492f7c6)
+
+* Hacemos clic en Apply
+* Bajamos a Series Parameters, y solo seleccionamos la velocidad en axial, **U_Z**. En el eje $y$, se muestra la velocidad axial, y en el eje $z$ una coordenada que es $0$ en $r = -R$ y $2R$ en $r = R$.
+* Notamos que emerge un perfil pseudo-parabólico, con un gradiente lineal cerca de las paredes mostrando el efecto de la capa límite.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/2d1f1799-24a1-4c5f-9e2e-19786a953ecf)
+
+* Para encontrar el perfil en $z = 0.25m$, debemos primero hacer clic en Pipeline Browser > foam.foam, seleccionar en Mesh Regions la región **internalMesh** y hacer clic en Apply.
+* Luego, hacemos clic en PlotOverLine1 de Pipeline Browser, modificamos la coordenada $z$ del vector normal a 0.25 y hacemos clic en Apply.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/9d570407-c9fc-491b-92e1-4d1f2ed9b414)
+
+Aparecerá un perfil de velocidades muy similar a lo que se esperaría de un flujo turbulento que sigue la ley $1/7$, donde existe un gran gradiente de velocidad cerca de las paredes, y lejos un flujo con una velocidad aproximadamente constante.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/4620e083-641a-4b9c-8f77-95ace4abf874)
+
+#### 2.2.9 Integrate Variables + PlotDataOverTime 
 
 El primer filtro permite calcular propiedades promedio en volúmenes y superficies de interés. El segundo filtro permite calcular la evolución temporal de una variables. La combinación de ambos filtros permiten encontrar la evolución temporal de una cantidad promedio, que suele ser relevante para balances de propiedad macroscópicos.
 
@@ -173,10 +230,6 @@ Por ejemplo, si se desea calcular la temperatura promedio a la salida de la tube
 
 ![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/a6abc5b5-bd1e-4d4b-bddb-ed5987c9c942)
 
-#### 2.2.7 Plot Global Variables Over Time: definir subconjuntos del dominio 
-
-#### 2.2.8 Plot Selection Over Time: definir subconjuntos del dominio 
-
 ## Códigos functionObject para calcular cantidades de interés ingenieril en OpenFOAM
 
 ### Cálculo de flujo de calor a través de las paredes
@@ -191,8 +244,6 @@ El cálculo de flujo de calor se puede realizar en tres grandes pasos:
 
 1. Calcular el gradiente de temperatura en la pared con un functionObject en el diccionario system/controldict
 2. Integrar el producto punto entre el gradiente de temperatura y el vector normal en la superficie
-
-$$ $$
 
 3. Multiplicar el
 
