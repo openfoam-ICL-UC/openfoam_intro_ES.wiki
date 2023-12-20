@@ -132,6 +132,16 @@ El filtro Clip permite recortar los resultados a una región de interés delimit
 
 #### 2.2.4 Slice: definir subconjuntos del dominio 
 
+El filtro Slice permite reducir la dimensionalidad de la visualización mediante la intersección de un plano con el dominio. Esto es muy útil para poder visualizar perfiles con algún tipo de simetría. Asumiendo que existe simetría angular en la convección de calor en una tubería 3-D, es interesante explorar el perfil de temperatura y velocidades en dos planos. 
+
+Primero, cortaremos la tubería con un plano para un ángulo fijo. Como Paraview tiene un sistema de coordenadas cartesianas por defecto, esto quedará representado como un plano normal a la coordenada $x$ o a la coordenada $y$. Si existe simetría angular, cualquiera de estos planos dará un perfil equivalente. Cortaremos la tubería con un plano normal al eje $x$:
+
+* Eliminar de Pipeline Browser otros filtros existentes, excepto foam.foam
+* Hacer clic en foam.foam, y luego Filters > Common > Slice
+* El plano por defecto será normal al eje $x$. Esto se puede ver en el menú Properties, que tiene un vector normal $\hat{n} = (1, 0 ,0)$
+
+
+
 #### 2.2.5 Plot over line: definir subconjuntos del dominio 
 
 #### 2.2.6 Integrate Variables + PlotDataOverTime 
@@ -183,7 +193,6 @@ El cálculo de flujo de calor se puede realizar en tres grandes pasos:
 2. Integrar el producto punto entre el gradiente de temperatura y el vector normal en la superficie
 
 $$ $$
-
 
 3. Multiplicar el
 
