@@ -244,9 +244,93 @@ El cálculo de flujo de calor se puede realizar en tres grandes pasos:
 
 1. Calcular el gradiente de temperatura en la pared con un functionObject en el diccionario system/controldict
 2. Integrar el producto punto entre el gradiente de temperatura y el vector normal en la superficie
+3. Reconstruir el flujo de calor multiplicando el gradiente de temperatura por la conductividad térmica efectiva, $k_eff = k + k_t = 0.16 W/mK + 0.9 W/mK = 1.16 W/mK$.
 
-3. Multiplicar el
+Para realizar esto, se requiere incorporar dos `functionObjects` en el diccionario `functions` del archivo `system/controlDict`. El siguiente código muestra la implementación de los `functionObjects` de OpenFOAM
+
+```c++
+functions
+{
+    gradT
+    {
+        // Parámetros obligatorios
+
+        // Nombre del objeto
+        type            grad;
+        libs            (fieldFunctionObjects);
+
+        // Variable dependiente sobre la cual aplicar
+        // el functionObject
+        field           T;
+
+        // Nombre del campo resultante al aplicar
+        // el objeto
+        result          gradT;
+
+        // Establecer region0 por defecto
+        region          region0;
+
+        // Generar un campo gradT por cada temperatura
+        writeControl    writeTime;
+    }
+
+    dTdn
+    {
+        // Nombre del objeto
+        // surfaceFieldValue permite realizar operaciones
+        // aritméticas con campos escalares
+        type            surfaceFieldValue;
+        
+        // Estándar
+        libs            (fieldFunctionObjects);
+
+        // Escribir los resultados de la operación integral
+        // por cada tiempo almacenado
+        writeControl    writeTime;
+
+        // Guardar los resultados en un archivo
+        // dentro de la carpeta postProcessing
+        log             yes;
+
+        // No guardar los campos
+        writeFields     no;
+
+        // Tipo de región: en este caso,
+        // es patch porque se opera la integral
+        // sobre una frontera
+    
+        regionType      patch;
+
+        // Nombre de la frontera: walls, representando
+        // la pared de la tubería. Esto debe ser consistente
+        // con los nombres en la carpeta
+        // constant/polyMesh
+        name            walls;
+
+        // Esta operación, dentro de las surfaceFieldValue,
+        // integra el producto punto entre el campo
+        // vectorial y el vector normal de la superficie
+        operation       areaNormalIntegrate;
+
+        fields
+        (
+            // vector gradiente de temperatura
+            gradT
+        );
+    }
+}
+```
+
+Los archivos producidos por el primer functionObject, [grad](https://www.openfoam.com/documentation/guides/latest/doc/guide-fos-field-grad.html) es el nuevo campo escalar gradT, representando el gradiente de temperatura, en toda la grilla. Este valor se pueden examinar en los directorios donde se almacena la solución, desde el tiempo 0.1 en adelante. Por ejemplo,
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/1ff03313-3153-41a1-a759-885446633b75)
+
+El archivo de salida del segundo `functionObject`, [surfaceFieldValue](https://www.openfoam.com/documentation/guides/latest/doc/guide-fos-field-surfaceFieldValue.html) se encuentra en la carpeta postProcessing/dTdn/surfaceFieldValue.dat
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/675cb97e-79aa-40d9-8a46-9e06ade7eced)
 
 #### Referencias
 
 [Nilsson, Post-procesamiento con ParaView](https://www.tfd.chalmers.se/~hani/kurser/OS_CFD_2022/lectureNotes/03_paraFoamTutorial.pdf)
+
+[OpenFOAM: User Guide: Function Objects](https://www.openfoam.com/documentation/guides/latest/doc/guide-function-objects.html#:~:text=Function%20objects%20are%20OpenFOAM%20utilities%20to%20ease%20workflow,screen%2C%20or%20generating%20text%2C%20image%20and%20field%20files.)
