@@ -31,7 +31,7 @@ Para ejecutar la simulación, usted tiene dos opciones. La primera es ejecutar e
 `buoyantBoussinesqPimpleFoam > b.log &`
 
 La segunda opción consiste en la forma "estándar" de ejecutar casos de OpenFOAM. Esta consiste en convertir el archivo Allrun en un ejecutable, y luego ejecutarlo. Un archivo será ejecutable si al momento de escribir `ls` aparece en verde. En caso de que aparezca en blanco o usted tenga dudas, puede convertir el archivo `Allrun` en ejecutable, y ejecutarlo, con los siguientes comandos 
-
+ 
 ```
 chmod +x Allrun
 ./Allrun
@@ -45,7 +45,7 @@ touch foam.foam
 
 ¡Felicitaciones! usted ha terminado los pasos previos del post-procesamiento
 
-#### 2. Post-procesamiento en ParaView
+### 2. Post-procesamiento en ParaView
 
 Abra el archivo foam.foam con ParaView desde la línea de comandos
 
@@ -53,7 +53,32 @@ Abra el archivo foam.foam con ParaView desde la línea de comandos
 paraview foam.foam
 ```
 
-Se abrirá paraview y a en el menú de navegación a la izquierda aparecerá un archivo con los resultados de su simulación. Haga clic en el botón "apply".
+Se abrirá ParaView y en el menú de navegación a la izquierda aparecerá un archivo con los resultados de su simulación. Haga clic en el botón "Apply".
+
+![fig1_pv_interfaz](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/a09bce04-6ddc-4397-bddf-0846d21329bf)
+
+Al hacer clic en el botón "Apply", aparecerá un pequeño "círculo". Este corresponde a la vista frontal del cilindro sobre el cual se resolvió la convección natural y forzada. Los colores muestran los valores de la presión dinámica en esta frontera, $p' = p\rho$, ya que provienen de un `solver` para fluido incompresible en OpenFOAM.
+
+![fig2-cilindro](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/a6dfa0ee-73b4-4d37-a466-1ca3280337a5)
+
+La interfaz de usuario cuenta con una serie de botones que permiten controlar la visualización. Del menú en la barra superior, utilizaremos principalmente los menús `File`, `View` y `Filters`.
+
+### 2.1 Examinar perfiles de propiedades escalares y vectoriales.
+
+En la tercera barra de abajo hacia arriba, encontrará un menú desplegable para acceder a los campos escalares y vectoriales en el dominio de solución.
+
+![fig3-pv-campos](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/a00aec0a-5af2-4d8f-9cb2-9848acdf335c)
+
+#### Perfiles "punto" y "cubo"
+
+Al hacer clic el menú desplegable, aparecerá una lista con los campos repetidos dos veces: primero con un ícono de "punto" y luego con un ícono de "cubo". La opción "punto" muestra el valor de los campos interpolados en las caras del volumen de control. Esta opción suele ser estéticamente más atractiva, no obstante, implica una transformación de los resultados originales que se obtienen en OpenFOAM. Por otra parte, la opción "cubo" muestra el valor del campo de interés en el punto central del volumen de control. Estos valores son los que se almacenan de manera directa en OpenFOAM.
+
+![fig4-T](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/8590096b-1643-4c9e-bef6-bf2bd2f16698)
+
+
+####
+![fig4.1-T](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/9cfb093b-88d5-47e7-8e0f-c45579695e05)
+
 
 ## Códigos functionObject para calcular cantidades de interés ingenieril en OpenFOAM
 
@@ -70,6 +95,8 @@ El cálculo de flujo de calor se puede realizar en tres grandes pasos:
 
 1. Calcular el gradiente de temperatura en la pared con un functionObject en el diccionario system/controldict
 2. Integrar el producto punto entre el gradiente de temperatura y el vector normal en la superficie
+
+
 
 $$ $$
 
