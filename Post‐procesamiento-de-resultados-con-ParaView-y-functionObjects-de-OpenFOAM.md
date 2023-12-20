@@ -102,7 +102,7 @@ El filtro Contour permite graficar curvas de nivel y como estas cambian con el t
 * Seleccionamos `Contour By` **T** y eliminamos el valor por defecto en las `Isosurfaces¬
 * Agregamos los siguientes valores a las `Isosurfaces`:
 ![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/02080132-bfe9-4e3a-8ee6-f5a72acf2cd1)
-* Hacemos clic en "Apply" y apareceran varias capas cerca de las paredes para el tiempo "Time 0.1".
+* Hacemos clic en "Apply" y aparecerán varias capas cerca de las paredes para el tiempo "Time 0.1".
 * Presionamos el botón "Play" para ver como las superficies se van moviendo hacia adentro y hacia la entrada.
 
 ![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/590adaa0-2697-496f-a395-ed069a467bab)
