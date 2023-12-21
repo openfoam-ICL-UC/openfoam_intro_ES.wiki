@@ -11,14 +11,15 @@ Este taller tiene dos sesiones con dos partes cada una:
 
 #### Sesión 1, Parte 2: OpenFOAM para resolver convección forzada
 1. Introducción a OpenFOAM y flujo de trabajo
-2. **Ejemplo**: Utilizar OpenFOAM para la resolucion de un proble de convección forzada de calor 3-D no estacionaria.
+2. **Ejemplo**: Utilizar OpenFOAM para la resolucion de un caso de convección forzada de calor 3-D no estacionaria.
 
-#### Sesión 2, Parte 1: Post-procesamiento de resultados en OpenFOAM
-1. 
+#### Sesión 2, Parte 1: Posprocesamiento de resultados en OpenFOAM en Paraview
+1. Posprocesamiento de resultados de caso 3-D de convección forzada de calor no estacionaria utilizando ParaView.
+2. Explicación de functionObjects implementadas en caso 3-D en OpenFOAM.  
 
-#### Sesión 2, Parte 2: Ejemplos y solvers avanzados de OpenFOAM para fenómenos de transporte acoplados
-1. 
-
+#### Sesión 2, Parte 2: Flujo de trabajo en OpenFOAM para un caso de evaporación multicomponente
+1. Introducción del problema físico y matemático a resolver.
+2. Tutorial de aplicación de flujo de trabajo para un caso 2-D de evaporación multicomponente.
 
 ## Autores:
 Catalina Pino Muñoz, Research Associate, Earth Science and Engineering Department, Imperial College London
