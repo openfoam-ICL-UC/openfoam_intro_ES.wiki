@@ -58,11 +58,18 @@ Puede desplegar los direcorios y sus contenidos en el terminal con:
 Si no tiene tree instalado, puede instalarlo en Linux con `sudo apt install tree` o en macOS con `brew install tree`.
 Una vez ejecute el comando tree podrá ver una lista de los directorios y archivos dentro de su directorio de caso, como lo muestra la siguiente imagen:
 
-<img width="590" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/7c3c4ce6-3221-40c3-a441-096211d9a48d">
+<img width="573" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/05875bad-c4e5-48e4-8a78-5b9951325b65">
 
-Observará que el direcorio contiene un directorio "0.orig" el cual almacena las condiciones iniciales originales y no un directorio "0", este lo generaremos cuando corramos el caso.
+Observará que el directorio del caso contiene un directorio "0.orig" en el cual se almacenan las condiciones iniciales y de borde originales y no aparace un directorio "0" el cual es necesario para la simulación. El directorio "0" se generara cuando corramos el caso mas adelante, por ahora debemos preocuparnos de no borrar el directorio "0.orig" para lo cual modificaremos los archivos ejecutables.
 
 5. Modificar archivos ejecutables "Allrun" y "Allclean"
+
+Primero, ejecute el comando para listar los archivos y directorios dentro del directorio del caso:
+
+`ls`
+
+
+ 
 
 6.
 
