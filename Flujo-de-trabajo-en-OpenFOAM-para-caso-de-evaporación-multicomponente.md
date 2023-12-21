@@ -4,7 +4,7 @@ En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue expues
 
 1. Acceder a shell OpenFOAM
 
-Para poder acceder a las funcionalidades (aplicaciones) de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM, lo que se debe realizar cada vez que se abra un terminal
+Para poder acceder a las funcionalidades (aplicaciones) de OpenFOAM desde el terminal, debe acceder al *shell* de OpenFOAM, lo que se debe realizar cada vez que se abra un terminal
 
 - Si usted esta trabajando en WSL, abrá su terminal y cambie de directorio a su directorio de trabajo de OpenFOAM, en general:
 
@@ -22,7 +22,7 @@ Si usted es capaz de ejecutar este comando, observará un mensaje que dice:
 
 `cd ~/docker-OpenFOAM/`
 
-Luego, inicie el shell OpenFOAM con el comando
+Luego, inicie el *shell* OpenFOAM con el comando
 
 `openfoam2306-run`
 
@@ -30,4 +30,4 @@ Si usted es capaz de ejecutar este comando, observará un mensaje que dice:
 
 <img width="539" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/dfde935f-de76-4bb9-9906-d911441f4ab9">
 
-y el ***prompt*** de tu terminal cambiara a "opemfoam$".
+y el *prompt* de tu terminal cambiara a "opemfoam$".
