@@ -60,7 +60,9 @@ Una vez ejecute el comando tree podrá ver una lista de los directorios y archiv
 
 <img width="590" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/7c3c4ce6-3221-40c3-a441-096211d9a48d">
 
-5.
+Observará que el direcorio contiene un directorio "0.orig" el cual almacena las condiciones iniciales originales y no un directorio "0", este lo generaremos cuando corramos el caso.
+
+5. Modificar archivos ejecutables "Allrun" y "Allclean"
 
 6.
 
