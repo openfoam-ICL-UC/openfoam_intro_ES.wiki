@@ -6,8 +6,7 @@ En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue expues
 
 [a completar]
 
-Es posible resolver este problema con el método *Volume Of Fluid* (VOF) y este se encuentra disponible en una serie de *solvers* en OpenFOAM. Aquí utilizaremos en *solver* **icoReactingMultiphaseInterFoam** el que permite resolver 
-
+Es posible resolver este problema con el método *Volume Of Fluid* (VOF) y este se encuentra disponible en una serie de *solvers* en OpenFOAM. Aquí utilizaremos en *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en fracciones de fase.
 
 2. Acceder a shell OpenFOAM
 
