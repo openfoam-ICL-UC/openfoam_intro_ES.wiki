@@ -38,4 +38,11 @@ Si usted es capaz de ejecutar este comando, observará un mensaje que dice:
 
 y el *prompt* de su terminal cambiara a "opemfoam$".
 
-2. 
+3. Copiar tutorial de OpenFOAM a su directorio de trabajo.
+En el terminal realice la copia recursiva del directorio que contiene el caso "evaporationMultiComponent" y agregue "-coarse" al nombre del direcorio del caso para identificarlo
+
+`cp -r $FOAM_TUTORIALS/multiphase/icoReactingMultiphaseInterFoam/evaporationMultiComponent ./evaporationMultiComponent-coarse`
+
+También es posible descargar casos tutoriales de OpenFOAM desde la pagina de [repositorios OpenFOAM](https://develop.openfoam.com/Development/openfoam)
+
+4.  
