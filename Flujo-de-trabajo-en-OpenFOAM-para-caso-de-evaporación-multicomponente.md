@@ -45,4 +45,14 @@ En el terminal realice la copia recursiva del directorio que contiene el caso "e
 
 También es posible descargar casos tutoriales de OpenFOAM desde la pagina de [repositorios OpenFOAM](https://develop.openfoam.com/Development/openfoam)
 
-4.  
+4. Entrar al directorio de caso e inspeccionar directiorios y diccionarios
+
+Una vez que haya hecho una copia de el caso tutorial a su nuevo direcorio, debe ingresar al directorio desde el terminal con el comando:
+
+`cd evaporationMultiComponent-coarse`
+
+Puede desplegar los direcorios y sus contenidos en el terminal con:
+
+`tree -L 2`
+
+Si no tiene tree instalado, puede instalarlo en Linux con `sudo apt install tree` o en macOS con `brew install tree`.
