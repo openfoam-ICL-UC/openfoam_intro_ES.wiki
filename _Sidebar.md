@@ -18,7 +18,7 @@
 
 ## 2.1. Posprocesamiento de resultados de OpenFOAM en ParaView
 
-> ### [(a) Post-procesamiento de cantidades de interés ingenieril](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
+> ### [(a) Posprocesamiento de cantidades de interés ingenieril](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
 
 > ### [(b) functionObjects en OpenFOAM]()
 
