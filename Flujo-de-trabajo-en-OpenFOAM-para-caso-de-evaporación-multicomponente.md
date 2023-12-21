@@ -2,7 +2,7 @@
 
 En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue expuesto en la sesiones 1.2 y 2.1 a un nuevo caso, partiendo con un tutorial disponible en OpenFOAM para un problema en dos dimensiones. Además, usted conocerá un nuevo solver disponible en OpenFOAM, icoReactingMultiphaseInterFoam, y de su utilidad para resolver problemas incompresibles de N especies con cambio de phase. Por último, usted pondrá en practica los conceptos revisados durante el Workshop, como lo son el uso de comandos básicos del terminal y uso de comandos OpenFOAM para la utilización de aplicaciones disponibles en la librería.
 
-1. Acceder a `shell` OpenFOAM
+1. Acceder a shell OpenFOAM
 
 Para poder acceder a las funcionalidades (aplicaciones) de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM, lo que se debe realizar cada vez que se abra un terminal
 
@@ -10,14 +10,24 @@ Para poder acceder a las funcionalidades (aplicaciones) de OpenFOAM desde el ter
 
 `cd ~/home/"nombre de usuario"/`
 
-Luego, inicie el `shell` OpenFOAM con el comando
+Luego, inicie el shell OpenFOAM con el comando
 
 `openfoa2306`
+
+Si usted es capaz de ejecutar este comando, observará un mensaje que dice:
+
+`OpenFOAM shell session - use 'exit' to quit'`
 
 - Si usted esta trabajando en docker en masOS, abra su terminal y dirijase al directorio que contiene la imagen de OpenFOAM, en general:
 
 `cd ~/docker-OpenFOAM/`
 
-Luego, inicie el `shell` OpenFOAM con el comando
+Luego, inicie el shell OpenFOAM con el comando
 
 `openfoam2306-run`
+
+Si usted es capaz de ejecutar este comando, observará un mensaje que dice:
+
+<img width="539" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/dfde935f-de76-4bb9-9906-d911441f4ab9">
+
+y el ***prompt*** de tu terminal cambiara a "opemfoam$".
