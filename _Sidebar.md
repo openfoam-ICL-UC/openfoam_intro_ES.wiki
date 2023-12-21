@@ -16,11 +16,9 @@
 
 > ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM-y-Flujo-de-Trabajo)
 
-## 2.1. Posprocesamiento de resultados de OpenFOAM en ParaView
+## 2.1. Posprocesamiento de resultados 3-D en OpenFOAM
 
-> ### [(a) Posprocesamiento de cantidades de interés ingenieril](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
-
-> ### [(b) functionObjects en OpenFOAM]()
+> ### [(a) Post‐procesamiento de resultados con ParaView y functionObjects de OpenFOAM](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
 
 ## 2.2. Flujo de trabajo en OpenFOAM para un caso de evaporación multicomponente
 
