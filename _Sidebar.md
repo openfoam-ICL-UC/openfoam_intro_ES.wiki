@@ -16,13 +16,17 @@
 
 > ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM-y-Flujo-de-Trabajo)
 
-## 2.1. Post-procesamiento de resultados en OpenFOAM
+## 2.1. Posprocesamiento de resultados de OpenFOAM en ParaView
 
-> ### [Post-procesamiento de cantidades de interés ingenieril](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
+> ### [(a) Post-procesamiento de cantidades de interés ingenieril](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
 
-## 2.2. Ejemplos y solvers avanzados de OpenFOAM para fenómenos de transporte acoplados
+> ### [(b) functionObjects en OpenFOAM]()
 
-> ### [Evaporación multi-componente](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/2.2-Ejemplo-evaporaci%C3%B3n-multicomponente)
+## 2.2. Flujo de trabajo en OpenFOAM para un caso de evaporación multicomponente
+
+> ### [(a) Evaporación de agua en contenedor con aire]()
+
+> ### [(b) Flujo de trabajo en OpenFOAM para caso ](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/2.2-Ejemplo-evaporaci%C3%B3n-multicomponente)
 
 
 
