@@ -13,7 +13,7 @@ Este taller tiene dos sesiones con dos partes cada una:
 1. Introducción a OpenFOAM y flujo de trabajo
 2. **Ejemplo**: Utilizar OpenFOAM para la resolucion de un caso de convección forzada de calor 3-D no estacionaria.
 
-#### Sesión 2, Parte 1: Posprocesamiento de resultados en OpenFOAM en Paraview
+#### Sesión 2, Parte 1: Posprocesamiento de resultados de OpenFOAM en Paraview
 1. Posprocesamiento de resultados de caso 3-D de convección forzada de calor no estacionaria utilizando ParaView.
 2. Explicación de functionObjects implementadas en caso 3-D en OpenFOAM.  
 
