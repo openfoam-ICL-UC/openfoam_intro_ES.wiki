@@ -56,3 +56,12 @@ Puede desplegar los direcorios y sus contenidos en el terminal con:
 `tree -L 2`
 
 Si no tiene tree instalado, puede instalarlo en Linux con `sudo apt install tree` o en macOS con `brew install tree`.
+Una vez ejecute el comando tree podrá ver una lista de los directorios y archivos dentro de su directorio de caso, como lo muestra la siguiente imagen:
+
+<img width="590" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/7c3c4ce6-3221-40c3-a441-096211d9a48d">
+
+5.
+
+6.
+
+7.
