@@ -68,8 +68,13 @@ Primero, ejecute el comando para listar los archivos y directorios dentro del di
 
 `ls`
 
-Si 
+Observará que estos dos archivos aparecen en verde: 
+
 <img width="535" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/fa437419-35ec-473c-99df-2f88ea46b571">
+
+De forma alternativa, si abre su explorador de archivos puede observar que estos dos archivos tienen el logo "exec"
+
+<img width="637" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/83023c3d-bfac-4ca0-872f-da2e673a34d8">
 
 
 
