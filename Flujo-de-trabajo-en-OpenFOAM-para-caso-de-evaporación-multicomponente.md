@@ -68,6 +68,10 @@ Primero, ejecute el comando para listar los archivos y directorios dentro del di
 
 `ls`
 
+Si 
+<img width="535" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/fa437419-35ec-473c-99df-2f88ea46b571">
+
+
 
  
 
