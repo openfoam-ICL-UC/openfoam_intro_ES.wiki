@@ -74,12 +74,18 @@ Observará que estos dos archivos aparecen en verde:
 
 De forma alternativa, si abre su explorador de archivos puede observar que estos dos archivos tienen el logo "exec"
 
-<img width="637" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/83023c3d-bfac-4ca0-872f-da2e673a34d8">
+<img width="637" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/83023c3d-bfac-4ca0-872f-da2e673a34d8"> 
 
+Si los archivos "Allrun" y "Allclean" no aparecen como archivos ejecutables, debera ejecutar los siguientes comandos en el Terminal en su directorio "evaporationMultiComponent-coarse"
 
+`chmod +x Allrun`
 
- 
+`chmod +x Allclean` 
 
-6.
+Luego de este paso verifique que los archivos se convirtieron en ejecutables con:
+
+`ls`
+
+6. 
 
 7.
