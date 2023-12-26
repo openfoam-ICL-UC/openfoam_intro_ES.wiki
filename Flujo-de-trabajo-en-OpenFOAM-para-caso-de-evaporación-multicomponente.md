@@ -72,27 +72,25 @@ También observamos que no aparece un directorio "0" en el directorio del caso. 
 
 5. Modificar archivos ejecutables "Allrun" y "Allclean"
 
-Primero, ejecute el comando para listar los archivos y directorios dentro del directorio del caso:
+En el output del comando `tree` o si ejecuta en el terminal el comando `ls` para listar los archivos y directorios dentro del directorio de caso:
 
 `ls`
 
-Observará que estos dos archivos aparecen en verde: 
+observará que dos archivos "Allrun" y "Allclean" aparecen en verde, como lo muestra la figura: 
 
 <img width="535" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/fa437419-35ec-473c-99df-2f88ea46b571">
 
-De forma alternativa, si abre su explorador de archivos puede observar que estos dos archivos tienen el logo "exec"
+De forma alternativa, si abre su explorador de archivos en el directorio del caso puede observar que estos dos archivos tienen el logo "exec"
 
 <img width="637" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/83023c3d-bfac-4ca0-872f-da2e673a34d8"> 
 
-Si los archivos "Allrun" y "Allclean" no aparecen como archivos ejecutables, debera ejecutar los siguientes comandos en el Terminal en su directorio "evaporationMultiComponent-coarse"
+Si los archivos "Allrun" y "Allclean" no aparecen como archivos ejecutables, debera ejecutar los siguientes comandos en el Terminal desde el directorio "evaporationMultiComponent-coarse" para convertirlos en archivos ejecutables:
 
 `chmod +x Allrun`
 
 `chmod +x Allclean` 
 
-Luego de este paso verifique que los archivos se convirtieron en ejecutables con:
-
-`ls`
+Luego de este paso verifique que los archivos se convirtieron en ejecutables con el comando `ls`.
 
 6. 
 
