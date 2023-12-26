@@ -4,7 +4,7 @@ En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue visto 
 
 1. Modelo físico y matemático para el problema de evaporación multicomponente
 
-[a completar]
+[agragar figura]
 
 Ecuación de continuidad para la fase gas y la fase líquida:
 
@@ -20,6 +20,7 @@ Ecuación de conservación de energía global:
 
 $$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} - k_{eff}\nabla^2 T = S_{lg}$$
 
+La derivada sustancial esta difinida por:
 $$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} = \left(\frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla\right)\left(\rho_m C_{p,m} T\right)$$
 
 Ecuación de conservación de momentum global:
