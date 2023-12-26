@@ -16,7 +16,7 @@ $$\frac{\partial \rho_l \alpha_l}{\partial t} + \nabla\cdot\rho_l \alpha_l \math
 
 Aquí, $\alpha$ es la fracción volumétrica de una fase con el sub-índice $l$ y $g$ refiriéndose a la fase líquida y gas, respectivamente. $\rho$ es la densidad, $\mathbf{v}$ la velocidad y el término $\Gamma_{lg}$ representa la transferencia de masa entre fases debido al cambio de fase del agua, de agua líquida a agua vapor o viceversa. Para describir el cambio de fase de agua se utiliza el modelo:
 
-$$\Gamma_{lg} = \left{\begin{cases} \alpha_l C \left(T - T_{sat}\right), & T > T_{sat} \\ & \end{cases}$$
+$$\Gamma_{lg} = \left{\begin{cases} \alpha_l C \left(T - T_{sat}\right), & T > T_{sat} \\ \alpha_v C \left(T - T_{sat}\right), & T < T_{sat}\end{cases}$$
 
 La ecuación de conservación de especies en cada fase ($\varphi$):
 
