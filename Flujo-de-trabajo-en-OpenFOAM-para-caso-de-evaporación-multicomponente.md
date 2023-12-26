@@ -129,7 +129,7 @@ Si los archivos "Allrun" y "Allclean" no aparecen como archivos ejecutables, deb
 
 Luego de este paso verifique que los archivos se convirtieron en ejecutables con el comando `ls`.
 
-En el archivo ejecutable "Allclean" agregramos las líneas de comando para remover demanera recursiva (`rm -r`) todos los directorios numéricos que se generarán cuando se ejecute el *solver*, todas los directorios asociados a la descomposición paralela y posprocesamiento, y todos los archivos de registros (*log*)
+En el archivo ejecutable "Allclean" agregramos las líneas de comando para remover de manera recursiva (`rm -r`) todos los directorios numéricos que se generarán cuando se ejecute el *solver*, todas los directorios asociados a la descomposición paralela y posprocesamiento, y todos los archivos de registros (*log*), porlo que el archivo "Allclean" incluye las siguientes líneas:
 
 <img width="612" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/4939185d-6ede-4efc-8587-67598ea16324">
 
