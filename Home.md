@@ -11,10 +11,11 @@ Ingeniería Química, de Alimentos y Biotecnología.
 3. Aplicar la discretización por volúmenes finitos a un problema a los valores iniciales y de contorno unidimensional.
 
 #### Sesión 1, Parte 2: OpenFOAM para resolver convección forzada
-1. Configurar un caso de OpenFOAM representativo de la transferencia de
+1. Introducción a OpenFOAM y flujo de trabajo
+2. Configurar un caso de OpenFOAM representativo de la transferencia de
 calor tridimensional no estacionaria en un sistema de flujo de fluidos.
-2. Ejecutar un solver de OpenFOAM desde la línea de comando.
-3. Visualizar los resultados de la simulación utilizando ParaView.
+3. Ejecutar un solver de OpenFOAM desde la línea de comando.
+4. Visualizar los resultados de la simulación utilizando ParaView.
 
 #### Sesión 2, Parte 1: Post procesamiento de resultados 3-D en ParaView
 1. Generar figuras explicativas de fenómenos de transporte relevantes a partir
