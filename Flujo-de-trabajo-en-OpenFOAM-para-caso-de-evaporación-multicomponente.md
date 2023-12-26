@@ -14,11 +14,13 @@ $$\frac{\partial \rho_g \alpha_g}{\partial t} + \nabla\cdot\rho_g \alpha_g \math
 
 $$\frac{\partial \rho_l \alpha_l}{\partial t} + \nabla\cdot\rho_l \alpha_l \mathbf{v} = -\Gamma_{lg}$$
 
-Aquí, $\alpha$ es la fracción volumétrica de una fase con el sub-índice $l$ y $g$ refiriéndose a la fase líquida y gas, respectivamente. $\rho$ es la densidad, $\mathbf{v}$ la velocidad y el término $\Gamma_{lg}$ representa la transferencia de masa entre fases debido al cambio de fase del agua, de agua líquida a agua vapor o viceversa. Para describir el cambio de fase de agua se utiliza el modelo:
+Aquí, $\alpha$ es la fracción volumétrica de una fase y $l$ y $g$ son sub-índices refiriéndose a la fase líquida y gas, respectivamente. La suma de la fracción volumétricas de todas las fase es igual a 1 ($\sum_\varphi \alpha_\varphi = 1$). Además, $\rho$ es la densidad, $\mathbf{v}$ la velocidad y el término $\Gamma_{lg}$ representa la transferencia de masa entre fases debido al cambio de fase del agua, de agua líquida a agua vapor o viceversa. Para describir el cambio de fase de agua se utiliza el modelo:
 
-$$\Gamma_{lg} = \alpha_l C \left(T - T_{sat}\right),\quad\text{Si }T > T_{sat}$$
+$$\Gamma_{lg} = \alpha_l C \left(T - T_{sat}\right),\quad\text{si}\quad T > T_{sat}$$
 
-$$\Gamma_{lg} = \alpha_v C \left(T - T_{sat}\right),\quad\text{Si } T < T_{sat}$$
+$$\Gamma_{lg} = \alpha_v C \left(T - T_{sat}\right),\quad\text{si}\quad T < T_{sat}$$
+
+en el que si la temperature de la mezcla en mayor a la temperatura de saturación ($T_{sat}$), agua se evapora, y si la temperatura de la mezcla es menor a la temepratura de saturación, agua condensa.
 
 La ecuación de conservación de especies en cada fase ($\varphi$):
 
