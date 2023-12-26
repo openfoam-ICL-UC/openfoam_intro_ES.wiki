@@ -1,6 +1,6 @@
-## Tutorial: Aplicación de flujo de trabajo en OpenFOAM para caso e evaporación multicomponente
+## Tutorial: Aplicación de flujo de trabajo en OpenFOAM para caso de evaporación multicomponente
 
-En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue expuesto en la sesiones 1.2 y 2.1 a un nuevo caso, partiendo con un tutorial disponible en OpenFOAM para un problema en dos dimensiones. Además, usted conocerá un nuevo solver disponible en OpenFOAM, icoReactingMultiphaseInterFoam, y de su utilidad para resolver problemas incompresibles de N especies con cambio de phase. Por último, usted pondrá en practica los conceptos revisados durante el Workshop, como lo son el uso de comandos básicos del terminal y uso de comandos OpenFOAM para la utilización de aplicaciones disponibles en la librería.
+En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue visto en la sesiones 1.2 y 2.1 a un nuevo caso, partiendo con un tutorial disponible en OpenFOAM de un problema en dos dimensiones (2-D). Además, usted conocerá un nuevo solver disponible en OpenFOAM, icoReactingMultiphaseInterFoam, y de su utilidad para resolver problemas incompresibles de N especies con cambio de phase. Por último, usted pondrá en práctica los conceptos revisados durante el Workshop, como lo son el uso de comandos básicos del terminal y uso de comandos OpenFOAM para la utilización de aplicaciones disponibles en la librería.
 
 1. Modelo físico y matemático para el problema de evaporación multicomponente
 
@@ -12,11 +12,11 @@ Es posible resolver este problema con el método *Volume Of Fluid* (VOF) y este 
 
 Para poder acceder a las funcionalidades (aplicaciones) de OpenFOAM desde el terminal, debe acceder al *shell* de OpenFOAM, lo que se debe realizar cada vez que se abra un terminal
 
-- Si usted esta trabajando en WSL, abrá su terminal y cambie de directorio a su directorio de trabajo de OpenFOAM, en general:
+- Si usted esta trabajando en WSL, abra su terminal y cambie de directorio a su directorio de trabajo de OpenFOAM, en general:
 
 `cd ~/home/"nombre de usuario"/`
 
-Luego, inicie el shell OpenFOAM con el comando
+Luego, inicie el shell OpenFOAM con el comando:
 
 `openfoa2306`
 
@@ -24,11 +24,11 @@ Si usted es capaz de ejecutar este comando, observará un mensaje que dice:
 
 `OpenFOAM shell session - use 'exit' to quit'`
 
-- Si usted esta trabajando en docker en masOS, abra su terminal y dirijase al directorio que contiene la imagen de OpenFOAM, en general:
+- Si usted esta trabajando en docker en masOS, abra su terminal y diríjase al directorio que contiene la imagen de OpenFOAM, en general:
 
 `cd ~/docker-OpenFOAM/`
 
-Luego, inicie el *shell* OpenFOAM con el comando
+Luego, inicie el *shell* OpenFOAM con el comando:
 
 `openfoam2306-run`
 
@@ -36,14 +36,17 @@ Si usted es capaz de ejecutar este comando, observará un mensaje que dice:
 
 <img width="539" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/dfde935f-de76-4bb9-9906-d911441f4ab9">
 
-y el *prompt* de su terminal cambiara a "opemfoam$".
+y el *prompt* de su terminal cambiará a "opemfoam$".
 
 3. Copiar tutorial de OpenFOAM a su directorio de trabajo.
-En el terminal realice la copia recursiva del directorio que contiene el caso "evaporationMultiComponent" y agregue "-coarse" al nombre del direcorio del caso para identificarlo
+
+En el terminal realice la copia recursiva del directorio que contiene el caso "evaporationMultiComponent" y agregue "-coarse" al final del nombre del directorio del caso para identificarlo:
 
 `cp -r $FOAM_TUTORIALS/multiphase/icoReactingMultiphaseInterFoam/evaporationMultiComponent ./evaporationMultiComponent-coarse`
 
-También es posible descargar casos tutoriales de OpenFOAM desde la pagina de [repositorios OpenFOAM](https://develop.openfoam.com/Development/openfoam)
+Al ejecutar este comando es importante dejar un espacio en blanco entre el *path* del tutorial y el nuevo nombre del directorio.
+
+También es posible descargar casos tutoriales de OpenFOAM desde la pagina de [repositorios OpenFOAM](https://develop.openfoam.com/Development/openfoam). Una vez que ha descargado el direcotrio "evaporationMultiComponent" en formato comprimido, debe descomprimirlo y moverlo a su directorio de trabajo de OpenFOAM.
 
 4. Entrar al directorio de caso e inspeccionar directiorios y diccionarios
 
