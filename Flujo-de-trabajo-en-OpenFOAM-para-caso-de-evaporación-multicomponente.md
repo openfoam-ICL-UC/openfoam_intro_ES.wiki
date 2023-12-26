@@ -46,7 +46,7 @@ En el terminal realice la copia recursiva del directorio que contiene el caso "e
 
 Al ejecutar este comando es importante dejar un espacio en blanco entre el *path* del tutorial y el nuevo nombre del directorio.
 
-También es posible descargar casos tutoriales de OpenFOAM desde la pagina de [repositorios OpenFOAM](https://develop.openfoam.com/Development/openfoam). Una vez que ha descargado el direcotrio "evaporationMultiComponent" en formato comprimido, debe descomprimirlo y moverlo a su directorio de trabajo de OpenFOAM.
+También es posible descargar casos tutoriales de OpenFOAM desde la página de [repositorios OpenFOAM](https://develop.openfoam.com/Development/openfoam). Si utiliza esta forma, descargará el direcotrio "evaporationMultiComponent" en formato comprimido, y luego debe descomprimirlo y moverlo a su directorio de trabajo de OpenFOAM.
 
 4. Entrar al directorio de caso e inspeccionar directiorios y diccionarios
 
