@@ -4,19 +4,25 @@ En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue visto 
 
 1. Modelo físico y matemático para el problema de evaporación multicomponente
 
-[agragar figura]
+El problema físico considerar agua 
 
-Ecuación de continuidad para la fase gas y la fase líquida:
+[agregar figura]
+
+El problema matemático describiendo este sistema físico considera la conservación de masa, energía y momentum. La ecuación de continuidad para la fase gas y la fase líquida esta dada por:
 
 $$\frac{\partial \rho_g \alpha_g}{\partial t} + \nabla\cdot\rho_g \alpha_g \mathbf{v} = \Gamma_{lg}$$
 
 $$\frac{\partial \rho_l \alpha_l}{\partial t} + \nabla\cdot\rho_l \alpha_l \mathbf{v} = -\Gamma_{lg}$$
 
-Ecuación de conservación de especies en cada fase ($\varphi$):
+Aquí, $\alpha$ es la fracción volumétrica de una fase con el sub-índice $l$ y $g$ refiriéndose a la fase líquida y gas, respectivamente. $\rho$ es la densidad, $\mathbf{v}$ la velocidad y el término $\Gamma_{lg}$ representa la transferencia de masa entre fases debido al cambio de fase del agua, de agua líquida a agua vapor o viceversa. Para describir el cambio de fase de agua se utiliza el modelo:
+
+$$\Gamma_{lg} = \left{\begin{casos} \alpha_l C \left(T - T_{sat}\right), & T > T_{sat} \\ & \end{casos}$$
+
+La ecuación de conservación de especies en cada fase ($\varphi$):
 
 $$\frac{\partial \rho_\varphi \alpha_\varphi Y_i^\varphi}{\partial t} + \nabla\cdot\left(\rho_\varphi \alpha_\varphi Y_i^\varphi \mathbf{v}\right) - \nabla \rho_\varphi \alpha_\varphi D_{i,\varphi} \nabla Y_i^\varphi = \frac{d m_i}{dt}$$
 
-Ecuación de conservación de energía global:
+La ecuación de conservación de energía global:
 
 $$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} - k_{eff}\nabla^2 T = S_{lg}$$
 
