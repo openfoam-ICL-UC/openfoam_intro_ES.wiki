@@ -22,9 +22,11 @@ $$\Gamma_{lg} = \alpha_v C \left(T - T_{sat}\right),\quad\text{si}\quad T < T_{s
 
 en el que si la temperature de la mezcla en mayor a la temperatura de saturación ($T_{sat}$), agua se evapora, y si la temperatura de la mezcla es menor a la temepratura de saturación, agua condensa.
 
-La ecuación de conservación de especies en cada fase ($\varphi$):
+La ecuación de conservación de especies en cada fase ($\varphi$) esta dada por:
 
 $$\frac{\partial \rho_\varphi \alpha_\varphi Y_i^\varphi}{\partial t} + \nabla\cdot\left(\rho_\varphi \alpha_\varphi Y_i^\varphi \mathbf{v}\right) - \nabla \rho_\varphi \alpha_\varphi D_{i,\varphi} \nabla Y_i^\varphi = \frac{d m_i}{dt}$$
+
+donde $Y_i^\varphi$ es la fracción másica de la especies i en la fase $\varphi$, $D_{i,\varphi}$ es el coeficiente de difusión de la especie i en la fase $\varphi$ y $\frac{f m_i}{d t}$ es el término fuente de masa por especie debido al cambio de fase.
 
 La ecuación de conservación de energía global:
 
