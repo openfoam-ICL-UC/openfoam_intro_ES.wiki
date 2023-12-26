@@ -165,6 +165,8 @@ Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh
 
 9. Verificar que la malla se generó correctamente
 
+`checkkMesh | tee -a log.checkMesh`
+
 10. Crear archivo en blanco "foam.foam" para permitir visualización en Paraview
 
 `touch foam.foam`
@@ -179,15 +181,21 @@ Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh
 
 13. Inspeccionar condiciones iniciales y de borde en VSCode
 
+[agregar imagenes]
+
 14. Modificar condiciones iniciales con applicacion "setFields"
 
 `setFields`
 
+[agregar explicación]
+
 15. Inspeccionar diccionario "controlDict" en VSCode
+
+[agregar imagen y explicación]
 
 16. Ejecutar solver
 
-`icoReactingMultiphaseInterFoam`
+`icoReactingMultiphaseInterFoam | tee -a log.icoReactingMultiphaseInterFoam`
 
 17. Una vez que el *solver* termine evise que se generaron directorios para almacenar la solucion desde el tiempo 0 al 0.5 s:
 
