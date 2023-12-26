@@ -250,4 +250,5 @@ Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh
 Puedes practicar repitiendo este mismo procedimiento y generando un nuevo caso con el nombre 'evaporationMultiComponente-"caso"', donde identifiques el caso en el nombre del directorio. Puedes modificar la configuracion de la grilla o condiciones iniciales o de borde, por ejemplo:
 
 a. Aumenta la temperatura de la pared izquierda
+
 b. Aumenta o disminuye el nivel de líquido inicial 
