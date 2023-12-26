@@ -16,9 +16,15 @@ Ecuación de conservación de especies en cada fase ($\varphi$):
 
 $$\frac{\partial \rho_\varphi \alpha_\varphi Y_i^\varphi}{\partial t} + \nabla\cdot\left(\rho_\varphi \alpha_\varphi Y_i^\varphi \mathbf{v}\right) - \nabla \rho_\varphi \alpha_\varphi D_{i,\varphi} \nabla Y_i^\varphi = \frac{d m_i}{dt}$$
 
-Ecuación de conservación de energía:
+Ecuación de conservación de energía global:
 
-Ecuación de conservación de momentum:
+$$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} - k_{eff}\nabla^2 T = S_{lg}$$
+
+$$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} = \left(\frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla\right)\left(\rho_m C_{p,m} T\right)$$
+
+Ecuación de conservación de momentum global:
+
+$$\frac{\partial\rho_m \mathbf{v}}{\partial t} + \nabla\cdot\left(\rho_m\mathbf{v}\mathbf{v}\right) = -\nabla P_{rgh} + \mu_{eff}\nabla^2\mathbf{v} + M_{lg}$$
 
 Es posible resolver este problema con el método *Volume Of Fluid* (VOF) y este se encuentra disponible en una serie de *solvers* en OpenFOAM. Aquí utilizaremos en *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en fracciones de fase.
 
