@@ -6,13 +6,15 @@ En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue visto 
 
 [a completar]
 
-Ecuación de continuidad:
+Ecuación de continuidad para la fase gas y la fase líquida:
 
 $$\frac{\partial \rho_g \alpha_g}{\partial t} + \nabla\cdot\rho_g \alpha_g \mathbf{v} = \Gamma_{lg}$$
 
 $$\frac{\partial \rho_l \alpha_l}{\partial t} + \nabla\cdot\rho_l \alpha_l \mathbf{v} = -\Gamma_{lg}$$
 
-Ecuación de conservación de especies:
+Ecuación de conservación de especies en cada fase ($\varphi$):
+
+$$\frac{\partial \rho_l \alpha_l}{\partial t} + \nabla\cdot\rho_l \alpha_l \mathbf{v} = -\Gamma_{lg}$$
 
 Ecuación de conservación de energía:
 
