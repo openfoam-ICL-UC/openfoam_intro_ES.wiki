@@ -41,9 +41,9 @@ La ecuación de conservación de momentum global está dada por:
 
 $$\frac{\partial\rho_m \mathbf{v}}{\partial t} + \nabla\cdot\left(\rho_m\mathbf{v}\mathbf{v}\right) = -\nabla P_{rgh} + \mu_{eff}\nabla^2\mathbf{v} + M_{lg}$$
 
-donde $P_{rgh} = p - \rho_m \mathbf{g} h$ es la presión menos la presión hidroesta2tica, $\mu_{eff}$ es la viscosidad dinámica efectiva y $M_{lg}$ es término fuente de transferencia de momentum en la interface líquido/gas.  
+donde $P_{rgh} = p - \rho_m \mathbf{g} h$ es la presión menos la presión hidroestática, $\mu_{eff}$ es la viscosidad dinámica efectiva y $M_{lg}$ es término fuente de transferencia de momentum en la interface líquido/gas.  
 
-Es posible resolver este problema con el método *Volume Of Fluid* (VOF) y este se encuentra disponible en una serie de *solvers* en OpenFOAM. Aquí utilizaremos en *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en fracciones de fase.
+Este problema se encuentra implementado en OpenFOAM por medio del método *Volume Of Fluid* (VOF). Aquí utilizaremos en *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en las fracciones volumétricas de las fases.
 
 2. Acceder a shell OpenFOAM
 
