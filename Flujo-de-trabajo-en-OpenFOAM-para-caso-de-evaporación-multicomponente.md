@@ -206,12 +206,15 @@ Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh
 19. Cree una copia del caso "evaporationMultiComponent-coarse" con el nombre "evaporationMultiComponent-fine"
 
 `cd ..`
+
 `cp -r evaporationMultiComponent-coarse/ ./evaporationMultiComponent-fine/`
 
 20. Limpie el caso y elimine directorio "0/" y genere una nueva copia del directorio original
 
 `./Allclean`
+
 `rm -r 0/`
+
 `cp -r 0.orig/ 0/`
 
 21. Mofifique el diccionario "blockMeshDict" para generar una grilla mas fina
@@ -229,6 +232,7 @@ Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh
 24. Genere un nuevo archivo en blanco con un identificador del caso
 
 `rm foam.foam`
+
 `touch foam.foam-fine`
 
 23. En la misma ventana de ParaView que ya se encuentra abierta cargue la solución del nuevo caso
@@ -238,6 +242,8 @@ Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh
 [agregar imagenes de variales en tiempo 0.5 s]
 
 25. Compare el perfil de solucion 1-D a la altura $y = 0.075$ con el filtro "PlotOverLine" de Paraview
+
+[agregar imagen]
 
 #### Ejercicios
 
