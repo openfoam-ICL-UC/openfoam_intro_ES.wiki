@@ -14,7 +14,9 @@
 
 ## 1.2. OpenFOAM para resolver convección forzada
 
-> ### [(d) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM-y-Flujo-de-Trabajo)
+> ### [(a) Introducción a OpenFOAM y flujo de trabajo](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Introducci%C3%B3n-a-OpenFOAM-y-Flujo-de-Trabajo)
+
+> ### [(b) Convección forzada de calor 3-D no estacionaria]()
 
 ## 2.1. Posprocesamiento de resultados 3-D en OpenFOAM
 
