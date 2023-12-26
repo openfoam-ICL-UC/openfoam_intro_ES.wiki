@@ -43,7 +43,7 @@ $$\frac{\partial\rho_m \mathbf{v}}{\partial t} + \nabla\cdot\left(\rho_m\mathbf{
 
 donde $P_{rgh} = p - \rho_m \mathbf{g} h$ es la presión menos la presión hidroestática, $\mu_{eff}$ es la viscosidad dinámica efectiva y $M_{lg}$ es término fuente de transferencia de momentum en la interface líquido/gas.  
 
-En este problema resolvemos para una temperatura y una velocidad, ambas de la mezcla líquido-gas, además de las fracciones volumétricas de cadad fase y las fracciones másicas por especie. Este problema se encuentra implementado en OpenFOAM por medio del método *Volume Of Fluid* (VOF) y podemos utilizar el *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en las fracciones volumétricas de las fases.
+En este problema resolvemos para una temperatura y una velocidad, ambas de la mezcla líquido-gas, además de las fracciones volumétricas de cada fase y las fracciones másicas por especie. Este problema se encuentra implementado en OpenFOAM por medio del método *Volume Of Fluid* (VOF) y podemos utilizar el *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en las fracciones volumétricas de las fases.
 
 2. Acceder a shell OpenFOAM
 
@@ -85,7 +85,7 @@ Al ejecutar este comando es importante dejar un espacio en blanco entre el *path
 
 También es posible descargar casos tutoriales de OpenFOAM desde la página de [repositorios OpenFOAM](https://develop.openfoam.com/Development/openfoam). Si utiliza esta forma, descargará el direcotrio "evaporationMultiComponent" en formato comprimido, y luego debe descomprimirlo y moverlo a su directorio de trabajo de OpenFOAM.
 
-4. Entrar al directorio de caso e inspeccionar directiorios y diccionarios
+4. Entrar al directorio de caso e inspeccionar directorios y diccionarios
 
 Una vez que haya copiado el caso tutorial, debe ingresar al directorio del caso desde el terminal con el comando:
 
@@ -129,6 +129,52 @@ Si los archivos "Allrun" y "Allclean" no aparecen como archivos ejecutables, deb
 
 Luego de este paso verifique que los archivos se convirtieron en ejecutables con el comando `ls`.
 
-6. 
+6. Abrir VSCode para facilitar la inspección y modificación de los diccionarios
 
-7.
+Inicia VSCode en el terminal desde el directorio del caso con el comando:
+
+`code .`
+
+Esto abrirá VSCode y mostrará los diferentes directorios (0.orig, constant y system) y archivos ejecutables en nuestro directorio de caso.
+
+<img width="1025" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/12991c2e-931c-4034-899a-5db00c4973d4">
+
+7. Generar la grilla 2-D
+
+`blockMesh`
+
+Si desea generar un archivo *log* en el que se guarde el *output* de la aplicación puede utilizar el comando
+
+`blockMesh | tee -a blockMesh.log`
+
+El que guardará el *output* en un archivo de texto e imprimirá en pantalla también.
+
+Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh"
+
+8. Verificar que la malla se generó correctamente
+
+9. Crear archivo en blanco "foam.foam" para permitir visualización en Paraview
+
+`touch foam.foam`
+
+10. Inspeccionar grilla en ParaView
+
+`paraview foam.foam`
+
+11. Generar directorio "0"
+
+`cp -r 0.orig/ 0/`
+
+12. Inspeccionar condiciones iniciales y de borde en VSCode
+
+13. Modificar condiciones iniciales con applicacion "setFields"
+
+`setFields`
+
+14. Inspeccionar diccionario "controlDict" en VSCode
+
+15. Ejecutar solver
+
+`icoReactingMultiphaseInterFoam`
+
+16.
