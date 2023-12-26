@@ -17,7 +17,7 @@ calor tridimensional no estacionaria en un sistema de flujo de fluidos.
 3. Ejecutar un solver de OpenFOAM desde la línea de comando.
 4. Visualizar los resultados de la simulación utilizando ParaView.
 
-#### Sesión 2, Parte 1: Post procesamiento de resultados 3-D en ParaView
+#### Sesión 2, Parte 1: Post procesamiento de resultados 3-D en OpenFOAM
 1. Generar figuras explicativas de fenómenos de transporte relevantes a partir
 de filtros de ParaView.
 2.  Escribir un código functionObject para calcular cantidades de interés ingenieril.
