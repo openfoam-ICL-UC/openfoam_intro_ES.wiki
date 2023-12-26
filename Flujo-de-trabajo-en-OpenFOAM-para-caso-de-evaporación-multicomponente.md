@@ -35,7 +35,7 @@ $$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} - k_{eff}\nabla^2 T = S_{lg}$$
 donde se utiliza la derivada sustancial, que esta difinida por:
 $$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} = \left(\frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla\right)\left(\rho_m C_{p,m} T\right)$$
 
-$T$ es la temperatura de la mezcla, $k_{eff}$ es la conductividad térmica efectiva, y $S_{lg}$ representa el término fuente de transferencia de energía en la interface líquido/gas. 
+$\rho_m$ es la densidad de la mezcla, $C_{p,m}$ es la capacidad calorífica de la mezcla, $T$ es la temperatura de la mezcla, $k_{eff}$ es la conductividad térmica efectiva, y $S_{lg}$ representa el término fuente de transferencia de energía en la interface líquido/gas. 
 
 La ecuación de conservación de momentum global está dada por:
 
@@ -43,7 +43,7 @@ $$\frac{\partial\rho_m \mathbf{v}}{\partial t} + \nabla\cdot\left(\rho_m\mathbf{
 
 donde $P_{rgh} = p - \rho_m \mathbf{g} h$ es la presión menos la presión hidroestática, $\mu_{eff}$ es la viscosidad dinámica efectiva y $M_{lg}$ es término fuente de transferencia de momentum en la interface líquido/gas.  
 
-Este problema se encuentra implementado en OpenFOAM por medio del método *Volume Of Fluid* (VOF). Aquí utilizaremos en *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en las fracciones volumétricas de las fases.
+En este problema resolvemos para una temperatura y una velocidad, ambas de la mezcla líquido-gas, además de las fracciones volumétricas de cadad fase y las fracciones másicas por especie. Este problema se encuentra implementado en OpenFOAM por medio del método *Volume Of Fluid* (VOF) y podemos utilizar el *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en las fracciones volumétricas de las fases.
 
 2. Acceder a shell OpenFOAM
 
