@@ -63,7 +63,10 @@ Una vez que ejecute el comando tree podrá ver una lista de los directorios y ar
 
 <img width="570" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/5174b3ad-f075-4acf-8323-2551a7e93f06">
 
-Observará que el directorio del caso contiene un directorio "0.orig" en el cual se almacenan las condiciones iniciales y de borde originales y que no aparece un directorio "0" el cual será necesario más adelante para correr el caso. El directorio "0" se generará cuando corramos el caso más adelante, pero por ahora debes procurar no borrar este directorio "0.orig" para lo que modificaremos los archivos ejecutables.
+Observará que el directorio del caso contiene:
+- un directorio "0.orig" en el cual se almacenan las condiciones iniciales y de borde originales. No aparece un directorio "0" el cual será necesario más adelante para correr el caso. El directorio "0" se generará cuando corramos el caso más adelante, pero por ahora debes procurar no borrar este directorio "0.orig" para lo que modificaremos los archivos ejecutables.
+- el directorio "constant" que continen las propiedades termofísicas y de turbulencia del caso. En este ejemplo de evaporación multicomponente 
+- el directorio "system" que contiene los diccionarios que controlan la construcción de la grilla (blockMeshDict), la configuración de los esquemas de discretización (fvSchemes), la configuración de los algoritmos de solución (fvSolution) y la configuración de los principales controles del caso (controlDict) incluyendo el paso de tiempo, opciones de escritura y librerías adicionales que se pueden cargar durante la ejecución.
 
 5. Modificar archivos ejecutables "Allrun" y "Allclean"
 
