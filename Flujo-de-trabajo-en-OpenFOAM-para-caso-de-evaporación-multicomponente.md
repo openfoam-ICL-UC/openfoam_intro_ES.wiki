@@ -50,20 +50,20 @@ También es posible descargar casos tutoriales de OpenFOAM desde la página de [
 
 4. Entrar al directorio de caso e inspeccionar directiorios y diccionarios
 
-Una vez que haya hecho una copia de el caso tutorial a su nuevo direcorio, debe ingresar al directorio desde el terminal con el comando:
+Una vez que haya copiado el caso tutorial, debe ingresar al directorio del caso desde el terminal con el comando:
 
 `cd evaporationMultiComponent-coarse`
 
-Puede desplegar los direcorios y sus contenidos en el terminal con el comando:
+Puede desplegar el contenido del directorio en el terminal con el comando:
 
 `tree -L 2`
 
 Si no tiene `tree` instalado, puede instalarlo en Linux con `sudo apt install tree` o en macOS con `brew install tree`.
-Una vez ejecute el comando tree podrá ver una lista de los directorios y archivos dentro de su directorio de caso, como lo muestra la siguiente imagen:
+Una vez que ejecute el comando tree podrá ver una lista de los directorios y archivos, como lo muestra la siguiente imagen:
 
 <img width="570" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/5174b3ad-f075-4acf-8323-2551a7e93f06">
 
-Observará que el directorio del caso contiene un directorio "0.orig" en el cual se almacenan las condiciones iniciales y de borde originales y no aparace un directorio "0" el cual es necesario para la simulación. El directorio "0" se generara cuando corramos el caso mas adelante, por ahora debemos preocuparnos de no borrar el directorio "0.orig" para lo cual modificaremos los archivos ejecutables.
+Observará que el directorio del caso contiene un directorio "0.orig" en el cual se almacenan las condiciones iniciales y de borde originales y que no aparece un directorio "0" el cual será necesario más adelante para correr el caso. El directorio "0" se generará cuando corramos el caso más adelante, pero por ahora debes procurar no borrar este directorio "0.orig" para lo que modificaremos los archivos ejecutables.
 
 5. Modificar archivos ejecutables "Allrun" y "Allclean"
 
