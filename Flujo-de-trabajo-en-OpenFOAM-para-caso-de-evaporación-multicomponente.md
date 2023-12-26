@@ -26,18 +26,22 @@ La ecuación de conservación de especies en cada fase ($\varphi$) esta dada por
 
 $$\frac{\partial \rho_\varphi \alpha_\varphi Y_i^\varphi}{\partial t} + \nabla\cdot\left(\rho_\varphi \alpha_\varphi Y_i^\varphi \mathbf{v}\right) - \nabla \rho_\varphi \alpha_\varphi D_{i,\varphi} \nabla Y_i^\varphi = \frac{d m_i}{dt}$$
 
-donde $Y_i^\varphi$ es la fracción másica de la especies i en la fase $\varphi$, $D_{i,\varphi}$ es el coeficiente de difusión de la especie i en la fase $\varphi$ y $\frac{f m_i}{d t}$ es el término fuente de masa por especie debido al cambio de fase.
+donde $Y_i^\varphi$ es la fracción másica de la especies i en la fase $\varphi$, $D_{i,\varphi}$ es el coeficiente de difusión de la especie i en la fase $\varphi$ y $\frac{d m_i}{d t}$ es el término fuente de masa por especie debido al cambio de fase.
 
-La ecuación de conservación de energía global:
+La ecuación de conservación de energía global esta dada por:
 
 $$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} - k_{eff}\nabla^2 T = S_{lg}$$
 
-La derivada sustancial esta difinida por:
+donde se utiliza la derivada sustancial, que esta difinida por:
 $$\frac{D\left(\rho_m C_{p,m} T\right)}{D t} = \left(\frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla\right)\left(\rho_m C_{p,m} T\right)$$
 
-Ecuación de conservación de momentum global:
+$T$ es la temperatura de la mezcla, $k_{eff}$ es la conductividad térmica efectiva, y $S_{lg}$ representa el término fuente de transferencia de energía en la interface líquido/gas. 
+
+La ecuación de conservación de momentum global está dada por:
 
 $$\frac{\partial\rho_m \mathbf{v}}{\partial t} + \nabla\cdot\left(\rho_m\mathbf{v}\mathbf{v}\right) = -\nabla P_{rgh} + \mu_{eff}\nabla^2\mathbf{v} + M_{lg}$$
+
+donde $P_{rgh} = p - \rho_m \mathbf{g} h$ es la presión menos la presión hidroesta2tica, $\mu_{eff}$ es la viscosidad dinámica efectiva y $M_{lg}$ es término fuente de transferencia de momentum en la interface líquido/gas.  
 
 Es posible resolver este problema con el método *Volume Of Fluid* (VOF) y este se encuentra disponible en una serie de *solvers* en OpenFOAM. Aquí utilizaremos en *solver* **icoReactingMultiphaseInterFoam** el que permite resolver problemas de N fluidos inmiscibles, incompresibles, no-isotérmicos con cambio de fase y utiliza el método VOF basado en fracciones de fase.
 
