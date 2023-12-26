@@ -8,7 +8,9 @@ En este tutorial, usted aplicará el flujo de trabajo en OpenFOAM que fue visto 
 
 Ecuación de continuidad:
 
-$$\frac{\partial \rho_v \alpha_\v}{\partial t} + \nabla\cdot\rho_v \alpha_v \mathbf{v}$$
+$$\frac{\partial \rho_g \alpha_g}{\partial t} + \nabla\cdot\rho_g \alpha_g \mathbf{v} = \Gamma_{lg}$$
+
+$$\frac{\partial \rho_l \alpha_l}{\partial t} + \nabla\cdot\rho_l \alpha_l \mathbf{v} = -\Gamma_{lg}$$
 
 Ecuación de conservación de especies:
 
