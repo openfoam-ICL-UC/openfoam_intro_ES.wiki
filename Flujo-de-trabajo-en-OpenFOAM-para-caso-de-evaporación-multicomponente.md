@@ -54,11 +54,11 @@ Una vez que haya hecho una copia de el caso tutorial a su nuevo direcorio, debe 
 
 `cd evaporationMultiComponent-coarse`
 
-Puede desplegar los direcorios y sus contenidos en el terminal con:
+Puede desplegar los direcorios y sus contenidos en el terminal con el comando:
 
 `tree -L 2`
 
-Si no tiene tree instalado, puede instalarlo en Linux con `sudo apt install tree` o en macOS con `brew install tree`.
+Si no tiene `tree` instalado, puede instalarlo en Linux con `sudo apt install tree` o en macOS con `brew install tree`.
 Una vez ejecute el comando tree podrá ver una lista de los directorios y archivos dentro de su directorio de caso, como lo muestra la siguiente imagen:
 
 <img width="570" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/5174b3ad-f075-4acf-8323-2551a7e93f06">
