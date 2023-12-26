@@ -147,7 +147,11 @@ Esto abrirá VSCode y mostrará los diferentes directorios (0.orig, constant y s
 
 <img width="1025" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/12991c2e-931c-4034-899a-5db00c4973d4">
 
-7. Generar la grilla 2-D
+7. Configuración de la grilla 2-D
+
+Abra el diccionario "blockMeshDict" de el directorio "system" en VSCode
+
+8. Generacio4n de la grilla 2-D
 
 `blockMesh`
 
@@ -159,30 +163,77 @@ El que guardará el *output* en un archivo de texto e imprimirá en pantalla tam
 
 Inspeccionar directorio y verificar que se generó un nuevo directorio "polymesh"
 
-8. Verificar que la malla se generó correctamente
+9. Verificar que la malla se generó correctamente
 
-9. Crear archivo en blanco "foam.foam" para permitir visualización en Paraview
+10. Crear archivo en blanco "foam.foam" para permitir visualización en Paraview
 
 `touch foam.foam`
 
-10. Inspeccionar grilla en ParaView
+11. Inspeccionar grilla en ParaView
 
 `paraview foam.foam`
 
-11. Generar directorio "0"
+12. Generar directorio "0"
 
 `cp -r 0.orig/ 0/`
 
-12. Inspeccionar condiciones iniciales y de borde en VSCode
+13. Inspeccionar condiciones iniciales y de borde en VSCode
 
-13. Modificar condiciones iniciales con applicacion "setFields"
+14. Modificar condiciones iniciales con applicacion "setFields"
 
 `setFields`
 
-14. Inspeccionar diccionario "controlDict" en VSCode
+15. Inspeccionar diccionario "controlDict" en VSCode
 
-15. Ejecutar solver
+16. Ejecutar solver
 
 `icoReactingMultiphaseInterFoam`
 
-16.
+17. Una vez que el *solver* termine evise que se generaron directorios para almacenar la solucion desde el tiempo 0 al 0.5 s:
+
+`ls`
+
+18. Cargue en paraview la solución a lo largo del tiempo de este caso y observe el perfil de solución y su evolución para las distintas varibles
+
+19. Cree una copia del caso "evaporationMultiComponent-coarse" con el nombre "evaporationMultiComponent-fine"
+
+`cd ..`
+`cp -r evaporationMultiComponent-coarse/ ./evaporationMultiComponent-fine/`
+
+20. Limpie el caso y elimine directorio "0/" y genere una nueva copia del directorio original
+
+`./Allclean`
+`rm -r 0/`
+`cp -r 0.orig/ 0/`
+
+21. Mofifique el diccionario "blockMeshDict" para generar una grilla mas fina
+
+22. Corra nuevamente el caso desde el comienzo
+
+`blockMesh | tee -a log.blockMesh`
+
+`checkMesh | tee -a log.checkMesh`
+
+`setFields`
+
+`icoReactingMultiphaseInterFoam | tee -a log.icoReactingMultiphaseInterFoam`
+
+24. Genere un nuevo archivo en blanco con un identificador del caso
+
+`rm foam.foam`
+`touch foam.foam-fine`
+
+23. En la misma ventana de ParaView que ya se encuentra abierta cargue la solución del nuevo caso
+
+24. Traslade la solución del caso "evaporationMultiComponent-fine" para verlo al lado de la solucion del caso "evaporationMultiComponent-coarse"
+
+[agregar imagenes de variales en tiempo 0.5 s]
+
+25. Compare el perfil de solucion 1-D a la altura $y = 0.075$ con el filtro "PlotOverLine" de Paraview
+
+#### Ejercicios
+
+Puedes practicar repitiendo este mismo procedimiento y generando un nuevo caso con el nombre 'evaporationMultiComponente-"caso"', donde identifiques el caso en el nombre del directorio. Puedes modificar la configuracion de la grilla o condiciones iniciales o de borde, por ejemplo:
+
+a. Aumenta la temperatura de la pared izquierda
+b. Aumenta o disminuye el nivel de líquido inicial 
