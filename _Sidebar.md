@@ -22,7 +22,7 @@
 
 > ### [(a) Post‐procesamiento de resultados con ParaView y functionObjects de OpenFOAM](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Post%E2%80%90procesamiento-de-resultados-con-ParaView-y-functionObjects-de-OpenFOAM)
 
-## 2.2. Flujo de trabajo en OpenFOAM
+## 2.2. Flujo de trabajo en OpenFOAM para un caso de evaporación multicomponente
 
 > ### [(a) Flujo de trabajo en OpenFOAM para un caso de evaporación multicomponente](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/wiki/Flujo-de-trabajo-en-OpenFOAM-para-caso-de-evaporaci%C3%B3n-multicomponente)
 
