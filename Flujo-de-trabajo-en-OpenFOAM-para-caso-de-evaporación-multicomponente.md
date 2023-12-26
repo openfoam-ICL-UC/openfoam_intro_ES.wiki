@@ -129,6 +129,14 @@ Si los archivos "Allrun" y "Allclean" no aparecen como archivos ejecutables, deb
 
 Luego de este paso verifique que los archivos se convirtieron en ejecutables con el comando `ls`.
 
+En el archivo ejecutable "Allclean" agregramos las líneas de comando para remover demanera recursiva (`rm -r`) todos los directorios numéricos que se generarán cuando se ejecute el *solver*, todas los directorios asociados a la descomposición paralela y posprocesamiento, y todos los archivos de registros (*log*)
+
+<img width="612" alt="image" src="https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/24412568/4939185d-6ede-4efc-8587-67598ea16324">
+
+Se puede ejecutar el archivo "Allclean" cada vez que queramos limpiar el caso por completo para correlo desde cro con el comando:
+
+`./Allclean`
+
 6. Abrir VSCode para facilitar la inspección y modificación de los diccionarios
 
 Inicia VSCode en el terminal desde el directorio del caso con el comando:
@@ -145,7 +153,7 @@ Esto abrirá VSCode y mostrará los diferentes directorios (0.orig, constant y s
 
 Si desea generar un archivo *log* en el que se guarde el *output* de la aplicación puede utilizar el comando
 
-`blockMesh | tee -a blockMesh.log`
+`blockMesh | tee -a log.blockMesh`
 
 El que guardará el *output* en un archivo de texto e imprimirá en pantalla también.
 
