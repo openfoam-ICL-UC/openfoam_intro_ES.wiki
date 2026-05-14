@@ -46,7 +46,7 @@ Ahora que tenemos WSL, podemos utilizar la forma más fácil y robusta de instal
 `sudo apt-get update`
 
 5. Instale la versión de OpenFOAM más reciente. Para este workshop,
-`sudo apt-get install openfoam2306-default`
+`sudo apt-get install openfoam2512-default`
 
 ### Instalación de ParaView
 
