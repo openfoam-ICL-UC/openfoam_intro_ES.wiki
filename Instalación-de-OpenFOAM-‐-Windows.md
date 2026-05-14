@@ -67,7 +67,7 @@ La instalación de `paraview` se realiza de manera directa escribiendo la siguie
 
 1. Para poder acceder a las funcionalidades de OpenFOAM desde el terminal, debe acceder al `shell` de OpenFOAM. Esto se debe realizar cada vez que se abra un terminal
 
-`openfoam2306`
+`openfoam2512`
 
 Si usted es capaz de ejecutar este comando, observará un mensaje que dice "OpenFOAM shell session - use 'exit' to quit'. 
 
